@@ -1,7 +1,7 @@
 <h1 align="center">دژ · Dej</h1>
 <p align="center" dir="rtl"><b>یه میز مجازی برای دی‌انددی، به فارسی و انگلیسی</b><br>نقشه و شخصیت‌ها روی کامپیوتر میزبان می‌مونن. دوستات با مرورگر گوشیشون هم می‌تونن بازی کنن.</p>
 
-![معرفی شش‌ثانیه‌ای دژ از ورود به میز تا تاس و نوبت نبرد](docs/dej.gif)
+![اژدهای پیکسلی دژ بر فراز قلعه، زیر نور ماه](docs/dej.gif)
 
 <p align="center">
 <a href="https://github.com/Aporis3674/Dej/archive/refs/heads/main.zip"><b>دانلود دژ</b></a> ·
@@ -188,4 +188,5 @@ Dej is a Persian and English virtual tabletop for D&D 5e. Install Node.js 20+ on
 
 [English guide](http://127.0.0.1:4187/Guide.html?lang=en) · [Vazirmatn](font-license.txt) · [Lucide](icons/LICENSE) · [fflate](fflate-license.txt) · [Reference data](Reference-license.txt)
 
-Dej is an independent project. Dungeons & Dragons and its marks belong to their respective owners.
+[MIT License](LICENSE) · Dej is an independent project. Dungeons & Dragons and its marks belong to their respective owners.
+
