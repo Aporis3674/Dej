@@ -2,6 +2,14 @@
 
 <h1 align="center">دژ · Dej</h1>
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/dnd-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/dnd-light.svg">
+    <img src="docs/dnd-dark.svg" alt="Dungeons &amp; Dragons" width="300">
+  </picture>
+</p>
+
 <p align="center" dir="rtl">
   <b>یه میز مجازی برای دی‌انددی، به فارسی و انگلیسی</b><br>
   نقشه و شخصیت‌ها روی کامپیوتر میزبان می‌مونن؛ دوستات با مرورگر گوشیشون هم می‌تونن بازی کنن.
