@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>دژ • فهرست امکانات و مقایسه</title>
+  <style>
+    @font-face {
+      font-family: "DejFont";
+      src: url("/font.woff2") format("woff2"), url("font.woff2") format("woff2");
+      font-display: swap;
+    }
+    :root {
+      --bg: #12131e;
+      --bg2: #181a28;
+      --card: #1f2235;
+      --card2: #262a42;
+      --line: rgba(255, 255, 255, 0.1);
+      --text: #f3f1ff;
+      --muted: #b8b6d4;
+      --accent: #c1b5ff;
+      --accent-ink: #171329;
+      --teal: #7de4c8;
+      --amber: #ffbe86;
+      --coral: #ff8a8a;
+      color-scheme: dark;
+    }
+    body.light {
+      --bg: #f4f3fa;
+      --bg2: #ebe9f6;
+      --card: #ffffff;
+      --card2: #f1effb;
+      --line: rgba(30, 26, 56, 0.13);
+      --text: #1b1930;
+      --muted: #5b5778;
+      --accent: #5b46d9;
+      --accent-ink: #ffffff;
+      --teal: #0f7f69;
+      --amber: #b45309;
+      --coral: #be123c;
+      color-scheme: light;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 15px/1.8 "DejFont", "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+    html[dir="ltr"] body {
+      font: 15px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "DejFont", sans-serif;
+    }
+    a { color: var(--amber); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header.top {
+      position: sticky; top: 0; z-index: 30;
+      background: color-mix(in srgb, var(--bg2) 94%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      padding: 12px 18px;
+      display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo {
+      width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--accent), var(--teal)); color: #171329; font-weight: 900;
+    }
+    h1 { font-size: 18px; margin: 0; }
+    .bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    button, .btn, input, select {
+      font: inherit; font-size: 13.5px; color: inherit;
+      background: var(--card2); border: 1px solid var(--line);
+      border-radius: 9px; padding: 6px 11px;
+    }
+    button, .btn { cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+    button:hover, .btn:hover { background: color-mix(in srgb, var(--accent) 20%, var(--card2)); text-decoration: none; }
+    button.lang-btn { font-weight: 700; min-width: 64px; justify-content: center; border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); }
+    main { max-width: 1120px; margin: 0 auto; padding: 20px 18px 40px; }
+    .intro {
+      background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+      padding: 16px 18px; margin-bottom: 16px;
+    }
+    .intro p { margin: 0; color: var(--muted); }
+    .filters {
+      display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 16px;
+      background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px;
+    }
+    .filters input { flex: 1; min-width: 180px; background: var(--bg2); }
+    .filters strong { color: var(--teal); min-width: 72px; text-align: end; }
+    section { margin-bottom: 20px; }
+    section h2 {
+      font-size: 17px; color: var(--accent); margin: 0 0 8px;
+      padding-bottom: 5px; border-bottom: 1px solid var(--line);
+    }
+    article.row {
+      display: grid; grid-template-columns: 2.2fr 0.9fr 4.5fr; gap: 14px;
+      background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+      padding: 11px 14px; margin-bottom: 5px; align-items: baseline;
+    }
+    article.row b { font-size: 14.5px; }
+    article.row em {
+      font-style: normal; font-size: 12.5px; font-weight: 700;
+      padding: 2px 9px; border-radius: 999px; justify-self: start;
+      background: color-mix(in srgb, var(--teal) 15%, transparent); color: var(--teal);
+    }
+    article.row em.partial { background: color-mix(in srgb, var(--amber) 16%, transparent); color: var(--amber); }
+    article.row em.absent { background: color-mix(in srgb, var(--coral) 16%, transparent); color: var(--coral); }
+    article.row div { color: var(--muted); font-size: 13.5px; }
+    footer {
+      margin-top: 26px; padding-top: 14px; border-top: 1px solid var(--line);
+      font-size: 12.5px; color: var(--muted);
+    }
+    footer .links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; }
+    [hidden] { display: none !important; }
+    @media (max-width: 700px) {
+      article.row { grid-template-columns: 1fr auto; }
+      article.row div { grid-column: 1 / -1; }
+    }
+    @media print {
+      body, article.row, .intro { background: #fff !important; color: #111 !important; border-color: #ccc !important; }
+      header.top, .filters { display: none !important; }
+    }
+  </style>
+<link rel="stylesheet" href="/welcome/guide.css"></head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <div class="logo"></div>
+      <h1 id="hdrTitle">فهرست امکانات دژ و مقایسه با Owlbear Rodeo</h1>
+    </div>
+    <div class="bar">
+      <a class="homeNav" id="welcomeLink" href="/welcome">خانه</a><button id="langBtn" class="lang-btn" type="button">EN</button>
+      <button id="themeBtn" type="button">☀ / ☾</button>
+      <a id="guideLink" class="btn" href="/Guide.html">راهنمای بازی</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="intro"><p id="introText"></p></div>
+    <div class="filters">
+      <input id="q" type="search" />
+      <select id="status"></select>
+      <strong id="total"></strong>
+    </div>
+    <div id="content"></div>
+    <footer>
+      <div id="footNote"></div>
+      <div class="links">
+        <a href="https://docs.owlbear.rodeo/docs/getting-started/" target="_blank" rel="noopener">Owlbear Docs</a>
+        <a href="https://docs.owlbear.rodeo/docs/fog/" target="_blank" rel="noopener">Fog</a>
+        <a href="https://docs.owlbear.rodeo/docs/scenes/" target="_blank" rel="noopener">Scenes</a>
+        <a href="https://docs.owlbear.rodeo/docs/measure/" target="_blank" rel="noopener">Measure</a>
+        <a href="https://docs.owlbear.rodeo/docs/casting/" target="_blank" rel="noopener">Casting</a>
+        <a href="/Reference-license.txt" target="_blank" rel="noopener">Reference MIT License</a>
+      </div>
+    </footer>
+  </main>
+
+<script>
+const LANG_KEY = "dej.lang";
+const params = new URLSearchParams(location.search);
+let lang = (params.get("lang") || localStorage.getItem(LANG_KEY) || "fa").toLowerCase();
+if (lang !== "en" && lang !== "fa") lang = "fa";
+if (localStorage.getItem("light") === "true") document.body.classList.add("light");
+
+const STATUS_MAP = {
+  yes: { fa: "دارد", en: "Yes", cls: "" },
+  partial: { fa: "محدود", en: "Partial", cls: "partial" },
+  no: { fa: "ندارد", en: "No", cls: "absent" },
+};
+
+const DATA = [
+{"fa":"اتاق‌ها و ابزارهای بازی","en":"Rooms and tabletop tools","items":[["Room codes","کد ورود به اتاق","yes","گرداننده در صفحهٔ اصلی یک اتاق می‌سازد. برای اتاق قبلی از پنجرهٔ دعوت کد بسازید یا آن را عوض کنید.","Create a room on the home page. For an existing room, use Invite to generate or replace its code."],["Tabletop tour","گالری محیط بازی","yes","در صفحهٔ اصلی پنج تصویر واقعی از میز، ترتیب نوبت، تاس، برگه و راهنما را بزرگ کنید.","Explore five screenshots of the table, initiative, dice, character sheet and guide."],["Party transfer","انتقال گروه","yes","از منوی صحنه‌ها شخصیت‌های انتخابی را با مالک، جان و تجهیزات منتقل کنید. سابقهٔ واگرد دو صحنه پاک می‌شود.","Move selected characters with ownership, health and equipment. Transfer clears undo history in both scenes."],["14 optional rules","۱۴ افزونهٔ اختیاری قوانین","yes","در بخش بازیکنان، گرداننده افزونه‌ها را جدا روشن می‌کند. همه در ابتدا خاموش‌اند.","The DM can turn individual modules on in the Players panel. All start disabled."],["Movement and actions","سرعت و کنش‌ها","yes","سرعت، حرکت مصرفی، کنش، کنش اضافه و واکنش در هر نوبت.","Track speed, movement, actions, bonus actions and reactions each turn."],["Attacks and conditions","حمله و وضعیت‌ها","yes","بررسی زره و برد، ضربهٔ بحرانی، مقاومت، فرصت و نجات مرگ.","Resolve attacks against AC, check range and apply critical hits, resistance, opportunity attacks and death saves."],["Spells, gear and XP","جادو، تجهیزات و تجربه","yes","مصرف جایگاه، تمرکز، استراحت، وزن کوله و ارتقای سطح. ویژگی‌های کلاس را دستی ثبت کنید.","Track slots, concentration, rests, carried weight and levels. Class features are entered manually."],["Personal vision","دید اختصاصی","yes","دید هر بازیکن از روی مالکیت شخصیت، شعاع، مه و دیوار بررسی می‌شود. فایل پایهٔ نقشه در مرورگر دریافت می‌شود.","Visibility follows owned characters, sight radius, fog and walls. Browsers receive the underlying map file."],["Synchronization and DM overrides","همگام‌سازی و استثناهای گرداننده","yes","کنترل ویرایش هم‌زمان و تعیین استثنا برای شخصیت‌های انتخابی.","Detect conflicting edits and customize rules per character."]]},
+
+  {
+    fa: "قابلیت‌های جدید نسخه ارتقایافته دژ",
+    en: "Upgraded Dej Highlights",
+    items: [
+      ["FA / EN Bilingual Interface", "رابط دوزبانه فارسی و انگلیسی", "yes", "تغییر آنی RTL فارسی و LTR انگلیسی بدون از دست دادن وضعیت میز، با ترجمه روان هم‌راستا با کتاب یدالله.", "Instant RTL Persian ↔ LTR English switching without losing board state, using natural gamer-friendly Persian."],
+      ["Character Sheet Import (PDF / JSON / Text / Image)", "ایمپورت کاراکتر شیت D&D 5e", "yes", "پشتیبانی آفلاین از PDF متنی و فرم‌دار (AcroForm)، JSON و متن خام + پشتیبانی اختیاری AI Vision با کلید موقتی (بدون ذخیره روی دیسک).", "Offline parser for AcroForm/text PDF, JSON, and text + optional session-only AI Vision for scanned sheets/photos."],
+      ["Interactive Bilingual Guide (Guide.html)", "راهنمای تعاملی دوزبانه دژ و D&D", "yes", "آموزش صفر تا صد بر اساس کتاب یدالله + تکمیل SRD 5.1 (Critical Hit، Death Saves، Rests)، مثال Master Oogway و مرجع جست‌وجوپذیر.", "Beginner-friendly walkthrough grounded in Yadollah’s Guide + SRD 5.1 completion, Master Oogway example, and live reference browser."],
+      ["Extended 5e Character Sheet", "برگه شخصیت کامل D&D 5e", "yes", "ذخیره کامل Background، Alignment، Hit Dice، Death Saves، Attacks، Currency، Proficiencies، Features، Personality و Spellcasting.", "Persists full 5e fields: Background, Alignment, Hit Dice, Death Saves, Attacks, Currency, Proficiencies, Features, Personality, Spells."],
+    ],
+  },
+  {
+    fa: "ورود، اتاق‌ها و شبکه محلی (LAN)",
+    en: "Access, Rooms & LAN",
+    items: [
+      ["Self-Hosted Local Server (Node.js 20+)", "اجرای کاملاً محلی بدون اینترنت", "yes", "اجرا با Start.cmd یا node server.cjs بدون نیاز به npm install یا CDN خارجی.", "Runs via Start.cmd or node server.cjs with zero npm install or external CDNs."],
+      ["Guest Entry & Approval", "ورود مهمان و تأیید DM", "yes", "بازیکنان با نام وارد می‌شوند و DM می‌تواند پذیرش یا مسدودسازی را کنترل کند.", "Players join with a name; DM controls approval, bans, and per-player permissions."],
+      ["Room Management & Backups", "مدیریت اتاق‌ها و پشتیبان‌گیری", "yes", "ساخت، تغییر نام، حذف و بازیابی اتاق‌ها با کپی خودکار در پوشه backups.", "Create, rename, delete, and restore rooms with automatic copies in backups/."],
+      ["Safe LAN Invite Link", "لینک دعوت امن شبکه محلی", "yes", "کپی آدرس LAN بدون افشای کلید مدیر (data/admin.key).", "Copies LAN room URL without exposing the host admin key."],
+      ["Group, Individual & Layer Permissions", "مجوزهای گروهی، فردی و هر لایه", "yes", "کنترل حرکت، طراحی، یادداشت، ویرایش آمار، ساخت مهره و آپلود بازیکن.", "Control move, draw, note, stats, create, and upload permissions per group, player, or layer."],
+      ["Public Internet Hosting", "اتاق اینترنتی عمومی", "partial", "پیش‌فرض LAN محلی است؛ با DEJ_PUBLIC_ORIGIN و گواهی HTTPS شخصی ممکن است.", "LAN-first by default; HTTPS origin possible via DEJ_PUBLIC_ORIGIN / DEJ_CERT / DEJ_KEY."],
+    ],
+  },
+  {
+    fa: "صحنه، نقشه، شبکه و اندازه‌گیری",
+    en: "Scenes, Grid & Measure",
+    items: [
+      ["Scenes & Multi-Map Canvas", "صحنه‌ها و چند نقشه هم‌زمان", "yes", "ساخت، تکثیر، تغییر نام، حذف و کپی صحنه بین اتاق‌ها.", "Create, duplicate, rename, delete, and copy scenes between rooms."],
+      ["Square, Hex & Isometric Grids", "شبکه مربع، شش‌ضلعی و ایزومتریک", "yes", "رنگ، ضخامت، شفافیت، نوع خط، تراز دستی و پیشنهاد تراز خودکار (عرض مبنا ۱۵۳۶px).", "Customizable grid style, snap toggle (Alt = free drop), manual and auto alignment."],
+      ["Ruler, Move Path & Ranges", "خط‌کش، مسیر چندبخشی و برد", "yes", "فاصله مستقیم، قطری، محوری، شش‌ضلعی، شعاع، مخروط و خط‌کش دائمی.", "Measure distance while moving, multi-segment paths, cones/radii, and fixed rulers."],
+      ["Camera Sync & Second Screen (Cast)", "ارسال نما و نمایشگر دوم", "yes", "ارسال یک‌باره یا پیوسته دوربین و خروجی Cast تمام‌صفحه.", "One-shot or continuous camera sync plus full-screen Cast display mode."],
+    ],
+  },
+  {
+    fa: "مهره‌ها، لایه‌ها، ترسیم و فایل‌ها",
+    en: "Tokens, Layers, Drawing & Assets",
+    items: [
+      ["6 Layers + Audio Library", "۶ لایه + کتابخانه رسانه", "yes", "نقشه، اشیا، مرکب، شخصیت، ضمیمه، یادداشت تصویری و صدا؛ آپلود تا ۸۰MB.", "Map, prop, mount, character, attachment, imageNote, audio; uploads up to 80 MB."],
+      ["Multi-Select, Groups & Parent Attach", "چندانتخاب، گروه و اتصال مهره", "yes", "Shift، کادر انتخاب، Lasso، چسباندن مهره به مرکب/والد، Ctrl+D و Ctrl+Z/Y.", "Shift, box/lasso select, parent attachment propagation, duplicate, undo/redo."],
+      ["Drawing & Formatted Notes", "ترسیم شکل‌ها و متن قالب‌بندی‌شده", "yes", "قلم، خط، مستطیل، دایره، چندضلعی، منحنی، مخروط و یادداشت خصوصی DM.", "Pen, shapes, polygons, curves, cones, rich notes, and host-only private notes."],
+      ["Animated Images & Video Maps", "تصویر متحرک و نقشه ویدئویی", "yes", "پشتیبانی از JPG/PNG/WebP/GIF، ویدئوی MP4/WebM و صدای MP3/OGG/WAV/M4A.", "Browser-supported JPG/PNG/WebP/GIF, MP4/WebM video tokens/maps, and audio."],
+      ["Prefabs & Outliner (Layers Panel)", "قالب‌های آماده و پنل لایه‌ها", "yes", "ساخت قالب از چند مهره و جست‌وجو/مدیریت کل اجزای صحنه.", "Save reusable multi-token prefabs and search/toggle every piece from Layers."],
+    ],
+  },
+  {
+    fa: "مه جنگ، دید پویا و آب‌وهوا",
+    en: "Fog of War, Lighting & Weather",
+    items: [
+      ["Manual Fog of War & Magic Region", "مه دستی و انتخاب ناحیه هم‌رنگ", "yes", "پوشاندن کل نقشه، پاک‌کردن، اشکال مه، وارونه‌سازی و رنگ/شفافیت مدیر.", "Cover all, reveal, shape fog, invert, magic-wand regions, and DM opacity."],
+      ["Dynamic Fog, Walls & Doors", "دید پویا، دیوارها و درها", "partial", "نور شخصی/جهت‌دار، دیوار/در بازشو و تشخیص خودکار Forecast (نقشه پایه در مرورگر بازیکن دریافت می‌شود).", "Directional/personal light, toggleable doors, Forecast regions (cosmetic — base image still downloaded)."],
+      ["Weather Effects", "افکت‌های آب‌وهوا", "yes", "باران، برف و خاکستر با جهت باد، سرعت، شدت و تراکم.", "Rain, snow, and ash with wind direction, speed, intensity, and density."],
+    ],
+  },
+  {
+    fa: "مبارزه، تاس و افزونه‌های داخلی",
+    en: "Combat, Dice & Built-In Extensions",
+    items: [
+      ["Initiative / Turn Tracker", "پنل نوبت‌ها و شمارش Round", "yes", "مرتب‌سازی ابتکار عمل، نفر بعد و شروع مجدد نبرد.", "Sorted initiative tracker, Next Turn, and Round counter."],
+      ["Server-Side Dice Engine", "موتور تاس سمت سرور", "yes", "مقادیر تصادفی با crypto.randomInt؛ پشتیبانی از kh/kl/dh/dl، تاس انفجاری (!) و Advantage/Disadvantage.", "Crypto-random rolls supporting kh/kl/dh/dl, exploding (!), and Adv/Dis mode."],
+      ["Colored Rings, Status & Resources", "حلقه‌های رنگی، وضعیت و شمارنده منابع", "yes", "تا ۶ حلقه وضعیت، ارتفاع مهره و شمارنده‌های جان/منابع.", "Up to 6 colored status rings, token elevation, and custom resource trackers."],
+      ["Public Chat, Whispers & 6-Ch Audio Mixer", "چت عمومی/خصوصی و میکسر صدا", "yes", "گفتگو با گروه یا خصوصی + میکسر ۶ کاناله محلی.", "Public/private messaging stored on host + 6-channel local audio mixer."],
+      ["Campaign Clock, Notes, Counters & Camera Presets", "ساعت کمپین، دفترچه، شمارنده و دوربین", "yes", "افزونه‌های داخلی campaign.js، counters.js و presets.js.", "Built-in local extensions: campaign.js, counters.js, and presets.js."],
+      ["Offline Yadollah Index + SRD 5.1 Browser", "نمایه کتاب یدالله و مرجع SRD 5.1", "yes", "۲٬۸۳۷ عنوان کتاب یدالله، ۳۱۹ Spell، ۳۳۴ هیولا، ۲۳۷ تجهیز و ۱۵ Condition.", "2,837 Yadollah index entries, 319 spells, 334 monsters, 237 gear items, 15 conditions."],
+      ["Owlbear Official SDK / Store", "فروشگاه و SDK رسمی Owlbear", "partial", "دژ رابط افزونه محلی خودش را دارد و از افزونه‌های رسمی Owlbear پشتیبانی نمی‌کند.", "Dej uses its own local extension API and is not compatible with the official Owlbear SDK."],
+    ],
+  },
+];
+
+const $ = (id) => document.getElementById(id);
+
+function render() {
+  const isFa = lang === "fa";
+  document.documentElement.lang = lang;
+  document.documentElement.dir = isFa ? "rtl" : "ltr";
+  document.title = isFa ? "دژ • فهرست امکانات و مقایسه" : "Dej • Features & Comparison";
+  $("hdrTitle").textContent = isFa ? "فهرست امکانات دژ و مقایسه با Owlbear Rodeo" : "Dej Features & Owlbear Rodeo Comparison";
+  if($("welcomeLink")){ $("welcomeLink").textContent=isFa?"خانه":"Home"; $("welcomeLink").href="/welcome?lang="+lang }
+  $("langBtn").textContent = isFa ? "EN" : "FA";
+  $("guideLink").textContent = isFa ? "راهنمای بازی" : "Game Guide";
+  $("guideLink").href = "/Guide.html?lang=" + lang;
+  $("introText").textContent = isFa
+    ? "این فهرست امکانات واقعی نسخه محلی و ارتقایافته دژ (شامل ایمپورت کاراکتر شیت، دوزبانه‌سازی FA/EN و راهنمای جدید) را با قابلیت‌های رایج Owlbear Rodeo مقایسه می‌کند."
+    : "This table summarizes the real features available in your upgraded offline Dej tabletop (including Character Sheet Import, FA/EN bilingual UI, and the rebuilt Guide) compared to Owlbear Rodeo.";
+  $("q").placeholder = isFa ? "جست‌وجو (مثلاً ایمپورت، مه، تاس)…" : "Search features (e.g. import, fog, dice)…";
+  $("footNote").textContent = isFa
+    ? "همه قابلیت‌های دژ رایگان، محلی و بدون نیاز به اینترنت هستند."
+    : "All Dej features are free, local, and work 100% offline over LAN.";
+
+  const curStatus = $("status").value;
+  $("status").replaceChildren(
+    new Option(isFa ? "همه وضعیت‌ها" : "All statuses", ""),
+    new Option(STATUS_MAP.yes[lang], "yes"),
+    new Option(STATUS_MAP.partial[lang], "partial"),
+    new Option(STATUS_MAP.no[lang], "no")
+  );
+  $("status").value = curStatus;
+
+  const box = $("content");
+  box.replaceChildren();
+  for (const sec of DATA) {
+    const s = document.createElement("section");
+    const h = document.createElement("h2");
+    h.textContent = isFa ? sec.fa : sec.en;
+    s.append(h);
+    for (const [enTitle, faTitle, st, faDesc, enDesc] of sec.items) {
+      const a = document.createElement("article");
+      a.className = "row";
+      a.dataset.status = st;
+      a.dataset.search = (enTitle + " " + faTitle + " " + faDesc + " " + enDesc + " " + sec.fa + " " + sec.en).toLowerCase();
+      const b = document.createElement("b");
+      b.textContent = isFa ? faTitle : enTitle;
+      const em = document.createElement("em");
+      em.textContent = STATUS_MAP[st][lang];
+      if (STATUS_MAP[st].cls) em.className = STATUS_MAP[st].cls;
+      const d = document.createElement("div");
+      d.textContent = isFa ? faDesc : enDesc;
+      a.append(b, em, d);
+      s.append(a);
+    }
+    box.append(s);
+  }
+  applyFilter();
+}
+
+function applyFilter() {
+  const q = $("q").value.trim().toLowerCase();
+  const st = $("status").value;
+  let n = 0;
+  document.querySelectorAll("section").forEach((sec) => {
+    let any = false;
+    sec.querySelectorAll("article.row").forEach((row) => {
+      const ok = (!q || row.dataset.search.includes(q)) && (!st || row.dataset.status === st);
+      row.hidden = !ok;
+      if (ok) { any = true; n++; }
+    });
+    sec.hidden = !any;
+  });
+  $("total").textContent = lang === "fa" ? `${n.toLocaleString("fa-IR")} مورد` : `${n} items`;
+}
+
+$("langBtn").onclick = () => {
+  lang = lang === "fa" ? "en" : "fa";
+  try { localStorage.setItem(LANG_KEY, lang); } catch {}
+  render();
+};
+$("themeBtn").onclick = () => {
+  const l = document.body.classList.toggle("light");
+  try { localStorage.setItem("light", String(l)); } catch {}
+};
+$("q").oninput = $("status").onchange = applyFilter;
+render();
+</script>
+</body>
+</html>

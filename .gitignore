@@ -1,0 +1,16 @@
+# محتوای شخصی میز و تنظیمات میزبان
+/data/
+/backups/
+/player-library/
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.pdf
+*.zip
+*.log
+*.tmp
+node_modules/
+.DS_Store
+Thumbs.db

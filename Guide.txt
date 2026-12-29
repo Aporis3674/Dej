@@ -1,0 +1,237 @@
+====================================================================
+دژ (Dej) — راهنمای سریع دوزبانه بازی و D&D 5e
+Bilingual Quick-Reference Guide (FA / EN)
+بر اساس کتاب Yadollah’s Guide to D&D – Final Edition (715 pages) + SRD 5.1
+====================================================================
+
+[0] دژ اصلاً چیه؟ (از صفر صفر!) / WHAT IS DEJ?
+--------------------------------------------------------------------
+FA:
+دژ یه «میز بازی مجازی (VTT)» مثل Owlbear Rodeo هست — نه یه بازی تمام‌خودکار
+مثل Baldur’s Gate 3. یعنی داستان، تصمیم‌ها و داوری قوانین دست DM و بازیکناست،
+و دژ نقشه، مهره‌ها، مه جنگ، تاس واقعی سرور، نوبت‌دهی و کاراکتر شیت رو
+روی گوشی و لپ‌تاپ همه هم‌زمان سینک می‌کنه.
+
+چیدمان صفحه‌ی دژ:
+• بالا-چپ: بازیکنان | تاس | نوبت‌ها | گفتگو | موسیقی | لایه‌ها | ایمپورت | افزونه‌ها | دعوت | EN/فا
+• بالا-راست: تنظیمات ابزار یا مهره‌ی انتخاب‌شده
+• راست وسط: انتخاب (V)، حرکت (H)، اشاره‌گر (P)، خط‌کش (M)، نقاشی (D)، متن (T)، یادداشت
+             و برای DM: پاک‌کن (E)، مه (F)، حذف مه، دیوار و در
+• پایین-چپ: امکانات | راهنمای بازی | برای DM: Undo / Redo
+• پایین-وسط: کشوی دارایی‌ها (عکس/ویدئو/صدا) و قالب‌ها (Prefabs)
+• پایین-راست: زوم (- / + / نمای کامل 0)
+
+چی خودکاره و چی دستی‌ه؟
+• خودکار: نقشه و سینک زنده، مه جنگ/دیوار/نور داینامیک، تاس‌ریزی (Adv/Dis)،
+          محاسبه‌ی Mod/Prof/Spell DC، ایمپورت آفلاین PDF/عکس (بدون API Key!)
+• نیمه‌خودکار: مرتب‌سازی نوبت‌ها (Initiative) و Round
+• دستی (با DM): چک AC، دمیج و کم کردن HP، محدودیت Action/Speed،
+                Conditions و اجرای افکت ابیلیتی‌های کلاس و نژادها
+
+EN:
+Dej is a Virtual Tabletop (VTT) like Owlbear Rodeo — NOT an automated RPG like
+Baldur’s Gate 3. The DM and players run the story and rules; Dej syncs the map,
+tokens, fog/lighting, server-side dice, initiative tracker, and sheets live.
+• Auto: map sync, fog/walls/light, dice (Adv/Dis), Mods/Prof/Spell DC, offline
+        PDF/image sheet import (built-in Windows OCR — ZERO API keys needed!)
+• Semi-auto: Initiative sorting & Round counter
+• Manual (DM): Attack vs AC, damage/HP updates, Action/Speed limits, conditions,
+               and class/race ability effects.
+
+
+[1] شروع سریع در ۵ دقیقه / 5-MINUTE QUICK START
+--------------------------------------------------------------------
+FA:
+1. روی سیستم میزبان (DM)، فایل Start.cmd را اجرا کنید (نیاز به Node.js 20+).
+   آدرس میزبان: http://127.0.0.1:4187/  (اجرای دستی: node server.cjs)
+2. پنجره سرور را باز نگه دارید. نیازی به اینترنت یا npm install نیست.
+3. برای دعوت بازیکنان، حتماً از دکمه «دعوت (Link)» در نوار بالا استفاده کنید.
+   هرگز آدرس 127.0.0.1 یا لینک دارای ?gm= را برای دیگران نفرستید!
+4. بازیکنان روی همان وای‌فای/LAN لینک را باز کرده، نامشان را وارد می‌کنند.
+   اگر تأیید ورود روشن است، DM از پنل «بازیکنان» تیک پذیرش را می‌زند.
+5. زبان را با دکمه FA / EN در نوار بالا انتخاب کنید (در Guide.html هم همگام است).
+6. بعد از ورود به میز، برای ورود شخصیت، روی «ایمپورت کاراکتر شیت» بزنید و فایل PDF، JSON، متن یا عکس
+   را آپلود کنید، مقادیر را بازبینی کنید و «افزودن به بازی» را بزنید.
+   مثال: Master Oogway (Tortle • Monk 1 • Hermit • AC 17 • HP 10/10 • Speed 30 ft
+   Prof +2 • STR 17(+3) DEX 14(+2) CON 14(+2) INT 8(-1) WIS 13(+1) CHA 8(-1)).
+7. یک نفر در پنل تاس فرمول 1d20+5 بریزد تا اتصال گروه تست شود.
+
+EN:
+1. Host (DM): double-click Start.cmd (requires Node.js 20+) or run: node server.cjs
+   Host URL: http://127.0.0.1:4187/
+2. Keep the server window open. Zero internet or npm install required.
+3. Share ONLY the LAN invite URL from the top-bar Invite (Link) button.
+   NEVER send 127.0.0.1 or any URL containing ?gm=... to players!
+4. Players join on the same Wi-Fi/LAN, enter their name, and wait for DM approval
+   in the Players panel if approval is enabled.
+5. Toggle FA / EN in the top bar (RTL Persian ↔ LTR English, synced with Guide.html).
+6. Once inside the game, import a character sheet (PDF, JSON, text, or image), review/edit detected fields,
+   and click Add to Game to spawn a token with full D&D 5e stats.
+7. Roll 1d20+5 in the Dice panel to verify live sync.
+
+
+[2] چطور بازی پیش می‌رود؟ / HOW D&D WORKS (Yadollah pp. 5–12)
+--------------------------------------------------------------------
+Core 3-Step Loop / چرخهٔ ۳ مرحله‌ای:
+  1. DM صحنه را توصیف می‌کند / DM describes the scene.
+  2. بازیکن تصمیم می‌گیرد چه کاری انجام دهد / Player states what they do.
+  3. اگر نتیجه نامشخص باشد، d20 می‌ریزید و DM پیامد را روایت می‌کند / Roll & narrate.
+
+Three Pillars (p. 12) / سه ستون ماجراجویی:
+  • Exploration (کاوش)  • Social Interaction (تعامل اجتماعی)  • Combat (مبارزه)
+
+Two Universal Rules (p. 11) / دو قانون طلایی:
+  • Specific Beats General (خاص از کل بالاتر است)
+  • Always Round Down (همیشه گرد به پایین — مثلاً 4.9 -> 4)
+
+DM vs Player (p. 6): برد و باخت معمولی وجود ندارد؛ هدف ساختن داستان هیجان‌انگیز با همکاری هم است.
+
+
+[3] خواندن Character Sheet / CHARACTER STATS (pp. 14–23, 412–417)
+--------------------------------------------------------------------
+• 6 Ability Scores: STR (قدرت), DEX (چابکی), CON (استقامت), INT (هوش), WIS (خرد), CHA (جذابیت)
+• Modifier Formula: floor((Score - 10) / 2)
+    1:-5 | 2-3:-4 | 4-5:-3 | 6-7:-2 | 8-9:-1 | 10-11:0
+    12-13:+1 | 14-15:+2 | 16-17:+3 | 18-19:+4 | 20-21:+5 | 22-23:+6 ... 30:+10
+• Proficiency Bonus: Lv 1-4: +2 | Lv 5-8: +3 | Lv 9-12: +4 | Lv 13-16: +5 | Lv 17-20: +6
+• AC (کلاس زره): هدف تاس حمله دشمن (Attack Roll >= AC -> ضربه می‌خورد).
+• HP (جان) & Hit Dice: Lv1 HP = بیشترین عدد Hit Die + CON Mod.
+• Speed: فاصله حرکت در هر نوبت (۳۰ فوت = ۶ خانه ۵ فوتی).
+• Passive Perception: 10 + Perception Mod (بدون ریختن تاس).
+• Carry Capacity (p. 21): STR × 15 lb. Coins: 1 pp = 10 gp = 100 sp = 1000 cp (1 ep = 5 sp).
+
+3 Ability Generation Methods (pp. 18–19):
+  • 4d6 drop lowest (6 times)  • Point Buy (27 pts)  • Standard Array [15, 14, 13, 12, 10, 8]
+
+
+[4] تاس‌ها و آزمون‌ها / DICE & CHECKS (pp. 9–11, 412–417)
+--------------------------------------------------------------------
+Dice: d4, d6, d8, d10, d12, d20, d100 (d%), 1d3 (d6/2 up), 1d2 (even/odd).
+Dej Dice Formulas: 1d20+5 | 2d20kh1+3 (Adv) | 2d20kl1+3 (Dis) | 4d6dl1 | 4d6! | 1d100
+
+Core d20 Rolls (Meets it, beats it!):
+  • Ability Check: 1d20 + Ability Mod (+ Prof if proficient) >= DC
+  • Saving Throw:  1d20 + Ability Mod (+ Prof if proficient) >= DC
+  • Attack Roll:   1d20 + Ability Mod (+ Prof if proficient) >= AC
+
+Advantage / Disadvantage: Roll 2d20 -> keep higher (Adv) or lower (Dis).
+Both at once cancel out to a single normal 1d20.
+
+DC Table: Very Easy 5 | Easy 10 | Medium 15 | Hard 20 | Very Hard 25 | Nearly Impossible 30
+Contest (p. 415): Roll opposed checks; tie = previous situation remains unchanged.
+Critical Hit/Fail (SRD 5.1): On Attack Rolls, Nat 20 = auto-hit + double damage dice; Nat 1 = auto-miss.
+
+
+[5] مبارزه قدم‌به‌قدم / COMBAT (Yadollah Ch. 9 pp. 431–438 + SRD 5.1)
+--------------------------------------------------------------------
+Order of Combat (1 Round ~ 6 seconds):
+  1. Surprise (Stealth vs Passive Perception)  2. Set positions (1 square = 5 ft)
+  3. Roll Initiative (1d20 + DEX Mod)          4. Take Turns highest -> lowest
+  5. Repeat next Round until combat ends.
+
+Turn Economy (p. 432):
+  • Movement: up to Speed (split before/after action). Difficult terrain costs 2x.
+  • 1 Action: Attack, Cast a Spell, Dash, Disengage, Dodge, Help, Hide, Ready, Search, Use an Object.
+  • 1 Bonus Action: ONLY if a feature or spell grants one.
+  • 1 Reaction / Round: e.g. Opportunity Attack (resets on your next turn).
+  • Free Interaction: short line of speech + open door / draw weapon once.
+
+Cover (pp. 436–437): Half (+2 AC/DEX) | Three-Quarters (+5 AC/DEX) | Full (no direct target).
+Grapple / Shove (p. 436): Replace an attack; Athletics vs Athletics/Acrobatics (tie = defender wins).
+
+0 HP & Death Saves (SRD 5.1 supplement — not in Yadollah Ch. 9):
+  • At 0 HP: Unconscious. Roll flat 1d20 each turn (DC 10).
+  • 10+ success, 9- failure, Nat 20 = wake with 1 HP, Nat 1 = 2 failures.
+  • 3 successes = stable, 3 failures = dead.
+Short Rest (p. 425, ~1 hr): Spend Hit Dice (+ CON mod) to heal.
+Long Rest (p. 425, ~8 hrs): Regain all HP, all Spell Slots, half max Hit Dice.
+
+
+[6] مبانی جادوگری / SPELLCASTING (Yadollah Ch. 10 pp. 439–445)
+--------------------------------------------------------------------
+• Cantrip (Lv 0): cast at will, no Spell Slot spent.
+• Spell Slots (Lv 1–9): spent to cast leveled spells; refill on Long Rest.
+• Upcasting: cast a spell in a higher-level slot for extra power if listed.
+• Ritual (p. 442): +10 min casting time, zero slot spent (if class allows).
+• Bonus Action Spell Rule (p. 442): if casting a Bonus Action spell, your other spell
+  this turn can ONLY be a Cantrip (1 Action).
+• Components (p. 443): V (Verbal/voice), S (Somatic/free hand), M (Material/focus or gold cost).
+• Armor (p. 441): Must be proficient in worn armor to cast spells.
+• Concentration (p. 444): Max 1 at a time. Damage -> CON Save DC = max(10, floor(dmg / 2)).
+• Spell Save DC: 8 + Prof + Spellcasting Mod | Spell Attack: 1d20 + Prof + Spellcasting Mod
+• AoE Shapes (p. 445): Cone, Cube, Cylinder, Line, Sphere.
+
+
+[7] نکات کتاب یدالله / YADOLLAH’S GUIDE PHILOSOPHY (p. 4)
+--------------------------------------------------------------------
+یدالله در صفحه ۴ توضیح می‌دهد که ترجمه لفظی کلمات D&D باعث سردرگمی می‌شود
+(مثلاً Skill در برابر Proficiency). به همین دلیل در دژ و این راهنما، جملات فارسی روان
+در کنار اصطلاحات اصلی بازی (AC, HP, Saving Throw, Spell Slot, Initiative) استفاده شده‌اند.
+برای دسترسی مستقیم DM به PDF: مسیر کامل را در یک خط داخل data/book.path بگذارید.
+بازیکنان هم می‌توانند فایل PDF خودشان را مستقیم در Guide.html انتخاب کنند.
+
+
+[8] ابزارها و میانبرهای میز دژ / DEJ CONTROLS & SHORTCUTS
+--------------------------------------------------------------------
+Shortcuts:
+  V: Select         H / Space: Pan board    P: Pointer ping    M: Measure / Ruler
+  D: Draw           T: Text                 E: Eraser (DM)     F: Fog of War (DM)
+  0: Fit map        Esc: Close / Select     F1: Open Guide     Enter: Finish shape / Open token
+  Shift: Multi-sel  Alt: Disable grid snap  Ctrl+D: Duplicate  Ctrl+Z / Ctrl+Y: Undo / Redo
+
+Panels: Players | Dice | Turns (Initiative) | Chat | Music (6-ch) | Layers | Extensions | Invite
+Extensions: Campaign Clock & Notes (campaign.js), Party Counters (counters.js), Camera Presets (presets.js)
+Dock: Library/Assets (up to 80 MB, folders/tags, image/video/audio) & Prefabs
+Extra: Character Sheet Import, FA/EN Toggle, Dynamic Lighting & Walls, Weather, Cast (2nd screen), Backups
+
+
+[9] رفع اشکال / TROUBLESHOOTING
+--------------------------------------------------------------------
+• Cannot connect on LAN: use host LAN IP (not 127.0.0.1), same Wi-Fi, allow TCP 4187
+  on Private network in Windows Firewall, disable router AP Isolation.
+• Black map with Dynamic Fog: add a light radius (e.g. 6 squares) on the player token.
+• No sound: each player must enable audio playback inside the Music panel.
+• Image / scanned PDF sheet import: 100% offline with built-in Windows OCR
+  (PNG/JPG/WebP/BMP & scanned PDFs) + Spatial D&D 5e Layout Recognizer — NO API key needed!
+  Always double-check tiny fields (like gp or hitDice) in the editable preview form.
+• Privacy: NEVER share data/admin.key or expose port 4187 directly to the internet.
+• Offline: 100% local — zero external CDN dependencies.
+
+Full interactive bilingual guide: http://127.0.0.1:4187/Guide.html
+Feature comparison list:         http://127.0.0.1:4187/Features.html
+====================================================================
+
+دسترسی در بازی و مبارزه
+مدیر از بخش بازیکنان، دسترسی بازیکنان را باز می‌کند. «تنظیم دسترسی بازیکن عادی» حرکت و ویرایش جان و برگهٔ خود، وارد کردن یک شخصیت و عکس نمایه را فعال می‌کند. گزینه‌ها را بازبینی و ذخیره کنید. تأیید ورود و ممنوعیت‌های لایه‌ها حفظ می‌شوند. مجوز اختصاصی هر نفر بر مجوز گروه مقدم است.
+در ویرایش مهره، مالک را برای هر شخصیت تعیین کنید. برای دشمن یا NPC گزینهٔ «فقط گرداننده» را انتخاب کنید. اگر محدودیت مالکیت برداشته شود، مهره‌های گروه با مجوز ویرایش جان برای بازیکنان قابل خواندن و ویرایش خواهند بود. قفل، تغییرات بازیکن را متوقف می‌کند. بازیکن برگهٔ خود را حتی در حالت قفل می‌بیند.
+اگر قرار است ورود اولیهٔ برگه مجاز و ویرایش بعدی ممنوع باشد، ویرایش جان و جایگزینی برگه را غیرفعال بگذارید. برای اجازهٔ جایگزینی مجدد بدون ویرایش معمولی، مجوز ورود و جایگزینی را با هم روشن کنید.
+برای مبارزه، ابتکار را تعیین کنید و «دور اول» را بزنید. محدودیت «حرکت فقط برای شخصیت صاحب نوبت» را در صورت نیاز فعال کنید و پس از مبارزه بردارید. تغییر ابتکار، نوبت فعلی را حفظ می‌کند. مدیر نوبت را جلو می‌برد.
+برای اعمال آسیب یا درمان، مهره را انتخاب و روی قلب بزنید. آسیب از جان موقت شروع می‌شود. جان موقت جدید جای قبلی را می‌گیرد. در صفر جان، تصمیم دربارهٔ مرگ، ضربهٔ بحرانی و ثبت نجات مرگ با گرداننده است. بازگشت جان، شمارنده‌های نجات مرگ را صفر می‌کند.
+
+
+انتقال گروه بین دو صحنه
+گرداننده روی نام صحنه و سپس «انتقال گروه» می‌زند. مقصد باید از قبل در همین اتاق وجود داشته باشد. برای ساخت مقصد، صحنهٔ جدید بسازید، نقشه را تنظیم کنید و از فهرست صحنه‌ها به مبدأ برگردید. مقصد و تیک شخصیت‌ها را بررسی کنید. شخصیت‌های دارای مالک بازیکن و شخصیت‌های انتخاب‌شده از قبل علامت می‌خورند. «بررسی انتقال» و سپس «تأیید» را بزنید.
+مهره‌های انتخابی با شناسه، مالک، برگه، تجهیزات، وضعیت و منابع از صحنهٔ قبلی برداشته می‌شوند و وسط مقصد قرار می‌گیرند. در صورت انتخاب حفظ مختصات، جای قبلی روی بوم می‌ماند. میدان دید، اندازهٔ نقشه و محل دیوارها را بررسی کنید. اشیای جداگانه و پیوند به مهره‌های منتقل‌نشده همراه گروه نمی‌آیند. واگرد هر دو صحنه پاک می‌شود. در صورت نیاز پیش از انتقال پشتیبان بگیرید. اگر مقصد کپی همان صحنه باشد و همان شناسه را داشته باشد، انتقال برای جلوگیری از تکرار متوقف می‌شود.
+با انتخاب معمولی صحنه، فقط نمای همهٔ دستگاه‌ها عوض می‌شود. با تعویض تصویر نقشه در همان صحنه همهٔ مهره‌ها باقی می‌مانند.
+
+افزونه‌های قوانین D&D 5e، ویرایش ۲۰۱۴
+از بخش بازیکنان، «افزونه‌های قوانین D&D» را باز کنید. مدیر می‌تواند هر مورد را جدا انتخاب و ذخیره کند. تنظیمات مخصوص اتاق‌اند و در ابتدا خاموش‌اند. برای استفاده، یک شخصیت را انتخاب کنید و روی پازل بزنید یا از افزونه‌های محلی به «قواعد D&D» بروید. اجرای فرمان‌های بازیکن به مالکیت و مجوز ویرایش جان و برگه وابسته است. برای حرکت، مجوز حرکت لازم است. خاموش کردن قاعده نتیجهٔ ثبت‌شدهٔ کارهای قبلی مانند آسیب یا تجربه را برنمی‌گرداند.
+۱. سرعت و حرکت بر اساس خط مستقیم هر بار کشیدن مهره، مقیاس و روش اندازه‌گیری نقشه است. برای پیچ‌ها چند بار حرکت کنید. مدیر در کاوش می‌تواند حرکت مصرفی را صفر کند. برای محدود کردن حرکت به نوبت خود، گزینهٔ مربوط به مجوز حرکت را هم فعال کنید.
+۲. کنش، کنش اضافه و واکنش در نوبت صاحب مهره بازیابی می‌شوند. دویدن و عقب‌نشینی امن یک کنش مصرف می‌کنند.
+۳. حمله از برگه یا ورودی دستی پاداش و آسیب مانند 1d8+3 استفاده می‌کند. سرور تاس، زره، برتری، ضعف و بحرانی را محاسبه و آسیب را اعمال می‌کند. پاداش و فرمول ورودی بازیکن مورد اعتماد است. حملهٔ اضافه و ویژگی‌های اختصاصی کلاس نیاز به داوری دارند.
+۴. در صفر جان نجات مرگ را بزنید. ۱ طبیعی دو شکست و ۲۰ طبیعی یک جان می‌دهد. سه موفقیت پایداری و سه شکست مرگ است. برای آزمون تمرکز و نجات مرگ، آسیب را با قلب یا حمله وارد کنید. ویرایش مستقیم جان اصلاح دستی است.
+۵. مدیر مقاومت، ضعف یا مصونیت را برای هر نوع آسیب مشخص می‌کند. در پنجرهٔ قلب نوع آسیب را انتخاب کنید.
+۶. وضعیت‌ها را مدیر تنظیم می‌کند. محدودیت حرکت، برتری و ضعف، دید، تمرکز و امکان عمل طبق وضعیت اعمال می‌شوند. تعیین منبع ترس و افسون، اثر ناشنوایی و پایان وضعیت‌ها دستی است.
+۷. تعداد جایگاه‌های هر سطح را در برگه به عنوان سقف بنویسید. در بخش جادو نام، سطح، هزینه و نیاز به تمرکز را مشخص کنید. کانتریپ جایگاه مصرف نمی‌کند. اثر اختصاصی هر جادو را گرداننده اعمال می‌کند.
+۸. مدیر مدت و شرایط استراحت را بررسی می‌کند. در استراحت کوتاه تعداد و نوع تاس جان را وارد کنید. در بلند، جان و جایگاه‌ها پر می‌شوند و حداقل یک تاس جان تا نصف سطح برمی‌گردد.
+۹. وسایل وزن‌دار را در کوله وارد کنید. متن آزاد وسایل در برگه جداست. سقف عادی حمل برحسب پوند برابر قدرت ضربدر ۱۵ است. پاداش زره را مدیر هنگام افزودن وسیله تعیین می‌کند.
+۱۰. نام گروه یکسان برای متحدان تعیین کنید. فرصت با خروج دشمن از دسترس ثبت می‌شود. پیش از رفتن به نوبت بعد، حملهٔ فرصت را از بخش برد انتخاب کنید. اگر کنش‌ها روشن باشند واکنش مصرف می‌شود. حرکت اجباری و موارد خاص را دستی داوری کنید.
+۱۱. پیش از فعال کردن دید اختصاصی برای هر بازیکن مالک مهره تعیین کنید. سرور مهرهٔ شخصیت دور از دید را از وضعیت بازیکن حذف می‌کند. مرکز مهره، شعاع، زاویه، مه، دیوار و در بررسی می‌شوند. فایل پایهٔ نقشه همچنان در دستگاه دریافت می‌شود. جزئیات محرمانه را روی خود فایل نقشه قرار ندهید.
+۱۲. گرداننده تغییر XP را ثبت می‌کند. ارتقای سطح خودکار است. انتخاب امکانات کلاس و افزایش سقف جان دستی است. کم کردن XP سطح را خودکار پایین نمی‌آورد.
+۱۳. نسخهٔ صحنه و آخرین دریافت بازیکنان از ابزار همگام‌سازی دیده می‌شود. هنگام تداخل، فرم را دوباره باز کنید. برای اتصال مجدد از همان پنل استفاده کنید.
+۱۴. مدیر می‌تواند یک قاعده را برای یک شخصیت استثنا کند یا مقادیر ثبت‌شده را اصلاح کند. با خاموش کردن استثناها، مقررات اتاق دوباره اعمال می‌شوند.
+مرجع قواعد عمومی
+https://www.dndbeyond.com/sources/dnd/basic-rules-2014/combat
+https://www.dndbeyond.com/sources/dnd/basic-rules-2014/adventuring
+https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spellcasting
+

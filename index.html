@@ -1,0 +1,74 @@
+<!doctype html>
+<html dir="rtl" lang="fa">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,user-scalable=no"
+    />
+    <title>دژ • میز بازی</title>
+    <script>
+      try {
+        var l = localStorage.getItem("dej.lang");
+        if (l === "en" || l === "fa") {
+          document.documentElement.lang = l;
+          document.documentElement.dir = l === "en" ? "ltr" : "rtl";
+          if (l === "en") document.title = "Dej • Tabletop";
+        }
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="/welcome/entry.css">
+  </head>
+  <body>
+    <main id="board" dir="ltr">
+      <div id="terrain"></div>
+      <div id="under"></div>
+      <canvas id="lines"></canvas>
+      <div id="pieces"></div>
+      <div id="climate"></div>
+      <canvas id="mist"></canvas><canvas id="signals"></canvas>
+      <div id="box" hidden></div>
+    </main>
+    <div id="ui">
+      <nav class="bar" id="actions" dir="ltr"></nav>
+      <div class="bar" id="options"></div>
+      <section class="bar" id="tools"></section>
+      <div id="corner" class="bar" dir="ltr"></div>
+      <div id="dock" dir="ltr">
+        <div id="tabs" class="bar"></div>
+        <div id="tray" class="bar"></div>
+      </div>
+      <footer class="bar" dir="ltr" id="zoomBar"></footer>
+      <aside class="bar" id="panel" hidden>
+        <div class="row">
+          <b id="panelTitle"></b><button id="hidePanel" title="بستن" aria-label="بستن"></button>
+        </div>
+        <div id="body"></div>
+      </aside>
+      <div id="context" class="bar" hidden></div>
+      <div id="count"></div>
+    </div>
+    <div id="status" hidden></div>
+    <dialog id="modal">
+      <form id="form">
+        <div class="row modalHead">
+          <b id="heading"></b>
+          <div class="row modalHeadBtns">
+            <span id="headingActions"></span>
+            <button id="close" title="بستن" aria-label="بستن" type="button"></button>
+          </div>
+        </div>
+        <div id="fields"></div>
+      </form>
+    </dialog>
+    <div id="toss" aria-live="polite"></div>
+    <div id="toast" hidden></div>
+    <input id="upload" hidden type="file" multiple /><audio
+      id="audio"
+      loop
+    ></audio>
+    <script src="/fflate.js"></script>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

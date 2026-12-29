@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دژ | میز بازی مجازی</title>
+<meta name="theme-color" content="#0e0e14">
+<link rel="preload" href="/font.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/welcome/dragon.png" as="image">
+<link rel="icon" href="/icons/castle.svg">
+<link rel="stylesheet" href="/welcome/home.css">
+<script defer src="/welcome/home.js"></script>
+</head>
+<body>
+<div class="landscape" aria-hidden="true"><div class="art"></div><div class="shade"></div><div id="sparks"></div></div>
+<header><div class="wrap top">
+<a class="brand" href="/welcome"><span class="seal"><i data-icon="castle"></i></span><strong data-en="Dej">دژ</strong></a>
+<nav><a href="/welcome" aria-current="page" data-en="Home">خانه</a><a href="#tour" data-en="Tour">معرفی دژ</a><a href="/Guide.html" data-en="Guide">راهنمای بازی</a><a href="/Features.html" data-en="Features">امکانات دژ</a></nav>
+<div class="settings"><span id="status" role="status"></span><button id="language" lang="en">EN</button><button class="round" id="motion"><i data-icon="pause"></i></button></div>
+</div></header>
+<main class="wrap">
+<section class="hero"><div class="intro">
+<img class="dnd" src="/welcome/dnd.svg" alt="Dungeons & Dragons" width="272" height="29">
+<h1>به <em>دژ</em> خوش آمدید</h1>
+<p><span data-en="A shared tabletop for your D&D adventures.">میز بازی فارسی برای ماجراجویی‌های گروهی.</span><br><span data-en="Lay out the map, roll the dice and tell your story together.">نقشه را پهن کنید، تاس بریزید و داستان خودتان را بسازید.</span></p>
+<div class="actions">
+<button id="create" class="primary"><i data-icon="circle-plus"></i><span data-en="Create room">ایجاد اتاق</span></button>
+<button id="join"><i data-icon="link"></i><span data-en="Join room">پیوستن به اتاق</span></button>
+</div>
+<div class="quick"><a id="play" href="/play"><i data-icon="swords"></i><span data-en="Start game">شروع بازی</span></a><a href="#tour"><i data-icon="chevron-down"></i><span data-en="Explore the table">مشاهدهٔ محیط بازی</span></a></div>
+</div></section>
+<section class="resources" aria-labelledby="resources">
+<h2 id="resources" data-en="Adventurer’s library">کتابخانهٔ ماجراجو</h2>
+<div class="links">
+<a href="/Guide.html"><span class="diamond"><i data-icon="book-open"></i></span><span><b data-en="Game guide">راهنمای بازی</b><small data-en="From character creation to combat">از ساخت شخصیت تا اولین نبرد</small></span><i data-icon="chevron-left"></i></a>
+<a id="book" href="/library"><span class="diamond"><i data-icon="swatch-book"></i></span><span><b data-en="Yadollah’s Guide">کتاب یدالله</b><small data-en="Persian rulebook and page index">کتاب و فهرست فارسی قوانین</small></span><i data-icon="chevron-left"></i></a>
+<a href="/Guide.html?tab=monster"><span class="diamond"><i data-icon="wand-sparkles"></i></span><span><b data-en="Compendium">دانشنامهٔ بازی</b><small data-en="Monsters, spells and equipment">هیولاها، جادوها و تجهیزات</small></span><i data-icon="chevron-left"></i></a>
+</div></section>
+<section id="tour" class="resources">
+<h2 data-en="Inside Dej">آشنایی با محیط دژ</h2>
+<div class="tourIntro">
+<div class="info"><h3 data-en="One table for your party">یک میز برای تمام گروه</h3>
+<p data-en="The DM sets the scene. Players join from a phone or computer on the same network. Explore the tools in these screenshots from a sample session.">گرداننده صحنه را آماده می‌کند و بازیکنان از گوشی یا کامپیوتر در همان شبکه به میز می‌پیوندند. این تصاویر از یک جلسهٔ نمونه در دژ گرفته شده‌اند.</p>
+</div></div><div id="chapters"></div></section>
+<section class="resources" id="tools">
+<h2 data-en="What you can do">امکانات دژ</h2>
+<div class="highlights">
+<article><i data-icon="map"></i><h3 data-en="Build a scene">صحنه را آماده کنید</h3><p data-en="Align the grid, place tokens and reveal rooms as the party explores.">شبکهٔ نقشه را تنظیم کنید، مهره‌ها را بچینید و هر اتاق را هنگام ورود گروه آشکار کنید.</p></article>
+<article><i data-icon="shield-check"></i><h3 data-en="Choose your rules">قوانین میز را انتخاب کنید</h3><p data-en="Enable any of 14 optional tools for turns, spells, equipment, vision and more.">از بین ۱۴ افزونهٔ اختیاری، مدیریت نوبت، جادو، تجهیزات، دید و قوانین دیگر را فعال کنید.</p></article>
+<article><i data-icon="users"></i><h3 data-en="Travel together">گروه را جابه‌جا کنید</h3><p data-en="Move characters to a new scene with their sheets, inventory and hit points intact.">شخصیت‌ها را با برگه، تجهیزات و جان فعلی به صحنه‌ای دیگر ببرید.</p></article>
+</div><a class="more" href="/Features.html" data-en="Browse all features">مشاهدهٔ همهٔ قابلیت‌ها</a></section>
+</main>
+<footer class="wrap"><span data-en="Dej · Free, independent virtual tabletop">دژ · میز بازی مستقل و رایگان</span><a href="/Features.html" data-en="Features">امکانات دژ</a><button id="about" data-en="About Dej">دربارهٔ دژ</button></footer>
+<dialog id="entry"><form id="enter"><h2 data-en="Join room">پیوستن به اتاق</h2><label for="invite" data-en="Enter the room code or paste the DM’s invitation link.">کد اتاق یا لینک دعوت گرداننده را وارد کنید.</label>
+<input dir="ltr" id="invite" required autocomplete="off" spellcheck="false" placeholder="ABCD-2345" maxlength="512">
+<p role="alert" id="error"></p><button class="primary"><i data-icon="door-open"></i><span data-en="Join game">ورود به اتاق</span></button></form></dialog>
+<dialog id="newRoom"><form id="createForm"><h2 data-en="Create room">ایجاد اتاق</h2>
+<label for="roomName" data-en="Room name">نام اتاق</label><input id="roomName" required maxlength="60" autocomplete="off" dir="auto">
+<p id="createError" role="alert"></p><button class="primary" data-en="Create and get code">ایجاد و دریافت کد</button></form>
+<div id="result" hidden><h2 id="createdName"></h2><p data-en="Share this code with players on your host network.">این کد را به بازیکنان متصل به شبکهٔ میزبان بدهید.</p>
+<button id="code" dir="ltr"><span></span><i data-icon="copy"></i></button><small id="copied" role="status"></small>
+<a id="go" class="primary" data-en="Open table">ورود به میز بازی</a></div></dialog>
+<dialog id="library"><form id="unlock"><h2 id="loginTitle"></h2>
+<p id="reason"></p><label for="password" data-en="DM password">رمز گرداننده</label>
+<input id="password" dir="ltr" type="password" autocomplete="current-password" maxlength="256" required>
+<p id="authError" role="alert"></p><button class="primary" data-en="Sign in">ورود گرداننده</button>
+<a class="indexLink" href="/Guide.html?tab=book" data-en="Browse the index or select your PDF">فهرست کتاب و انتخاب PDF شخصی</a></form></dialog>
+<dialog id="credits"><h2 data-en="About Dej">دربارهٔ دژ</h2>
+<p data-en="Dej is a free virtual tabletop for local network games. The host runs the game and players join by room code or invitation link.">دژ یک میز مجازی رایگان برای بازی در شبکهٔ محلی است. گرداننده بازی را روی میزبان شروع می‌کند و بازیکنان با کد اتاق یا لینک دعوت او وارد می‌شوند.</p>
+<p data-en="Dej is independent of Wizards of the Coast. The D&D logo and red dragon artwork belong to their respective owners.">دژ محصول رسمی Wizards of the Coast نیست. نشان D&D و تصویر اژدهای سرخ متعلق به صاحبان آن‌ها هستند.</p>
+<a href="https://www.dungeonsanddragons.com/" target="_blank" rel="noopener noreferrer">Dungeons &amp; Dragons</a> · <a href="https://www.dndbeyond.com/posts/post-images/3437-red-dragon-banner" target="_blank" rel="noopener noreferrer">D&amp;D Beyond</a></dialog>
+<dialog id="viewer"><img alt=""><p></p><div><button id="prev" data-en="Previous">قبلی</button><button id="next" data-en="Next">بعدی</button></div></dialog>
+</body></html>

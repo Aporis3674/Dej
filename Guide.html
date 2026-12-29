@@ -1,0 +1,2147 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>دژ • راهنمای کامل بازی و D&amp;D</title>
+  <style>
+    @font-face {
+      font-family: "DejFont";
+      src: url("/font.woff2") format("woff2"), url("font.woff2") format("woff2");
+      font-display: swap;
+    }
+    :root {
+      --bg: #12131e;
+      --bg2: #181a28;
+      --card: #1f2235;
+      --card2: #262a42;
+      --line: rgba(255, 255, 255, 0.1);
+      --text: #f3f1ff;
+      --muted: #b8b6d4;
+      --accent: #c1b5ff;
+      --accent-ink: #171329;
+      --teal: #7de4c8;
+      --amber: #ffbe86;
+      --coral: #ff8a8a;
+      --blue: #8cbcff;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --radius: 14px;
+      --radius-sm: 9px;
+      color-scheme: dark;
+    }
+    body.light {
+      --bg: #f4f3fa;
+      --bg2: #ebe9f6;
+      --card: #ffffff;
+      --card2: #f1effb;
+      --line: rgba(30, 26, 56, 0.13);
+      --text: #1b1930;
+      --muted: #5b5778;
+      --accent: #5b46d9;
+      --accent-ink: #ffffff;
+      --teal: #0f7f69;
+      --amber: #b45309;
+      --coral: #be123c;
+      --blue: #1d4ed8;
+      --shadow: 0 10px 26px rgba(24, 20, 56, 0.08);
+      color-scheme: light;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top right, rgba(193,181,255,0.08), transparent 40%), var(--bg);
+      color: var(--text);
+      font: 15px/1.85 "DejFont", "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+    html[dir="ltr"] body {
+      font: 15px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, "DejFont", sans-serif;
+    }
+    a { color: var(--amber); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code, kbd {
+      font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+      font-size: 0.9em;
+      direction: ltr;
+      unicode-bidi: isolate;
+      background: var(--card2);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 1px 6px;
+      color: var(--teal);
+    }
+    kbd { color: var(--accent); font-weight: 600; }
+    .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+
+    /* Header */
+    header.top {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--bg2) 92%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 18px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand .logo {
+      width: 34px; height: 34px; border-radius: 10px;
+      display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--accent), var(--teal));
+      color: #171329; font-weight: 900; font-size: 16px;
+      box-shadow: 0 4px 14px rgba(193,181,255,0.28);
+    }
+    .brand h1 { font-size: 17px; margin: 0; line-height: 1.3; }
+    .brand small { display: block; font-size: 12px; color: var(--muted); }
+    .bar { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+
+    button, .btn, input, select {
+      font: inherit;
+      color: inherit;
+      background: var(--card2);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 6px 11px;
+      font-size: 13.5px;
+    }
+    button, .btn { cursor: pointer; transition: 0.15s ease; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; }
+    button:hover, .btn:hover { background: color-mix(in srgb, var(--accent) 20%, var(--card2)); text-decoration: none; }
+    button.primary, .btn.primary {
+      background: var(--accent); color: var(--accent-ink); border-color: transparent; font-weight: 600;
+    }
+    button.primary:hover, .btn.primary:hover { filter: brightness(1.08); }
+    button.lang-btn { font-weight: 700; min-width: 68px; justify-content: center; border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); }
+    button.small { padding: 4px 9px; font-size: 12.5px; }
+
+    /* Layout */
+    .shell {
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 18px;
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+    body.embed .shell { padding: 10px; gap: 12px; grid-template-columns: 215px minmax(0, 1fr); }
+    body.embed header.top { padding: 8px 12px; }
+
+    /* Sidebar TOC */
+    nav.toc {
+      position: sticky;
+      top: 72px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px;
+      box-shadow: var(--shadow);
+      max-height: calc(100vh - 96px);
+      overflow: auto;
+    }
+    nav.toc .toc-search {
+      width: 100%;
+      margin-bottom: 10px;
+      background: var(--bg2);
+    }
+    nav.toc .toc-group {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 10px 6px 4px;
+      letter-spacing: 0.02em;
+    }
+    nav.toc button {
+      width: 100%;
+      justify-content: flex-start;
+      text-align: start;
+      background: transparent;
+      border: 0;
+      border-radius: 9px;
+      padding: 7px 10px;
+      margin-bottom: 2px;
+      color: var(--text);
+      font-size: 13.5px;
+    }
+    nav.toc button:hover { background: var(--card2); }
+    nav.toc button.on {
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 700;
+    }
+
+    /* Content */
+    main.content { min-width: 0; }
+    .hero {
+      background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 16%, var(--card)), color-mix(in srgb, var(--teal) 10%, var(--card)));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .hero h2 { margin: 0 0 6px; font-size: 22px; }
+    .hero p { margin: 0 0 12px; color: var(--muted); max-width: 78ch; }
+
+    section.page {
+      display: none;
+      animation: fade 0.16s ease;
+    }
+    section.page.active { display: block; }
+    @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+    .section-head {
+      margin: 0 0 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .section-head h2 { margin: 0; font-size: 22px; }
+    .section-head .badge {
+      font-size: 12px;
+      color: var(--teal);
+      background: color-mix(in srgb, var(--teal) 14%, transparent);
+      border: 1px solid color-mix(in srgb, var(--teal) 35%, transparent);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .card h3 { margin: 0 0 8px; font-size: 17px; color: var(--accent); }
+    .card h4 { margin: 12px 0 6px; font-size: 14.5px; color: var(--teal); }
+    .card p { margin: 0 0 10px; }
+    .card p:last-child, .card ul:last-child, .card ol:last-child { margin-bottom: 0; }
+    .card ul, .card ol { margin: 6px 0 10px; padding-inline-start: 22px; }
+    .card li { margin-bottom: 5px; }
+
+    .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+    .grid-2 { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    .mini {
+      background: var(--card2);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 12px 14px;
+    }
+    .mini strong { color: var(--amber); display: block; margin-bottom: 3px; }
+    .mini p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+    /* Callouts */
+    .callout {
+      border-radius: 11px;
+      padding: 12px 15px;
+      margin: 12px 0;
+      border: 1px solid var(--line);
+      border-inline-start: 4px solid var(--amber);
+      background: color-mix(in srgb, var(--amber) 9%, var(--card2));
+      font-size: 14px;
+    }
+    .callout.tip { border-inline-start-color: var(--teal); background: color-mix(in srgb, var(--teal) 9%, var(--card2)); }
+    .callout.warn { border-inline-start-color: var(--coral); background: color-mix(in srgb, var(--coral) 10%, var(--card2)); }
+    .callout.info { border-inline-start-color: var(--blue); background: color-mix(in srgb, var(--blue) 9%, var(--card2)); }
+    .callout b { display: block; margin-bottom: 3px; }
+
+    /* Flowchart */
+    .flow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+      margin: 12px 0;
+    }
+    .flow-step {
+      flex: 1 1 155px;
+      max-width: 240px;
+      background: var(--card2);
+      border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      position: relative;
+    }
+    .flow-step .num {
+      display: inline-grid; place-items: center;
+      width: 26px; height: 26px; border-radius: 50%;
+      background: var(--accent); color: var(--accent-ink);
+      font-weight: 800; font-size: 13px; margin-bottom: 6px;
+    }
+    .flow-step b { display: block; font-size: 14px; margin-bottom: 4px; }
+    .flow-step small { color: var(--muted); font-size: 12.5px; line-height: 1.5; display: block; }
+    .flow-arrow { font-size: 20px; color: var(--teal); font-weight: 800; }
+
+    /* Turn Economy Bar */
+    .econ {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .econ-box {
+      border-radius: 12px;
+      padding: 12px;
+      background: var(--card2);
+      border-top: 4px solid var(--accent);
+    }
+    .econ-box.move { border-top-color: var(--teal); }
+    .econ-box.act { border-top-color: var(--coral); }
+    .econ-box.bonus { border-top-color: var(--amber); }
+    .econ-box.react { border-top-color: var(--blue); }
+    .econ-box b { display: block; font-size: 14.5px; margin-bottom: 4px; }
+    .econ-box small { color: var(--muted); font-size: 12.8px; line-height: 1.5; display: block; }
+
+    /* Stat block (Oogway example) */
+    .statblock {
+      border: 1px solid color-mix(in srgb, var(--amber) 45%, var(--line));
+      background: linear-gradient(180deg, color-mix(in srgb, var(--amber) 8%, var(--card)), var(--card));
+      border-radius: var(--radius);
+      padding: 16px;
+      margin: 10px 0;
+    }
+    .stat-top {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+      border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 10px; gap: 8px;
+    }
+    .stat-top h4 { margin: 0; font-size: 18px; color: var(--amber); }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+    .pill {
+      background: var(--card2); border: 1px solid var(--line); border-radius: 999px;
+      padding: 3px 10px; font-size: 12.5px;
+    }
+    .pill b { color: var(--teal); }
+    .abilities {
+      display: grid; grid-template-columns: repeat(6, minmax(60px, 1fr)); gap: 7px; margin: 10px 0;
+    }
+    .ab {
+      background: var(--bg2); border: 1px solid var(--line); border-radius: 10px;
+      padding: 7px 4px; text-align: center;
+    }
+    .ab span { display: block; font-size: 11px; color: var(--muted); font-weight: 700; }
+    .ab strong { display: block; font-size: 18px; color: var(--text); line-height: 1.2; }
+    .ab em { font-style: normal; font-size: 12.5px; color: var(--teal); font-weight: 700; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; margin: 8px 0; }
+    table {
+      width: 100%; border-collapse: collapse; font-size: 13.5px;
+    }
+    th, td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--line);
+      text-align: start;
+      vertical-align: top;
+    }
+    th { background: var(--card2); color: var(--accent); font-weight: 700; white-space: nowrap; }
+    tr:hover td { background: color-mix(in srgb, var(--accent) 5%, transparent); }
+
+    /* Collapsible */
+    details {
+      background: var(--card2);
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 10px 14px;
+      margin-bottom: 8px;
+    }
+    details[open] { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+    summary {
+      cursor: pointer; font-weight: 700; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "▾"; color: var(--accent); font-size: 14px; }
+    details[open] summary::after { content: "▴"; }
+    details > .det-body { margin-top: 9px; padding-top: 9px; border-top: 1px solid var(--line); font-size: 14px; }
+
+    /* Reference Browser */
+    .ref-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .ref-tabs button.on { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+    .ref-layout {
+      display: grid; grid-template-columns: minmax(220px, 34%) minmax(0, 1fr); gap: 12px;
+    }
+    .ref-list {
+      max-height: 58vh; overflow: auto;
+      background: var(--bg2); border: 1px solid var(--line); border-radius: 11px;
+    }
+    .ref-list button {
+      display: block; width: 100%; text-align: start; background: transparent;
+      border: 0; border-bottom: 1px solid var(--line); border-radius: 0;
+      padding: 9px 12px; overflow-wrap: anywhere;
+    }
+    .ref-list button small { display: block; color: var(--muted); font-size: 12px; }
+    .ref-list button.on { background: var(--accent); color: var(--accent-ink); }
+    .ref-list button.on small { color: color-mix(in srgb, var(--accent-ink) 78%, transparent); }
+    .ref-detail {
+      background: var(--bg2); border: 1px solid var(--line); border-radius: 11px; padding: 16px;
+      align-self: start; min-width: 0;
+    }
+    .ref-detail h3 { margin: 0 0 4px; color: var(--accent); }
+    .ref-detail .meta { color: var(--muted); font-size: 13px; margin-bottom: 6px; }
+    .ref-detail .stats { color: var(--teal); font-size: 13.5px; white-space: pre-line; margin-bottom: 10px; }
+    .ref-detail .body { white-space: pre-line; font-size: 14px; overflow-wrap: anywhere; }
+    .ref-detail .body[dir="ltr"] { font-family: system-ui, sans-serif; line-height: 1.65; }
+
+    /* Dice chips */
+    .dice-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 8px 0; }
+    .die-chip {
+      background: var(--card2); border: 1px solid color-mix(in srgb, var(--teal) 45%, var(--line));
+      color: var(--teal); border-radius: 999px; padding: 4px 12px; font-weight: 700; font-size: 13px;
+      cursor: pointer; direction: ltr; unicode-bidi: isolate;
+    }
+    .die-chip:hover { background: var(--teal); color: #111827; }
+
+    /* Visual Dej screen map & honest badges */
+    .dej-map {
+      direction: ltr;
+      position: relative;
+      height: 295px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(rgba(193,181,255,0.06) 1px, transparent 1px) 0 0 / 28px 28px,
+        linear-gradient(90deg, rgba(193,181,255,0.06) 1px, transparent 1px) 0 0 / 28px 28px,
+        radial-gradient(circle at 50% 45%, rgba(125,228,200,0.09), transparent 55%),
+        var(--bg2);
+      padding: 10px;
+      margin: 12px 0;
+      overflow: hidden;
+    }
+    .dm-box {
+      position: absolute;
+      background: color-mix(in srgb, var(--card) 92%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 42%, var(--line));
+      border-radius: 10px;
+      padding: 6px 9px;
+      font-size: 12px;
+      line-height: 1.45;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.22);
+      direction: rtl;
+      text-align: start;
+    }
+    html[dir="ltr"] .dm-box { direction: ltr; }
+    .dm-box b { color: var(--accent); display: block; font-size: 12px; margin-bottom: 1px; }
+    .dm-box span { color: var(--muted); font-size: 11px; display: block; }
+    .dm-top-left { top: 10px; left: 10px; max-width: 56%; }
+    .dm-top-right { top: 10px; right: 10px; max-width: 38%; border-color: color-mix(in srgb, var(--blue) 45%, var(--line)); }
+    .dm-top-right b { color: var(--blue); }
+    .dm-panel { top: 76px; left: 10px; width: 175px; border-style: dashed; border-color: color-mix(in srgb, var(--amber) 50%, var(--line)); }
+    .dm-panel b { color: var(--amber); }
+    .dm-tools { right: 10px; top: 50%; transform: translateY(-42%); width: 148px; border-color: color-mix(in srgb, var(--teal) 50%, var(--line)); }
+    .dm-tools b { color: var(--teal); }
+    .dm-corner { bottom: 10px; left: 10px; max-width: 30%; }
+    .dm-dock { bottom: 10px; left: 50%; transform: translateX(-50%); max-width: 38%; text-align: center; border-color: color-mix(in srgb, var(--amber) 50%, var(--line)); }
+    .dm-dock b { color: var(--amber); }
+    .dm-zoom { bottom: 10px; right: 10px; max-width: 24%; }
+    .dm-center {
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      text-align: center; color: var(--muted); font-size: 12px; pointer-events: none;
+      direction: rtl;
+    }
+    html[dir="ltr"] .dm-center { direction: ltr; }
+    .dm-center strong { display: block; color: var(--text); font-size: 13.5px; }
+    .tag-auto, .tag-manual, .tag-semi {
+      display: inline-block; font-size: 11.5px; font-weight: 700;
+      padding: 2px 9px; border-radius: 999px; white-space: nowrap;
+    }
+    .tag-auto { background: color-mix(in srgb, var(--teal) 18%, transparent); color: var(--teal); border: 1px solid color-mix(in srgb, var(--teal) 40%, transparent); }
+    .tag-semi { background: color-mix(in srgb, var(--amber) 18%, transparent); color: var(--amber); border: 1px solid color-mix(in srgb, var(--amber) 40%, transparent); }
+    .tag-manual { background: color-mix(in srgb, var(--coral) 16%, transparent); color: var(--coral); border: 1px solid color-mix(in srgb, var(--coral) 38%, transparent); }
+
+    /* Footer */
+    footer.foot {
+      margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--line);
+      font-size: 12.5px; color: var(--muted);
+    }
+
+    @media (max-width: 860px) {
+      .dej-map { height: auto; display: grid; grid-template-columns: 1fr; gap: 8px; }
+      .dm-box, .dm-center { position: static; transform: none; max-width: none; width: auto; }
+      .shell, body.embed .shell { grid-template-columns: 1fr; padding: 10px; }
+      nav.toc {
+        position: static; max-height: none; display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 5px; padding: 8px;
+      }
+      nav.toc .toc-search, nav.toc .toc-group { display: none; }
+      nav.toc button { width: auto; white-space: nowrap; margin: 0; flex: 0 0 auto; }
+      .abilities { grid-template-columns: repeat(3, 1fr); }
+      .ref-layout { grid-template-columns: 1fr; }
+      .ref-list { max-height: 30vh; }
+      .flow-arrow { display: none; }
+    }
+  #glBody{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:14px;margin-top:16px}
+#glBody article{margin:0;min-width:0;overflow-wrap:anywhere}
+#glBody article[hidden]{display:none}
+#glBody p{line-height:1.9}
+#glBody p+p{border-top:1px solid var(--border);padding-top:10px;color:var(--muted)}
+#glBody .badge{white-space:normal}
+#pages li{margin-block:6px}
+</style>
+<link rel="stylesheet" href="/welcome/guide.css"></head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <a class="logo" id="homeLogo" href="/welcome" aria-label="دژ"></a>
+      <div>
+        <h1 id="hdrTitle">راهنمای کامل دژ و D&amp;D</h1>
+        <small id="hdrSub">بر اساس کتاب Yadollah’s Guide to D&amp;D (ویرایش نهایی، ۷۱۵ صفحه) + SRD 5.1</small>
+      </div>
+    </div>
+    <div class="bar"><a class="homeNav btn" id="backHome" href="/welcome">خانه</a>
+      <button id="langBtn" class="lang-btn" type="button" title="Switch language / تغییر زبان">EN</button>
+      <button id="themeBtn" type="button" title="Toggle theme / تغییر پوسته">☀ / ☾</button>
+      <button id="bookBtn" type="button">انتخاب PDF یدالله</button>
+      <input id="bookFile" type="file" accept="application/pdf" hidden />
+      <a id="featLink" class="btn" href="/Features.html" target="_blank" rel="noopener">امکانات</a>
+    </div>
+  </header>
+
+  <div class="shell">
+    <nav class="toc" id="toc" aria-label="TOC">
+      <input id="tocSearch" class="toc-search" type="search" placeholder="دنبال کدام بخش می‌گردی؟" />
+      <div id="tocItems"></div>
+    </nav>
+
+    <main class="content">
+      <div id="pages"></div>
+
+      <footer class="foot" id="footer">
+        <div id="footText"></div>
+        <details style="margin-top:8px;">
+          <summary id="licTitle">منابع و مجوزها</summary>
+          <div class="det-body" dir="ltr">
+            Guide structure and Persian terminology align with <em>Yadollah’s Guide to D&amp;D – Final Edition</em> (715 pages, offline page index via <code>/reference.json</code>). Selecting a PDF only opens it locally in your browser.
+            Supplemental 5e SRD 5.1 rules (Critical Hits, Death Saving Throws, Short/Long Rest summary, spells/monsters/gear/conditions):
+            This work includes material taken from the System Reference Document 5.1 (“SRD 5.1”) by Wizards of the Coast LLC, available under CC BY 4.0. Selected records from <code>5e-bits/5e-database</code> have been condensed for offline use.
+            <a href="/Reference-license.txt" target="_blank" rel="noopener">MIT License</a>.
+          </div>
+        </details>
+      </footer>
+    </main>
+  </div>
+
+<script type="module">
+const $ = (id) => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const embed = window.parent !== window;
+if (embed) document.body.classList.add("embed");
+const isHost = embed && params.has("manager");
+const canReadBook = params.has("source") && embed;
+
+const LANG_KEY = "dej.lang";
+function initialLang() {
+  const q = (params.get("lang") || "").toLowerCase();
+  if (q === "fa" || q === "en") return q;
+  const h = location.hash.replace("#", "").toLowerCase();
+  if (h === "fa" || h === "en") return h;
+  try {
+    const saved = localStorage.getItem(LANG_KEY);
+    if (saved === "fa" || saved === "en") return saved;
+  } catch {}
+  return "fa";
+}
+let lang = initialLang();
+
+if (localStorage.getItem("light") === "true") document.body.classList.add("light");
+
+const norm = (t) =>
+  String(t || "")
+    .toLowerCase()
+    .replace(/[يى]/g, "ی")
+    .replace(/ك/g, "ک")
+    .replace(/[۰-۹]/g, (x) => "۰۱۲۳۴۵۶۷۸۹".indexOf(x))
+    .replace(/[\u200c\s]+/g, " ")
+    .trim();
+
+let db = { index: [], items: [] };
+let dbLoaded = false;
+let fileURL = null;
+
+function sendParent(type, value) {
+  if (!embed) return;
+  window.parent.postMessage({ dejGuide: true, type, value }, location.origin);
+}
+function openPdfPage(page) {
+  if (!page) return;
+  if (fileURL) window.open(fileURL + "#page=" + page, "_blank", "noopener");
+  else if (canReadBook) sendParent("page", page);
+  else $("bookFile").click();
+}
+function triggerRoll(formula) {
+  if (embed) sendParent("roll", formula);
+  else {
+    navigator.clipboard?.writeText(formula).catch(() => {});
+    alert(lang === "fa"
+      ? `فرمول «${formula}» کپی شد. داخل میز دژ، پنل تاس را باز کنید و آن را بزنید.`
+      : `Copied "${formula}". Open the Dice panel inside Dej and paste it to roll.`);
+  }
+}
+
+$("bookBtn").onclick = () => $("bookFile").click();
+$("bookFile").onchange = (e) => {
+  const f = e.target.files[0];
+  if (!f) return;
+  if (fileURL) URL.revokeObjectURL(fileURL);
+  fileURL = URL.createObjectURL(f);
+  updateHeaderText();
+  if (activeSection === "reference" && selectedRef) renderRefDetail(selectedRef);
+};
+$("themeBtn").onclick = () => {
+  const isLight = document.body.classList.toggle("light");
+  try { localStorage.setItem("light", String(isLight)); } catch {}
+};
+$("langBtn").onclick = () => {
+  lang = lang === "fa" ? "en" : "fa";
+  try { localStorage.setItem(LANG_KEY, lang); } catch {}
+  renderAll();
+};
+
+/* ---------------- BILINGUAL GUIDE CONTENT ---------------- */
+const UI = {
+  fa: {
+    title: "راهنمای کامل دژ و D&D",
+    sub: "بر اساس کتاب Yadollah’s Guide to D&D (ویرایش نهایی، ۷۱۵ صفحه) + SRD 5.1",
+    switchTo: "EN",
+    pickPdf: "انتخاب PDF یدالله",
+    pdfReady: "PDF یدالله آماده است ✓",
+    features: "امکانات",
+    searchPh: "جست‌وجوی سریع در راهنما…",
+    foot: "این راهنما کاملاً آفلاین و روی شبکه محلی (LAN) کار می‌کند. شماره‌های صفحه به PDF کتاب «Yadollah’s Guide to D&D – Final Edition» اشاره دارند.",
+    lic: "منابع و مجوزها",
+    gStart: "شروع سریع و مبانی",
+    gPlay: "قوانین اصلی D&D",
+    gApp: "استفاده از میز دژ",
+    gRef: "مرجع و واژه‌نامه",
+    openPage: (p) => `یدالله • ص ${p}`,
+    rollNow: (f) => `پرتاب ${f}`,
+    copyRoll: (f) => `کپی ${f}`,
+    refTabs: {
+      book: "فهرست یدالله (۲۸۳۷)",
+      spell: "Spellها (۳۱۹)",
+      monster: "موجودات (۳۳۴)",
+      gear: "تجهیزات (۲۳۷)",
+      condition: "Conditionها (۱۵)",
+      saved: "نشان‌شده‌ها",
+    },
+    allChapters: "همهٔ فصل‌ها",
+    refSearchPh: "نام، موضوع یا شماره صفحه…",
+    noResult: "موردی پیدا نشد",
+    countLabel: (n) => `${n.toLocaleString("fa-IR")} مورد`,
+    more: "بارگذاری بیشتر…",
+    save: "نشان‌گذاری",
+    unsave: "حذف نشان",
+    addMonster: "افزودن به نبرد",
+    applyCond: "ثبت روی مهره",
+    openSrd: "مشاهده توضیح SRD",
+  },
+  en: {
+    title: "Dej & D&D Complete Guide",
+    sub: "Based on Yadollah’s Guide to D&D (Final Edition, 715 pages) + SRD 5.1",
+    switchTo: "FA",
+    pickPdf: "Load Yadollah PDF",
+    pdfReady: "PDF Loaded ✓",
+    features: "Features",
+    searchPh: "Quick search this guide…",
+    foot: "This guide runs 100% offline over LAN. Page numbers refer to “Yadollah’s Guide to D&D – Final Edition” PDF.",
+    lic: "Sources & Licenses",
+    gStart: "Quick Start & Basics",
+    gPlay: "Core D&D Rules",
+    gApp: "Using Dej Tabletop",
+    gRef: "Reference & Glossary",
+    openPage: (p) => `Yadollah • p.${p}`,
+    rollNow: (f) => `Roll ${f}`,
+    copyRoll: (f) => `Copy ${f}`,
+    refTabs: {
+      book: "Yadollah Index (2,837)",
+      spell: "Spells (319)",
+      monster: "Monsters (334)",
+      gear: "Gear (237)",
+      condition: "Conditions (15)",
+      saved: "Saved",
+    },
+    allChapters: "All Chapters",
+    refSearchPh: "Name, topic, or page number…",
+    noResult: "No matches found",
+    countLabel: (n) => `${n} items`,
+    more: "Load more…",
+    save: "Bookmark",
+    unsave: "Remove Bookmark",
+    addMonster: "Add to Combat",
+    applyCond: "Apply to Token",
+    openSrd: "View SRD Entry",
+  },
+};
+
+const NAV = [
+  {id:"first",group:"gStart",fa:"اولین بازی من",en:"My first game"},
+  {id:"hoststart",group:"gStart",fa:"گرداندن اولین جلسه",en:"Run your first session"},
+  { id: "dej101", group: "gStart", fa: "آشنایی با میز دژ", en: "Tour the table" },
+  { id: "quickstart", group: "gStart", fa: "شروع سریع در ۵ دقیقه", en: "5-Minute Quick Start" },
+  { id: "flow", group: "gStart", fa: "چطور بازی پیش می‌رود؟", en: "How a Session Works" },
+  { id: "sheet", group: "gStart", fa: "خواندن برگهٔ شخصیت", en: "Reading Your Character Sheet" },
+  { id: "dice", group: "gPlay", fa: "تاس‌ها و آزمون‌ها (d20)", en: "Dice & Checks (d20)" },
+  { id: "combat", group: "gPlay", fa: "مبارزه قدم‌به‌قدم", en: "Combat Step by Step" },
+  { id: "spells", group: "gPlay", fa: "مبانی جادوگری (Spells)", en: "Spellcasting Basics" },
+  { id: "yadollah", group: "gPlay", fa: "نکات و فلسفهٔ کتاب یدالله", en: "Yadollah’s Guide Notes" },
+  { id: "controls", group: "gApp", fa: "ابزارها و میانبرهای دژ", en: "Dej Tools & Shortcuts" },
+  { id: "faq", group: "gApp", fa: "وقتی به مشکل می‌خوریم", en: "Troubleshooting & FAQ" },
+  { id: "glossary", group: "gRef", fa: "واژه‌نامه دوزبانه D&D", en: "Bilingual D&D Glossary" },
+  { id: "reference", group: "gRef", fa: "مرجع زنده کتاب و SRD", en: "Live Book & SRD Browser" },
+];
+
+const GLOSSARY = [
+ [
+  "AC (Armor Class)",
+  "کلاس زره",
+  "زره نگهبان ۱۵ است. اگر مجموع حمله‌ات ۱۵ شود، ضربه می‌خورد. در حمله، مساوی هم کافی است.",
+  "The guard has AC 15. A total of 15 hits. A tie goes to the attacker."
+ ],
+ [
+  "HP (Hit Points)",
+  "جان",
+  "از ۱۲ جانت ۵ تا کم شد؟ حالا ۷ جان داری. عدد فعلی را تغییر بده، سقف جانت هنوز ۱۲ است.",
+  "You took 5 damage with 12 HP left. Mark 7 as your current HP and leave your maximum alone."
+ ],
+ [
+  "Temp HP",
+  "جان موقت",
+  "۳ جان موقت داری و ۵ آسیب می‌خوری. اول آن ۳ تا می‌سوزد و فقط ۲ تا از جان اصلی‌ات کم می‌شود.",
+  "With 3 temporary HP, a 5-point hit costs you just 2 regular HP."
+ ],
+ [
+  "Hit Dice",
+  "تاس جان",
+  "کنار آتش کمی نفس می‌گیری. در استراحت کوتاه می‌توانی تاس جان خرج کنی و به اندازهٔ نتیجه به‌علاوهٔ تعدیل‌گر بنیه جان بگیری.",
+  "Catching your breath by the fire? Spend a Hit Die during a short rest and add your Constitution modifier to the roll to regain HP."
+ ],
+ [
+  "DM (Dungeon Master)",
+  "گرداننده",
+  "«پشت در صدای قدم می‌شنوی. چه کار می‌کنی؟» گرداننده دنیا را توصیف می‌کند و وقتی نتیجه نامعلوم است می‌گوید چه تاسی بریزی.",
+  "“You hear footsteps behind the door. What do you do?” The DM describes the world and calls for a roll when the outcome is uncertain."
+ ],
+ [
+  "PC / NPC",
+  "شخصیت بازیکن و شخصیت غیربازیکن",
+  "تو تصمیم می‌گیری کماندارت چه بگوید. او PC توست. گرداننده جواب آهنگر را می‌دهد. آهنگر یک NPC است.",
+  "You speak for your archer, a PC. The DM answers as the blacksmith, an NPC."
+ ],
+ [
+  "Ability Score & Modifier",
+  "امتیاز و تعدیل‌گر",
+  "اگر قدرتت ۱۶ باشد، تعدیل‌گرت ۳+ است. برای بلند کردن تخته‌سنگ معمولاً همان ۳ را به تاس اضافه می‌کنی.",
+  "Strength 16 gives you a +3 modifier. When you try to lift a boulder, add 3 to the roll."
+ ],
+ [
+  "Proficiency Bonus",
+  "پاداش تسلط",
+  "در مخفی‌کاری آموزش دیده‌ای؟ پاداش تسلط را هم حساب کن. اگر روی برگه کنار Stealth عدد نهایی نوشته شده، دوباره اضافه‌اش نکن.",
+  "Trained in Stealth? Add your proficiency bonus once. If your sheet already shows the full Stealth bonus, use that number as written."
+ ],
+ [
+  "Ability Check",
+  "آزمون توانایی",
+  "می‌خواهی از دیوار خیس بالا بروی؟ گرداننده ممکن است آزمون قدرت با مهارت ورزشکاری بخواهد. یک d20 بریز و پاداش مربوط را اضافه کن.",
+  "Climbing a slick wall? The DM might ask for Strength (Athletics). Roll a d20 and add the relevant bonus."
+ ],
+ [
+  "Saving Throw (Save)",
+  "تاس نجات",
+  "زمین زیر پایت خالی می‌شود. گرداننده می‌گوید «نجات چابکی بده» تا ببینید لبهٔ گودال را می‌گیری یا نه.",
+  "The floor gives way. Make a Dexterity saving throw to see if you catch the ledge."
+ ],
+ [
+  "Attack Roll",
+  "تاس حمله",
+  "اول ببین تیرت به هدف می‌خورد یا نه. یک d20 با پاداش حمله بریز. اگر زدی، بعد تاس آسیب را بریز.",
+  "First roll a d20 and add your attack bonus. If the arrow hits, roll damage next."
+ ],
+ [
+  "DC (Difficulty Class)",
+  "درجهٔ سختی",
+  "سختی باز کردن قفل ۱۳ است. روی تاس ۹ آوردی و پاداشت ۴ است. جمعش ۱۳ می‌شود و قفل باز می‌شود.",
+  "The lock has DC 13. You roll a 9 and add 4. That meets the DC, so the lock clicks open."
+ ],
+ [
+  "Advantage / Disadvantage",
+  "برتری و ضعف",
+  "دو بار d20 ریختی و ۶ و ۱۷ آوردی. با برتری ۱۷ را بردار، با ضعف ۶ را. بعد پاداش را اضافه کن.",
+  "You rolled a 6 and a 17. With advantage keep 17, with disadvantage keep 6. Add your bonus afterward."
+ ],
+ [
+  "Initiative",
+  "ترتیب نوبت‌ها",
+  "همین که نبرد شروع شد، یک d20 بریز و پاداش ابتکار عمل را اضافه کن. هرکس عدد بالاتری دارد زودتر بازی می‌کند.",
+  "When the fight breaks out, roll a d20 and add your initiative bonus. Highest goes first."
+ ],
+ [
+  "Round / Turn",
+  "دور و نوبت",
+  "وقتی نوبت توست تصمیم می‌گیری چه کار کنی. وقتی همه یک نوبت بازی کردند، یک دور تمام شده است.",
+  "Your turn is your chance to act. Once everyone has taken a turn, the round ends."
+ ],
+ [
+  "Action",
+  "کنش اصلی",
+  "نوبت توست. می‌توانی حمله کنی یا با کنش Dash بیشتر بدوی. معمولاً یکی را انتخاب می‌کنی.",
+  "On your turn you could attack or use Dash to run farther. Normally you pick one."
+ ],
+ [
+  "Bonus Action",
+  "کنش اضافه",
+  "اگر قابلیتی مثل Cunning Action داری، می‌توانی در نوبتت مثلاً با کنش اضافه پنهان شوی و کنش اصلی را برای حمله نگه داری.",
+  "A rogue with Cunning Action can try to hide as a bonus action and still have an action left to attack."
+ ],
+ [
+  "Reaction",
+  "واکنش",
+  "گاهی وسط نوبت دیگری هم می‌توانی کاری بکنی. اگر واکنشت را خرج کردی، تا شروع نوبت بعدی خودت باید صبر کنی.",
+  "You can sometimes act on someone else’s turn. Once you spend your reaction, it returns at the start of your next turn."
+ ],
+ [
+  "Opportunity Attack (AoO)",
+  "حملهٔ فرصت",
+  "اگر از دسترس دشمنی که تو را می‌بیند بیرون بروی، ممکن است با واکنشش ضربه بزند. برای عقب‌نشینی امن از Disengage استفاده کن.",
+  "Walk out of a foe’s reach while they can see you and they may use a reaction to strike. Disengage first to avoid that hit."
+ ],
+ [
+  "Cover (Half / 3/4 / Full)",
+  "پوشش",
+  "پشت دیوار کوتاه پناه گرفته‌ای؟ پوشش نصفه به کلاس زره و نجات چابکی ۲ واحد و پوشش سه‌چهارم ۵ واحد اضافه می‌کند. پشت پوشش کامل نمی‌شود مستقیم هدف گرفت.",
+  "A low wall might grant half cover (+2 to AC and Dexterity saves). Three-quarters gives +5. Total cover prevents direct targeting."
+ ],
+ [
+  "Cantrip",
+  "جادوی سطح صفر",
+  "برای روشن کردن راه از Light استفاده کن. این جادو جایگاه جادو مصرف نمی‌کند.",
+  "Cast Light to see your way down the tunnel. It won’t cost you a spell slot."
+ ],
+ [
+  "Spell Slot",
+  "جایگاه جادو",
+  "دو جایگاه سطح یک داری. اگر یکی را برای درمان خرج کنی، یکی برای ادامهٔ راه می‌ماند.",
+  "You have two first-level slots. Spend one on a healing spell and you have one left."
+ ],
+ [
+  "Concentration",
+  "تمرکز",
+  "روی یک جادو تمرکز کرده‌ای و ۲۴ آسیب می‌خوری. برای حفظ جادو نجات بنیه با سختی ۱۲ بده. سختی، عدد بزرگ‌تر بین ۱۰ و نصف آسیب با گرد کردن رو به پایین است.",
+  "You take 24 damage while concentrating. Make a DC 12 Constitution save to keep the spell going. Use 10 or half the damage rounded down, whichever is higher."
+ ],
+ [
+  "Ritual",
+  "اجرای آیینی",
+  "اگر توانایی اجرای آیینی داری و جادو برچسب Ritual دارد، با ده دقیقه وقت بیشتر می‌توانی یک جایگاه جادو ذخیره کنی.",
+  "If you can cast this spell as a ritual, spend ten extra minutes casting it to save a spell slot."
+ ],
+ [
+  "Critical Hit / Fail",
+  "ضربهٔ بحرانی و خطای قطعی",
+  "در تاس حمله اگر خود تاس ۲۰ شد، تاس‌های آسیب را دو برابر کن. مثلاً 1d8+3 می‌شود 2d8+3. اگر خود تاس ۱ شد، حمله خطا می‌رود.",
+  "A natural 20 on an attack doubles the damage dice. For example, 1d8+3 becomes 2d8+3. A natural 1 misses."
+ ],
+ [
+  "Death Saving Throw",
+  "نجات از مرگ",
+  "اگر نوبتت با صفر جان شروع شد و هنوز پایدار نشده‌ای، تاس نجات از مرگ بریز. سه موفقیت پایدارت می‌کند و سه شکست به مرگ می‌انجامد.",
+  "Starting your turn at 0 HP and still unstable? Roll a death save. Three successes stabilize you. Three failures mean death."
+ ],
+ [
+  "Short Rest / Long Rest",
+  "استراحت کوتاه و بلند",
+  "یک ساعت توقف داری؟ در استراحت کوتاه می‌توانی تاس جان خرج کنی. بعد از استراحت بلندِ هشت‌ساعته در قواعد ۲۰۱۴ تمام جانت برمی‌گردد.",
+  "An hour to spare? Spend Hit Dice on a short rest. Under the 2014 rules, finishing an eight-hour long rest restores your HP."
+ ],
+ [
+  "Condition",
+  "وضعیت",
+  "اگر زمین خورده‌ای و مهره‌ات نشان Prone دارد، برای بلند شدن باید نصف سرعت حرکتت را خرج کنی.",
+  "If your token is marked Prone, standing up costs half your speed."
+ ],
+ [
+  "Token / Fog of War",
+  "مهره و مه جنگ",
+  "مهره نشان می‌دهد کجای نقشه ایستاده‌ای. گرداننده می‌تواند پشت در بسته را با مه جنگ بپوشاند و وقتی در را باز کردی آن بخش را نشان بدهد.",
+  "Your token marks where you stand. The DM can hide the room beyond a locked door with fog, then reveal it when the door opens."
+ ]
+];
+function pageFirst(fa){
+ const t=(a,b)=>fa?a:b;
+ const go=(id,a,b)=>'<button type="button" data-go="'+id+'">'+t(a,b)+'</button>';
+ return '<div class="section-head"><h2>'+t("امشب چه نقشی داری؟","Who are you playing tonight?")+'</h2></div>'+
+ '<div class="bar"><button id="playerPath" data-go="first" class="'+(activeSection==="first"?"primary":"")+'">'+t("بازیکنم","I’m a player")+'</button><button id="dmPath" data-go="hoststart" class="'+(activeSection==="hoststart"?"primary":"")+'">'+t("بازی رو می‌گردونم","I’m running the game")+'</button></div>'+
+ (activeSection==="hoststart"?
+ '<div class="card"><h3>'+t("اول یک صحنه بچین","Set the scene")+'</h3><ol><li>'+t("در صفحهٔ اصلی «ایجاد اتاق» را بزن. کد هشت‌کاراکتری اتاق یا لینک دعوت شبکه را برای گروه بفرست. لینک مخصوص گرداننده را پیش خودت نگه دار.","Choose Create room on the home page. Share the eight-character room code or LAN invitation with the group. Keep your DM link private.")+'</li><li>'+t("یک نقشه باز کن. اتاق‌های پشت درهای بسته را با مه جنگ بپوشان. اگر کسی مهره‌اش را نمی‌تواند حرکت بدهد، مالک مهره و مجوز حرکت او را بررسی کن.","Open a map and cover unexplored rooms with fog. If a player can’t move a token, check its owner and their movement permissions.")+'</li><li>'+t("نقشه را روی پل ببر و دوربین گروه را همگام کن. این کار فقط قاب تصویر را عوض می‌کند و مهره‌ها سر جایشان می‌مانند.","Frame the bridge and sync the group camera. Everyone sees the crossing, and the tokens stay where they are.")+'</li></ol></div>':
+ '<div class="card"><h3>'+t("از دعوت تا اولین نوبت","From invitation to first turn")+'</h3><ol><li>'+t("لینک دعوت را باز کن یا در «پیوستن به اتاق» کدی را که گرداننده فرستاده وارد کن. در «شخصیت‌های من» قهرمانت را انتخاب کن. هنوز شخصیتی نساختی؟ می‌توانی اول وارد شوی.","Open the invitation or enter the DM’s code under Join room. Pick a hero in My characters. You can also join now and make one later.")+'</li><li>'+t("اولین بار که کد بازیابی را دیدی، آن را بیرون از دستگاهت ذخیره کن. این کد کلید همهٔ شخصیت‌هایت است. فقط کد اتاق را با دوستانت به اشتراک بگذار.","When your recovery code appears, save it somewhere safe off this device. It unlocks all your characters. Only share the room code.")+'</li><li>'+t("برگهٔ آماده داری؟ بعد از ورود «ایمپورت شیت» را بزن. نام، جان و کلاس زره را بررسی کن و شخصیت را به بازی اضافه کن. از «بازیکنان» به «شخصیت‌های من» برو و «افزودن از میز» را بزن تا برای بعد هم بماند.","Already have a sheet? Once inside, choose Import sheet. Check the name, HP and AC before adding it. Go to Players → My characters → Add from table to keep a copy for later.")+'</li></ol></div>')+
+ '<div class="card"><h3>'+t("پل زیر پایت می‌لرزد","The bridge sways underfoot")+'</h3><p>'+t("گرداننده می‌گوید «طناب پل ریش‌ریش شده و رودخانه خروشان است. چه کار می‌کنی؟» بازیکن جواب می‌دهد «طنابم را به درخت می‌بندم و آرام جلو می‌روم.»","The DM says, “The ropes are fraying and the river is roaring. What do you do?” A player answers, “I tie my rope to a tree and edge forward.”")+'</p><p>'+t("اگر گرداننده آزمون آکروباتیک با سختی ۱۲ خواست و پاداشت ۳ بود، روی تاس ۹ یا بیشتر لازم داری. اگر کمتر آوردی، شاید از پل آویزان شوی و دوستت برای نجاتت دست دراز کند. ادامهٔ داستان را با هم بسازید.","If the DM calls for a DC 12 Acrobatics check and your bonus is +3, you need a 9 or higher. Roll lower and you might end up dangling from the bridge as a friend reaches out. What happens next is up to your table.")+'</p><div class="bar">'+go("dice","چطور تاس بریزم؟","How do I roll?")+go("glossary","معنی اصطلاحات","Look up a term")+go("dej101","گشت‌وگذار روی میز","Tour the table")+'</div></div>'+
+ '<div class="card"><h3>'+t("صدای باران روی پل","Rain on the bridge")+'</h3><p>'+t("گرداننده در «موسیقی» می‌تواند برای همه باران یا باد و برف پخش کند و بلندی صدای محیط را جدا از موسیقی تغییر بدهد. با «همراه آب‌وهوا» صدا هم با تغییر هوای صحنه عوض می‌شود.","In Music, the DM can play rain or snowy wind for everyone and set its volume separately. Choose Follow weather to let the sound change with the scene.")+'</p><p>'+t("صدا نمی‌شنوی؟ اگر «شنیدن صدای میز» را می‌بینی روی آن بزن. بعد «صدای دستگاه من» را بررسی کن. کم کردن این صدا روی بقیه اثری ندارد.","Can’t hear the rain? Click Enable table audio if it appears, then check My device volume. Turning it down won’t affect anyone else.")+'</p></div>'+
+ '<div class="bar">'+go("quickstart","راه‌اندازی و ورود","Set up and join")+go("controls","ابزارها و میانبرها","Tools and shortcuts")+go("faq","به مشکل خوردم","Get help")+'</div>';
+}
+
+function pageDej101(isFa) {
+  if (isFa) return `
+    <div class="hero">
+      <h2>اولین ماجراجویی در دژ</h2>
+      <p>گرداننده در صفحهٔ اصلی «ایجاد اتاق» را می‌زند و کد هشت‌کاراکتری را برای گروه می‌فرستد. بازیکنان صفحهٔ دژ را روی شبکهٔ میزبان باز می‌کنند، «پیوستن به اتاق» را می‌زنند و کد را وارد می‌کنند. لینک دعوت هم همچنان کار می‌کند. برای اتاق قبلی، گرداننده از پنجرهٔ دعوت «ایجاد کد اتاق» را می‌زند.</p>
+      <div class="bar">
+        <button class="primary" type="button" data-go="quickstart">قدم بعدی: راه‌اندازی در ۵ دقیقه ←</button>
+        <button type="button" data-go="controls">دیدن همه‌ی ابزارها و میانبرها</button>
+        <button type="button" class="die-chip" data-roll="1d20+5">تست تاس: 1d20+5</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>۱. نقشه‌ی صفحه‌ی دژ (کجا چی هست؟)</h3>
+      <p>وقتی وارد بازی میشی، صفحه دقیقاً این شکلی چیده شده — همه دکمه‌ها گوشه‌ها هستن تا وسط صفحه برای نقشه باز بمونه:</p>
+      <div class="dej-map" aria-label="Dej Screen Layout">
+        <div class="dm-box dm-top-left">
+          <b>بالا-چپ (#actions) — نوار اصلی</b>
+          <span>بازیکنان • تاس • نوبت‌ها • گفتگو • موسیقی • لایه‌ها | ایمپورت کاراکتر • افزونه‌ها • دعوت (لینک) • EN/فا</span>
+        </div>
+        <div class="dm-box dm-top-right">
+          <b>بالا-راست (#options) — تنظیمات ابزار</b>
+          <span>وقتی یه ابزار یا مهره انتخاب کنی، رنگ، اندازه، HP و گزینه‌هاش این بالا میاد.</span>
+        </div>
+        <div class="dm-box dm-panel">
+          <b>زیر بالا-چپ (#panel)</b>
+          <span>هر پنلی که باز کنی (مثلاً تاس، نوبت‌ها یا چت) دقیقاً همین‌جا باز میشه.</span>
+        </div>
+        <div class="dm-center">
+          <strong>وسط صفحه = نقشه بازی (Board)</strong>
+          <span>چرخ ماوس = زوم • نگه‌داشتن Space یا H = جابه‌جایی نقشه • کلیک راست روی مهره = منوی کامل</span>
+        </div>
+        <div class="dm-box dm-tools">
+          <b>راست وسط (#tools) — ابزارها</b>
+          <span>انتخاب (V) • حرکت (H) • اشاره‌گر (P) • خط‌کش (M) • نقاشی (D) • متن (T) • یادداشت • و برای DM: پاک‌کن (E)، مه (F)، دیوار و در</span>
+        </div>
+        <div class="dm-box dm-corner">
+          <b>پایین-چپ (#corner)</b>
+          <span>امکانات (منوی کامل) • راهنمای بازی • برای DM: Undo / Redo</span>
+        </div>
+        <div class="dm-box dm-dock">
+          <b>پایین-وسط (#dock)</b>
+          <span>کشوی دارایی‌ها (عکس/صدا/ویدئو) و قالب‌های آماده (Prefabs)</span>
+        </div>
+        <div class="dm-box dm-zoom">
+          <b>پایین-راست</b>
+          <span>زوم − / + و نمای کامل (۰)</span>
+        </div>
+      </div>
+      <div class="callout tip">
+        <b>یه فوت کوزه‌گری برای شروع:</b>
+        روی هر مهره (Token) که روی نقشه هست <b>دبل‌کلیک</b> کن یا بعد از انتخابش <b>Enter</b> بزن تا سریع برگه‌ی شخصیت، HP و گزینه‌هاش رو ببینی. با <b>Space</b> هم هر وقت خواستی دستت رو بذار و نقشه رو تکون بده!
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>۲. یک نبرد کوتاه برای تمرین</h3>
+      <p>برای این‌که دست‌تون راه بیفته، یه مبارزه‌ی کوچیک با Master Oogway و یه Goblin رو دقیقاً این‌جوری تست کنید:</p>
+      <ol>
+        <li><b>DM نقشه رو می‌ذاره:</b> از پایین-وسط (<b>دارایی‌ها</b>) یا منوی <b>امکانات</b> صحنه و نقشه رو بیار. اگر نقشه نداری هم گرید خالی کاملاً جواب میده!</li>
+        <li><b>بازیکن شخصیتش رو میاره:</b> از بالا-چپ بزن روی <b>ایمپورت کاراکتر</b>، فایل PDF یا عکس <b>Master Oogway</b> رو بنداز داخلش (<b>کاملاً آفلاین و بدون نیاز به API Key!</b>)، یه نگاه به اعداد بنداز و بزن <b>افزودن به بازی</b>. مهره‌اش روی نقشه ظاهر میشه.</li>
+        <li><b>DM یه دشمن می‌ذاره:</b> یه مهره بساز (اسمش مثلاً <code>Goblin</code>، HP بذار <code>7/7</code>، AC رو تو ذهنت یا برگه‌اش بذار <code>15</code>).</li>
+        <li><b>شروع فایت (Initiative):</b> پنل <b>نوبت‌ها</b> رو باز کن. هر کی تاس ابتکار (<code>1d20 + DEX Mod</code>) می‌ریزه و عددش رو وارد نوبت‌ها می‌کنه؛ لیست خودش از زیاد به کم مرتب میشه.</li>
+        <li><b>نوبت Master Oogway:</b>
+          <ul>
+            <li>مهره رو با ابزار <b>انتخاب (V)</b> بکش کنار گابلین (برای شمردن فاصله، <b>خط‌کش M</b> رو بردار: هر مربع = ۵ فوت).</li>
+            <li>در پنل <b>تاس</b>، تاس حمله‌ی Quarterstaff رو بزن: <button type="button" class="die-chip" data-roll="1d20+5">1d20+5</button>.</li>
+            <li>فرض کن شد <b>18</b>. DM چک می‌کنه: «۱۸ از AC گابلین (۱۵) بیشتره، خورد!»</li>
+            <li>حالا تاس دمیج رو بزن: <button type="button" class="die-chip" data-roll="1d8+3">1d8+3</button>. فرض کن شد <b>8</b>.</li>
+            <li>DM روی مهره‌ی گابلین می‌زنه و <b>HP</b> رو دستی <b>8</b> تا کم می‌کنه (میشه ۰ و گابلین می‌افته!).</li>
+          </ul>
+        </li>
+        <li><b>نوبت بعدی:</b> DM توی پنل <b>نوبت‌ها</b> دکمه‌ی <b>نفر بعد</b> رو می‌زنه تا نوبت بره رو شخصیت بعدی و راندها جلو برن!</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h3>۳. دژ چه کارهایی را خودش انجام می‌دهد؟</h3>
+      <p>خیلی مهمه از روز اول بدونید دژ دقیقاً چیکار می‌کنه تا موقع بازی سورپرایز نشید:</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>بخش</th><th>وضعیت در دژ</th><th>توضیح ساده</th></tr></thead>
+        <tbody>
+          <tr><td><b>نقشه، گرید، مهره و فاصله‌سنج</b></td><td><span class="tag-auto">خودکار و زنده</span></td><td>همه‌چی روی صفحه‌ی همه‌ی بازیکنا هم‌زمان سینک میشه.</td></tr>
+          <tr><td><b>مه جنگ، دیوار و نور داینامیک</b></td><td><span class="tag-auto">خودکار</span></td><td>اگر شعاع نور بدی و دیوار بکشی، دید بازیکن خودش محدود میشه.</td></tr>
+          <tr><td><b>تاس‌ریزی (Adv / Dis / فرمول)</b></td><td><span class="tag-auto">خودکار</span></td><td><code>engine.cjs</code> روی سرور تاس واقعی (امن و غیرقابل تقلب) می‌ریزه.</td></tr>
+          <tr><td><b>ایمپورت PDF / عکس کاراکتر شیت</b></td><td><span class="tag-auto">آفلاین و داخلی</span></td><td>با OCR ویندوز و تحلیل‌گر صفحه‌ی 5e کار می‌کنه (بدون نیاز به کلید API).</td></tr>
+          <tr><td><b>محاسبه‌ی Mod، Prof، DC جادو</b></td><td><span class="tag-auto">خودکار</span></td><td>توی برگه‌ی شخصیت، اصلاح‌گرها و بونوس‌ها خودشون حساب میشن.</td></tr>
+          <tr><td><b>ترتیب نوبت (Initiative) و Round</b></td><td><span class="tag-semi">نیمه‌خودکار</span></td><td>مرتب‌سازی و رفتن به نفر بعد با دژه؛ عدد تاس اول رو خودتون وارد می‌کنید.</td></tr>
+          <tr><td><b>حمله، چک AC، کم کردن HP و Crit</b></td><td><span class="tag-manual">دستی (با DM)</span></td><td>تاس می‌ریزید، DM با AC مقایسه می‌کنه و HP دشمن رو کم می‌کنه.</td></tr>
+          <tr><td><b>قوانین حرکت، Action و Conditions</b></td><td><span class="tag-manual">دستی (با DM)</span></td><td>دژ محدودیت Action/Speed یا افکت‌های Prone/Stunned رو قفل نمی‌کنه.</td></tr>
+          <tr><td><b>ابیلیتی‌های کلاس و نژاد</b></td><td><span class="tag-manual">متنی / دستی</span></td><td>توی برگه‌ی شخصیت ذخیره و نشون داده میشن (مثلاً Martial Arts یا Shell Defense)، اما افکتشون رو خودتون موقع بازی اعمال می‌کنید.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout info">
+        <b>چرا این‌طوری خوبه؟</b>
+        چون دقیقاً مثل دور میز واقعی D&D آزادی کامل دارید! هر وقت قانون یا شرایطی توی داستان خاص بود (House Rule)، دژ دست‌وپاتون رو نمی‌بنده.
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>۴. این همه ابزار هست، از کجا شروع کنیم؟ (نقشه‌ی ساده‌ی یادگیری)</h3>
+      <div class="grid">
+        <div class="mini"><strong>بازیکن تازه؟</strong><p>فقط این ۳ چیز رو بلد باش: <b>ایمپورت کاراکتر</b>، جابه‌جایی مهره‌ی خودت (<b>V</b>)، و ریختن تاس توی پنل <b>تاس</b>. بقیه رو توی جریان بازی یاد می‌گیری!</p></div>
+        <div class="mini"><strong>DM تازه‌کار؟</strong><p>با یه نقشه ساده، ۲–۳ مهره، پنل <b>نوبت‌ها</b> و دکمه‌ی <b>دعوت (Link)</b> شروع کن. مه جنگ و موسیقی رو برای جلسه‌ی دوم نگه دار.</p></div>
+        <div class="mini"><strong>قوانین D&amp;D رو بلد نیستی؟</strong><p>بخش‌های <b>چطور بازی پیش می‌رود؟</b>، <b>خواندن Character Sheet</b> و <b>مبارزه قدم‌به‌قدم</b> همین راهنما رو یه دور بخون — خیلی کوتاه و روانه.</p></div>
+      </div>
+    </div>`;
+  return `
+    <div class="hero">
+      <h2>Your first adventure in Dej</h2>
+      <p>Choose Create room on the home page and share the eight-character code. Players open Dej on the host network, choose Join room and enter the code. Invitation links also work. For an existing room, the DM can choose Create room code in the Invite dialog.</p>
+      <div class="bar">
+        <button class="primary" type="button" data-go="quickstart">Next: 5-Minute Setup →</button>
+        <button type="button" data-go="controls">All Tools &amp; Shortcuts</button>
+        <button type="button" class="die-chip" data-roll="1d20+5">Test Roll: 1d20+5</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>1. Map of the Dej Screen (Where Is Everything?)</h3>
+      <p>All controls sit cleanly along the edges so the middle stays open for your battle map:</p>
+      <div class="dej-map" aria-label="Dej Screen Layout">
+        <div class="dm-box dm-top-left">
+          <b>Top-Left (#actions) — Main Bar</b>
+          <span>Players • Dice • Turns • Chat • Music • Layers | Import Sheet • Extensions • Invite (Link) • FA/EN</span>
+        </div>
+        <div class="dm-box dm-top-right">
+          <b>Top-Right (#options) — Tool Options</b>
+          <span>Color, size, HP, and quick options for the active tool or selected token appear here.</span>
+        </div>
+        <div class="dm-box dm-panel">
+          <b>Under Top-Left (#panel)</b>
+          <span>Whichever panel you click (Dice, Turns, Chat, Players…) opens right here.</span>
+        </div>
+        <div class="dm-center">
+          <strong>Center = Battle Map (Board)</strong>
+          <span>Scroll = Zoom • Hold Space or H = Pan • Right-click token = Full menu</span>
+        </div>
+        <div class="dm-box dm-tools">
+          <b>Middle-Right (#tools) — Tools</b>
+          <span>Select (V) • Pan (H) • Pointer (P) • Ruler (M) • Draw (D) • Text (T) • Note • DM: Eraser (E), Fog (F), Walls &amp; Doors</span>
+        </div>
+        <div class="dm-box dm-corner">
+          <b>Bottom-Left (#corner)</b>
+          <span>Menu (Extras) • Game Guide • DM: Undo / Redo</span>
+        </div>
+        <div class="dm-box dm-dock">
+          <b>Bottom-Center (#dock)</b>
+          <span>Assets Drawer (images/audio/video) &amp; reusable Prefabs</span>
+        </div>
+        <div class="dm-box dm-zoom">
+          <b>Bottom-Right</b>
+          <span>Zoom − / + &amp; Fit Map (0)</span>
+        </div>
+      </div>
+      <div class="callout tip">
+        <b>Quick tip:</b>
+        <b>Double-click</b> any token (or select it and press <b>Enter</b>) to edit it / open its Character Sheet. Hold <b>Space</b> anytime to drag the map around.
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>2. Your Very First 5-Minute Test Fight</h3>
+      <ol>
+        <li><b>DM puts a map down:</b> Open <b>Assets</b> (bottom-center) or just use the blank grid!</li>
+        <li><b>Player imports a character:</b> Click <b>Import Sheet</b> (top-left), drop <b>Master Oogway</b> (PDF or PNG/JPG — works <b>100% offline with zero API keys</b>), review, and click <b>Add to Game</b>.</li>
+        <li><b>DM spawns a foe:</b> Create a token named <code>Goblin</code> with HP <code>7/7</code> (keep AC <code>15</code> in mind or on its sheet).</li>
+        <li><b>Roll Initiative:</b> Open the <b>Turns</b> panel. Everyone rolls <code>1d20 + DEX Mod</code> and types their number; Dej sorts the order highest to lowest.</li>
+        <li><b>Take Master Oogway’s turn:</b>
+          <ul>
+            <li>Drag your token next to the Goblin using <b>Select (V)</b> (check range with <b>Ruler M</b>; 1 square = 5 ft).</li>
+            <li>Open <b>Dice</b> and roll Quarterstaff attack: <button type="button" class="die-chip" data-roll="1d20+5">1d20+5</button>.</li>
+            <li>Say you got <b>18</b>. DM checks: “18 meets/beats AC 15 — hit!”</li>
+            <li>Roll damage: <button type="button" class="die-chip" data-roll="1d8+3">1d8+3</button>. Say you got <b>8</b>.</li>
+            <li>DM clicks the Goblin and lowers its <b>HP</b> by 8 (down to 0!).</li>
+          </ul>
+        </li>
+        <li><b>Next Turn:</b> DM clicks <b>Next</b> inside the <b>Turns</b> panel to advance turns and rounds.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h3>3. Honest Breakdown: What’s Automatic vs Manual?</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Feature</th><th>Status in Dej</th><th>Plain Explanation</th></tr></thead>
+        <tbody>
+          <tr><td><b>Map, grid, tokens &amp; ruler</b></td><td><span class="tag-auto">Automatic &amp; Live</span></td><td>Syncs in real time across every player’s browser.</td></tr>
+          <tr><td><b>Fog of War, walls &amp; dynamic light</b></td><td><span class="tag-auto">Automatic</span></td><td>Add a light radius + draw walls and vision updates automatically.</td></tr>
+          <tr><td><b>Dice rolling (Adv/Dis/formulas)</b></td><td><span class="tag-auto">Automatic</span></td><td>Server-side fair rolls via <code>engine.cjs</code>.</td></tr>
+          <tr><td><b>PDF / image sheet import</b></td><td><span class="tag-auto">Offline Built-In</span></td><td>Built-in Windows OCR + 5e spatial layout recognizer (no API key required).</td></tr>
+          <tr><td><b>Mods, Prof Bonus &amp; Spell DC</b></td><td><span class="tag-auto">Automatic</span></td><td>Calculated automatically inside the Character Sheet.</td></tr>
+          <tr><td><b>Initiative order &amp; Rounds</b></td><td><span class="tag-semi">Semi-Auto</span></td><td>Sorting &amp; advancing turns are automatic; you enter the rolled Initiative numbers.</td></tr>
+          <tr><td><b>Attack vs AC, Damage, HP &amp; Crits</b></td><td><span class="tag-manual">Manual (DM)</span></td><td>You roll; the DM checks AC and updates the target’s HP.</td></tr>
+          <tr><td><b>Action economy, Speed &amp; Conditions</b></td><td><span class="tag-manual">Manual (DM)</span></td><td>Dej does not lock movement/actions or auto-apply condition modifiers.</td></tr>
+          <tr><td><b>Class &amp; race abilities</b></td><td><span class="tag-manual">Stored Text / Manual</span></td><td>Saved and shown on the sheet (e.g. Martial Arts, Shell Defense), triggered manually at the table.</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="card">
+      <h3>4. Where Should Each Person Start?</h3>
+      <div class="grid">
+        <div class="mini"><strong>New Player?</strong><p>Just learn 3 things first: <b>Import Sheet</b>, move your token (<b>V</b>), and roll in the <b>Dice</b> panel. Pick up the rest as you play!</p></div>
+        <div class="mini"><strong>First-Time DM?</strong><p>Start with one simple map, 2–3 tokens, the <b>Turns</b> panel, and the <b>Invite (Link)</b> button. Save Fog &amp; Music for session two.</p></div>
+        <div class="mini"><strong>New to D&amp;D?</strong><p>Skim <b>How a Session Works</b>, <b>Reading Your Character Sheet</b>, and <b>Combat Step by Step</b> in this guide — short, clear, and zero fluff.</p></div>
+      </div>
+    </div>`;
+}
+
+function pageQuickStart(isFa) {
+  if (isFa) return `
+    <div class="hero">
+      <h2>از صفر تا اولین تاس در ۵ دقیقه</h2>
+      <p>برای بازی با دوستان روی وای‌فای خانه (LAN) هیچ نیازی به اینترنت یا نصب پکیج نیست. این چهار قدم را دقیق انجام دهید و بازی را شروع کنید!</p>
+      <div class="bar">
+        <button class="primary" type="button" data-go="flow">مرحله بعد: چطور بازی کنیم؟ ←</button>
+        <button type="button" data-go="reference">مرور کتاب یدالله و SRD</button>
+        <button type="button" class="die-chip" data-roll="1d20+5">تست تاس: 1d20+5</button>
+      </div>
+    </div>
+
+    <div class="flow">
+      <div class="flow-step"><span class="num">۱</span><b>اجرای میزبان</b><small>روی سیستم DM فایل <code>Start.cmd</code> را باز کنید تا سرور روی پورت <code>4187</code> بالا بیاید.</small></div>
+      <div class="flow-arrow">←</div>
+      <div class="flow-step"><span class="num">۲</span><b>دعوت بازیکنان</b><small>از نوار بالا روی نماد <b>دعوت (Link)</b> بزنید و آن لینک LAN را برای هم‌گروهی‌ها بفرستید.</small></div>
+      <div class="flow-arrow">←</div>
+      <div class="flow-step"><span class="num">۳</span><b>انتخاب زبان</b><small>دکمه <b>FA / EN</b> در نوار بالا را بزنید تا بازی و همین راهنما دوزبانه عوض شوند.</small></div>
+      <div class="flow-arrow">←</div>
+      <div class="flow-step"><span class="num">۴</span><b>ایمپورت کاراکتر</b><small>فایل PDF/تصویر/JSON برگه شخصیت را ایمپورت، بازبینی و به بازی اضافه کنید.</small></div>
+    </div>
+
+    <div class="card">
+      <h3>۱. راه‌اندازی میزبان (Host / DM)</h3>
+      <ol>
+        <li>مطمئن شوید <b>Node.js 20+</b> نصب است. داخل پوشه <code>C:\\دژ</code> روی <code>Start.cmd</code> دوبار کلیک کنید (یا در ترمینال بزنید <code>node server.cjs</code>).</li>
+        <li>پنجره سیاه سرور باید تا پایان بازی باز بماند. مرورگر میزبان به‌طور خودکار آدرس <code>http://127.0.0.1:4187/</code> را باز می‌کند.</li>
+        <li>برای اینکه کتاب PDF یدالله همیشه برای DM در دسترس باشد، می‌توانید مسیر کامل آن را در یک خط داخل <code>data/book.path</code> بگذارید و سرور را ری‌استارت کنید (یا هر زمان از دکمه <b>انتخاب PDF یدالله</b> در بالا استفاده کنید).</li>
+      </ol>
+      <div class="callout warn">
+        <b>نکته خیلی مهم برای لینک دعوت!</b>
+        هرگز آدرس <code>127.0.0.1</code> یا لینک حاوی کلید <code>?gm=...</code> را برای بازیکنان نفرستید! از دکمه <b>دعوت (Link)</b> در نوار ابزار بالا استفاده کنید تا آدرس واقعی IP شبکه محلی (مثل <code>http://192.168.1.12:4187/?room=...</code>) کپی شود.
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>۲. ورود بازیکنان (Players)</h3>
+      <ol>
+        <li>گوشی یا لپ‌تاپ بازیکن باید روی <b>همان وای‌فای / شبکه محلی</b> میزبان باشد.</li>
+        <li>لینک دعوت را باز کنید، نام خودتان را بنویسید و وارد اتاق شوید.</li>
+        <li>اگر <b>تأیید ورود</b> روشن است، DM باید پنل <b>بازیکنان</b> را باز کند و کنار نام شما تیک پذیرش را بزند.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h3>۳. ایمپورت برگه شخصیت (مثال واقعی: Master Oogway)</h3>
+      <p>در نسخه جدید <b>دژ</b>، نیازی نیست همه اعداد را دستی تایپ کنید:</p>
+      <ol>
+        <li>بعد از ورود به میز، «ایمپورت شیت» را بزن. اگر این گزینه را نمی‌بینی، از گرداننده بخواه مجوز ورود برگه را بررسی کند.</li>
+        <li>فایل <b>PDF قابل انتخاب</b>، <b>JSON</b>، متن خام یا <b>تصویر (PNG/JPG/WebP)</b> را بکشید و رها کنید.</li>
+        <li>حالت استخراج را انتخاب کنید:
+          <ul>
+            <li><b>خودکار (Auto)</b>: کاملاً بدون کلید API! اول JSON / PDF فرم‌دار / متن PDF را می‌خواند و برای <b>عکس (PNG/JPG/WebP/BMP) یا PDF اسکن‌شده</b> به‌طور خودکار از <b>OCR داخلی ویندوز + تحلیل‌گر فضایی برگه‌ی 5e</b> استفاده می‌کند (و اگر Ollama لوکال یا کلید اختیاری داشته باشی، آن را هم می‌شناسد).</li>
+            <li><b>محلی (Local)</b>: ۱۰۰٪ آفلاین روی سیستم خودت (شامل OCR داخلی ویندوز برای عکس‌ها و PDFهای تصویری).</li>
+            <li><b>AI Vision (اختیاری)</b>: فقط اگر دوست داشتی خودت کلید API (Gemini / OpenAI / Anthropic) بدهی — برای کار عادی اصلاً نیازی بهش نیست و کلید هم ذخیره نمی‌شود.</li>
+          </ul>
+        </li>
+        <li>مثلاً اگر فایل <b>Master Oogway</b> را بارگذاری کنید، پیش‌نمایش دقیق این مقادیر را می‌بینید:
+          <div class="pills">
+            <span class="pill"><b>نام:</b> Master Oogway</span>
+            <span class="pill"><b>Tortle • Monk 1 • Hermit</b></span>
+            <span class="pill"><b>AC:</b> 17</span>
+            <span class="pill"><b>HP:</b> 10/10 (1d8)</span>
+            <span class="pill"><b>Speed:</b> 30 ft</span>
+            <span class="pill"><b>Prof:</b> +2</span>
+            <span class="pill"><b>STR 17 (+3) • DEX 14 (+2) • CON 14 (+2) • INT 8 (-1) • WIS 13 (+1) • CHA 8 (-1)</b></span>
+          </div>
+        </li>
+        <li>هر عددی که علامت هشدار داشت را ویرایش کنید و دکمه <b>افزودن به بازی</b> را بزنید تا مهره (Token) و برگه کامل شخصیت روی نقشه ظاهر شود!</li>
+      </ol>
+      <div class="callout tip">
+        <b>تست سریع اتصال:</b>
+        بعد از ورود همه، یک نفر پنل <b>تاس</b> را باز کند و <button type="button" class="die-chip" data-roll="1d20+5">1d20+5</button> بریزد. اگر نتیجه در صفحه همه دیده شد، میز آمادهٔ ماجراجویی است!
+      </div>
+    </div>`;
+  return `
+    <div class="hero">
+      <h2>From Zero to Your First Roll in 5 Minutes</h2>
+      <p>No internet or npm install needed to play on your home Wi-Fi (LAN). Follow these four steps and start rolling!</p>
+      <div class="bar">
+        <button class="primary" type="button" data-go="flow">Next: How to Play →</button>
+        <button type="button" data-go="reference">Browse Yadollah &amp; SRD</button>
+        <button type="button" class="die-chip" data-roll="1d20+5">Test Roll: 1d20+5</button>
+      </div>
+    </div>
+
+    <div class="flow">
+      <div class="flow-step"><span class="num">1</span><b>Start Host</b><small>Double-click <code>Start.cmd</code> on the DM’s PC to launch port <code>4187</code>.</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><span class="num">2</span><b>Invite Players</b><small>Click the <b>Invite (Link)</b> icon in the top bar and share that LAN URL.</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><span class="num">3</span><b>Pick Language</b><small>Use the <b>FA / EN</b> toggle in the top bar (syncs with this guide).</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step"><span class="num">4</span><b>Import Sheet</b><small>Upload a PDF/Image/JSON sheet, review fields, and click Add to Game.</small></div>
+    </div>
+
+    <div class="card">
+      <h3>1. Launching the Host (DM)</h3>
+      <ol>
+        <li>Make sure <b>Node.js 20+</b> is installed. Open <code>Start.cmd</code> inside <code>C:\\دژ</code> (or run <code>node server.cjs</code>).</li>
+        <li>Keep the server terminal window open while playing. The host browser opens <code>http://127.0.0.1:4187/</code>.</li>
+        <li>Optional: put the full path to Yadollah’s PDF on one line inside <code>data/book.path</code> and restart the server (or click <b>Load Yadollah PDF</b> at the top anytime).</li>
+      </ol>
+      <div class="callout warn">
+        <b>Important Invite Rule</b>
+        Never send <code>127.0.0.1</code> or a URL containing <code>?gm=...</code> to players! Always use the <b>Invite (Link)</b> button so players receive your LAN IP (e.g. <code>http://192.168.1.12:4187/?room=...</code>).
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>2. Players Joining Over LAN</h3>
+      <ol>
+        <li>Connect every player’s phone or laptop to the <b>same Wi-Fi / LAN</b> as the host.</li>
+        <li>Open the invite link, enter your name, and enter the room.</li>
+        <li>If <b>Approval</b> is turned on, the DM opens <b>Players</b> and clicks the checkmark next to your name.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h3>3. Importing a Character Sheet (Example: Master Oogway)</h3>
+      <p>Dej lets players import D&amp;D 5e sheets instead of typing every number by hand:</p>
+      <ol>
+        <li>Click <b>Import Character Sheet</b>.</li>
+        <li>Drag-and-drop a <b>PDF</b> (selectable text or AcroForm), <b>JSON</b>, plain text, or <b>image (PNG/JPG/WebP)</b>.</li>
+        <li>Pick an extraction mode:
+          <ul>
+            <li><b>Auto</b>: zero API key needed! Reads JSON / AcroForm PDF / text PDF first, and automatically runs <b>built-in Windows OCR + Spatial 5e Layout Recognition</b> on <b>images (PNG/JPG/WebP/BMP) and scanned PDFs</b> (plus optional local Ollama if running).</li>
+            <li><b>Local</b>: 100% offline on your machine (including built-in Windows OCR for images and scanned PDFs).</li>
+            <li><b>AI Vision (Optional)</b>: only if you choose to supply your own Gemini/OpenAI/Anthropic key for a session (never required and never saved to disk).</li>
+          </ul>
+        </li>
+        <li>Example preview for <b>Master Oogway</b>:
+          <div class="pills">
+            <span class="pill"><b>Master Oogway</b></span>
+            <span class="pill"><b>Tortle • Monk 1 • Hermit</b></span>
+            <span class="pill"><b>AC:</b> 17</span>
+            <span class="pill"><b>HP:</b> 10/10 (1d8)</span>
+            <span class="pill"><b>Speed:</b> 30 ft</span>
+            <span class="pill"><b>Prof:</b> +2</span>
+            <span class="pill"><b>STR 17 (+3) • DEX 14 (+2) • CON 14 (+2) • INT 8 (-1) • WIS 13 (+1) • CHA 8 (-1)</b></span>
+          </div>
+        </li>
+        <li>Fix any flagged fields and click <b>Add to Game</b> to spawn your token with a complete D&amp;D sheet.</li>
+      </ol>
+    </div>`;
+}
+
+function pageFlow(isFa) {
+  if (isFa) return `
+    <div class="section-head">
+      <h2>چطور یک جلسه D&amp;D پیش می‌رود؟</h2>
+      <span class="badge">کتاب یدالله • ص ۵ تا ۱۲</span>
+    </div>
+    <div class="card">
+      <h3>چرخهٔ ۳ مرحله‌ای اصلی بازی</h3>
+      <p>مهم نیست وسط نبرد با اژدها باشید، در حال مذاکره با یک شاهزاده حیله‌گر باشید یا در حال گشتن یک سیاه‌چال؛ کل D&amp;D همیشه روی این حلقه ساده می‌چرخد:</p>
+      <div class="flow">
+        <div class="flow-step"><span class="num">۱</span><b>DM صحنه را توصیف می‌کند</b><small>می‌گوید کجا هستید، چه می‌بینید، می‌شنوید و چه خطری جلوی شماست.</small></div>
+        <div class="flow-arrow">←</div>
+        <div class="flow-step"><span class="num">۲</span><b>بازیکن تصمیم می‌گیرد</b><small>شما می‌گویید شخصیتتان چه کاری می‌خواهد انجام دهد (بدون نیاز به دانستن اسم قانون!).</small></div>
+        <div class="flow-arrow">←</div>
+        <div class="flow-step"><span class="num">۳</span><b>تاس (اگر لازم بود) و نتیجه</b><small>اگر نتیجه نامشخص باشد DM تاس می‌خواهد و بعد پیامد کار را روایت می‌کند.</small></div>
+      </div>
+      <div class="bar"><button type="button" class="small" data-pdf="8">${UI.fa.openPage(8)}</button></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>نقش بازیکن (Player)</h3>
+        <ul>
+          <li>فقط <b>یک شخصیت (PC)</b> را کنترل می‌کنی (مثل Master Oogway).</li>
+          <li>با تخیل تصمیم می‌گیری: «می‌خواهم پشت ستون قایم شوم»، «دروغش را بررسی می‌کنم».</li>
+          <li>روی Character Sheet منابع خودت (HP، Spell Slot، تجهیزات) را دنبال می‌کنی.</li>
+          <li>با گروه (Party) همکاری می‌کنی؛ D&amp;D رقابت بین بازیکنان نیست!</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>نقش DM (دانجن مستر)</h3>
+        <ul>
+          <li>راوی جهان، سازنده ماجرا و داور اصلی قوانین است.</li>
+          <li>همه هیولاها و <b>NPC</b>ها (مغازه‌دار، نگهبان، رئیس گابلین‌ها) را بازی می‌کند.</li>
+          <li>عدد هدف (<b>DC</b>) را تعیین می‌کند و وقتی بازیکنان کار خلاقانه‌ای می‌کنند بداهه‌پردازی می‌کند.</li>
+          <li><b>برد و باخت معمولی وجود ندارد</b> (ص ۶): هدف این است که همگی با هم داستان جذابی بسازید!</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>سه ستون ماجراجویی (ص ۱۲)</h3>
+      <div class="grid">
+        <div class="mini"><strong>۱. کاوش (Exploration)</strong><p>سفر، گشتن اتاق‌ها، کشف درهای مخفی، باز کردن قفل، عبور از تله‌ها و معماها.</p></div>
+        <div class="mini"><strong>۲. تعامل اجتماعی (Social)</strong><p>حرف زدن با NPCها، متقاعد کردن، تهدید، فریبکاری یا تشخیص دروغ با Persuasion / Insight.</p></div>
+        <div class="mini"><strong>۳. مبارزه (Combat)</strong><p>نبرد نوبتی با نقشه، Grid، Initiative، حمله‌ها، جادو و تاکتیک گروهی.</p></div>
+      </div>
+      <div class="bar" style="margin-top:10px;"><button type="button" class="small" data-pdf="12">${UI.fa.openPage(12)}</button></div>
+    </div>
+
+    <div class="card">
+      <h3>دو قانون طلایی کل کتاب (ص ۱۱)</h3>
+      <div class="grid-2">
+        <div class="callout tip">
+          <b>۱. خاص از کل بالاتر است (Specific Beats General)</b>
+          اگر یک ویژگی نژاد، کلاس، آیتم یا Spell خلاف قانون عمومی بازی حرف می‌زند، <b>قانون خاص برنده است</b>. مثلاً معمولاً نمی‌توانی از دیوار رد شوی، اما یک Spell خاص ممکن است اجازه دهد!
+        </div>
+        <div class="callout info">
+          <b>۲. همیشه گرد به پایین (Round Down)</b>
+          هر وقت عددی را در D&amp;D تقسیم کردی و اعشاری شد، <b>همیشه به پایین گرد کن</b> — حتی اگر شد <code>4.9</code>، جواب <code>4</code> است!
+        </div>
+      </div>
+    </div>`;
+  return `
+    <div class="section-head">
+      <h2>How a D&amp;D Session Works</h2>
+      <span class="badge">Yadollah’s Guide • pp. 5–12</span>
+    </div>
+    <div class="card">
+      <h3>The Core 3-Step Loop</h3>
+      <p>Whether you are fighting a dragon, bargaining with a prince, or searching a dungeon, D&amp;D always runs on the same simple loop:</p>
+      <div class="flow">
+        <div class="flow-step"><span class="num">1</span><b>DM Describes</b><small>The DM sets the scene: what you see, hear, and face.</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span class="num">2</span><b>Players Decide</b><small>Say what your character tries to do (plain language is great!).</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span class="num">3</span><b>Roll &amp; Narrate</b><small>If uncertain, the DM asks for a d20 roll, then narrates the outcome.</small></div>
+      </div>
+      <div class="bar"><button type="button" class="small" data-pdf="8">${UI.en.openPage(8)}</button></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Player Role</h3>
+        <ul>
+          <li>Control <b>one character (PC)</b> — e.g. Master Oogway.</li>
+          <li>Describe actions creatively (“I peek behind the pillar”, “I check if he’s lying”).</li>
+          <li>Track your own HP, Spell Slots, and gear on your Character Sheet.</li>
+          <li>Work with your <b>Party</b> — it’s a cooperative story, not player vs player.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>DM (Dungeon Master) Role</h3>
+        <ul>
+          <li>Narrator, world-builder, and referee.</li>
+          <li>Controls every monster and <b>NPC</b> (shopkeepers, guards, villains).</li>
+          <li>Sets target numbers (<b>DC</b>) and improvises when players try wild ideas.</li>
+          <li><b>No normal win/lose</b> (p. 6): everyone wins when the group creates a great story together!</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>The Three Pillars of Adventure (p. 12)</h3>
+      <div class="grid">
+        <div class="mini"><strong>1. Exploration</strong><p>Traveling, searching rooms, finding secret doors, picking locks, disarming traps.</p></div>
+        <div class="mini"><strong>2. Social Interaction</strong><p>Talking with NPCs, persuading, intimidating, deceiving, or reading motives.</p></div>
+        <div class="mini"><strong>3. Combat</strong><p>Turn-based tactical battles using the map, grid, Initiative, weapons, and spells.</p></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Two Universal Rules (p. 11)</h3>
+      <div class="grid-2">
+        <div class="callout tip">
+          <b>1. Specific Beats General</b>
+          If a class feature, race trait, magic item, or spell contradicts a general rule, the <b>specific exception wins</b>.
+        </div>
+        <div class="callout info">
+          <b>2. Always Round Down</b>
+          Whenever you divide a number in D&amp;D and get a fraction, <b>round down</b> — even <code>4.9</code> becomes <code>4</code>.
+        </div>
+      </div>
+    </div>`;
+}
+
+function pageSheet(isFa) {
+  const mods = [
+    ["1", "-5"], ["2–3", "-4"], ["4–5", "-3"], ["6–7", "-2"], ["8–9", "-1"], ["10–11", "0"],
+    ["12–13", "+1"], ["14–15", "+2"], ["16–17", "+3"], ["18–19", "+4"], ["20–21", "+5"], ["22–30", "+6 to +10"]
+  ];
+  const modRows = mods.map(([s, m]) => `<tr><td class="ltr">${s}</td><td class="ltr"><b>${m}</b></td></tr>`).join("");
+  const skills = [
+    ["Athletics", "ورزشکاری", "STR"],
+    ["Acrobatics", "آکروباتیک", "DEX"],
+    ["Sleight of Hand", "تردستی", "DEX"],
+    ["Stealth", "مخفی‌کاری", "DEX"],
+    ["Arcana", "دانش جادو", "INT"],
+    ["History", "تاریخ", "INT"],
+    ["Investigation", "تحقیق / کشف سرنخ", "INT"],
+    ["Nature", "طبیعت", "INT"],
+    ["Religion", "دین و مذاهب", "INT"],
+    ["Animal Handling", "هدایت حیوانات", "WIS"],
+    ["Insight", "بصیرت / تشخیص دروغ", "WIS"],
+    ["Medicine", "طب و درمان", "WIS"],
+    ["Perception", "ادراک / دیدن و شنیدن", "WIS"],
+    ["Survival", "بقا و ردپاگیری", "WIS"],
+    ["Deception", "فریبکاری", "CHA"],
+    ["Intimidation", "تهدید و ارعاب", "CHA"],
+    ["Performance", "نمایش و هنر", "CHA"],
+    ["Persuasion", "متقاعدسازی", "CHA"],
+  ];
+  const skillRows = skills.map(([en, fa, ab]) => `<tr><td><b class="ltr">${en}</b></td><td>${fa}</td><td class="ltr">${ab}</td></tr>`).join("");
+
+  return `
+    <div class="section-head">
+      <h2>${isFa ? "خواندن Character Sheet (با مثال Master Oogway)" : "Reading Your Character Sheet (Master Oogway Example)"}</h2>
+      <span class="badge">${isFa ? "کتاب یدالله • فصل ۱ (ص ۱۴–۲۳) و ص ۴۱۲–۴۱۷" : "Yadollah Ch. 1 (pp. 14–23) & pp. 412–417"}</span>
+    </div>
+
+    <div class="statblock">
+      <div class="stat-top">
+        <h4>Master Oogway</h4>
+        <small>${isFa ? "Tortle • Monk 1 • Hermit • Lawful Good • XP 0" : "Tortle • Monk 1 • Hermit • Lawful Good • XP 0"}</small>
+      </div>
+      <div class="pills">
+        <span class="pill"><b>AC</b> 17</span>
+        <span class="pill"><b>HP</b> 10 / 10</span>
+        <span class="pill"><b>Hit Dice</b> 1d8</span>
+        <span class="pill"><b>Speed</b> 30 ft</span>
+        <span class="pill"><b>Init</b> +2</span>
+        <span class="pill"><b>Prof</b> +2</span>
+        <span class="pill"><b>Passive Perception</b> 11</span>
+      </div>
+      <div class="abilities">
+        <div class="ab"><span>STR</span><strong>17</strong><em>+3</em></div>
+        <div class="ab"><span>DEX</span><strong>14</strong><em>+2</em></div>
+        <div class="ab"><span>CON</span><strong>14</strong><em>+2</em></div>
+        <div class="ab"><span>INT</span><strong>8</strong><em>-1</em></div>
+        <div class="ab"><span>WIS</span><strong>13</strong><em>+1</em></div>
+        <div class="ab"><span>CHA</span><strong>8</strong><em>-1</em></div>
+      </div>
+      <p style="font-size:13.5px;margin:6px 0;">
+        <b>${isFa ? "Saving Throws:" : "Saving Throws:"}</b> <span class="ltr">STR +5, DEX +4</span> &nbsp;•&nbsp;
+        <b>${isFa ? "Skillهای Proficient:" : "Proficient Skills:"}</b> <span class="ltr">Athletics +5, Insight +3, Medicine +3, Religion +1, Survival +3</span>
+      </p>
+      <div class="dice-row">
+        <button type="button" class="die-chip" data-roll="1d20+5">Quarterstaff Hit: 1d20+5</button>
+        <button type="button" class="die-chip" data-roll="1d8+3">Quarterstaff Dmg (2H): 1d8+3</button>
+        <button type="button" class="die-chip" data-roll="1d20+5">Unarmed Hit: 1d20+5</button>
+        <button type="button" class="die-chip" data-roll="1d6+3">Claws Dmg: 1d6+3</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="mini"><strong>AC (${isFa ? "کلاس زره" : "Armor Class"})</strong><p>${isFa ? "دفاع تو در برابر حمله‌ها. Oogway به‌خاطر لاک Tortle به‌طور طبیعی AC 17 دارد." : "How hard you are to hit. Oogway has Natural Armor AC 17 from being a Tortle."}</p></div>
+      <div class="mini"><strong>HP &amp; Hit Dice (${isFa ? "جان" : "Health"})</strong><p>${isFa ? "جان در لول ۱ برابر است با بیشترین عدد Hit Die + مادیفایر CON. برای Monk (d8) با CON +2 می‌شود ۱۰!" : "Level 1 HP = max Hit Die + CON mod. Monk (d8) + CON (+2) = 10 HP."}</p></div>
+      <div class="mini"><strong>Proficiency Bonus (${isFa ? "پاداش مهارت" : "Prof Bonus"})</strong><p>${isFa ? "در لول ۱–۴ برابر <b>+2</b> است و تا لول ۱۷ به <b>+6</b> می‌رسد. فقط <b>یک بار</b> به کاری که در آن Proficient هستی اضافه می‌شود!" : "<b>+2</b> at levels 1–4, scaling to <b>+6</b> at level 17. Added at most ONCE per roll you are proficient in."}</p></div>
+      <div class="mini"><strong>Speed &amp; Initiative</strong><p>${isFa ? "سرعت حرکت هر نوبت (۳۰ فوت = ۶ خانه ۵ فوتی). Initiative = تاس <code>1d20 + DEX Mod</code> در شروع نبرد." : "Movement per turn (30 ft = six 5-ft squares). Initiative = <code>1d20 + DEX Mod</code> at combat start."}</p></div>
+      <div class="mini"><strong>Passive Perception</strong><p>${isFa ? "<code>10 + Perception Mod</code> (بدون تاس). برای اینکه DM مخفیانه ببیند متوجه تله یا دشمن قایم‌شده می‌شوی یا نه!" : "<code>10 + Perception Mod</code> (no roll). Used passively by the DM to notice hidden threats."}</p></div>
+      <div class="mini"><strong>${isFa ? "حمل بار و سکه" : "Carry &amp; Currency"}</strong><p>${isFa ? "ظرفیت حمل (پوند) = <code>STR × 15</code> (ص ۲۱). سکه‌ها: <code>1 pp = 10 gp = 100 sp = 1000 cp</code> (و <code>1 ep = 5 sp</code>)." : "Carry capacity (lb) = <code>STR × 15</code> (p. 21). Coins: <code>1 pp = 10 gp = 100 sp = 1000 cp</code> (<code>1 ep = 5 sp</code>)."}</p></div>
+    </div>
+
+    <div class="grid-2" style="margin-top:14px;">
+      <div class="card">
+        <h3>${isFa ? "محاسبه Modifier از روی Ability Score (ص ۴۱۲)" : "Ability Score → Modifier (p. 412)"}</h3>
+        <p>${isFa ? "فرمول ساده: <code>floor((Score - 10) / 2)</code>. مثلاً STR 17 → <code>(17-10)/2 = 3.5</code> → گرد به پایین = <b>+3</b>!" : "Formula: <code>floor((Score - 10) / 2)</code>. Example: STR 17 → <code>3.5</code> → round down = <b>+3</b>."}</p>
+        <div class="table-wrap"><table><thead><tr><th>Score</th><th>Modifier</th></tr></thead><tbody>${modRows}</tbody></table></div>
+      </div>
+      <div class="card">
+        <h3>${isFa ? "۶ گام ساخت شخصیت در کتاب یدالله (ص ۱۴–۲۲)" : "6 Steps of Character Creation (pp. 14–22)"}</h3>
+        <ol>
+          <li>${isFa ? "<b>انتخاب نژاد (Race):</b> ظاهر، سرعت و ویژگی‌های ذاتی." : "<b>Choose a Race:</b> traits, speed, languages."}</li>
+          <li>${isFa ? "<b>انتخاب کلاس (Class):</b> حرفه، HP/Hit Die و Proficiencyها." : "<b>Choose a Class:</b> role, Hit Die, proficiencies."}</li>
+          <li>${isFa ? "<b>تعیین Ability Scoreها</b> (ص ۱۸–۱۹) با یکی از سه روش:<ul><li><code>4d6</code> (حذف کمترین تاس، ۶ بار)</li><li><code>Point Buy</code> (۲۷ امتیاز، سقف ۱۵ قبل از نژاد)</li><li><code>Standard Array</code>: <code>15, 14, 13, 12, 10, 8</code></li></ul>" : "<b>Determine Ability Scores</b> (pp. 18–19):<ul><li><code>4d6</code> drop lowest (6 times)</li><li><code>Point Buy</code> (27 pts, max 15 pre-racial)</li><li><code>Standard Array</code>: <code>15, 14, 13, 12, 10, 8</code></li></ul>"}</li>
+          <li>${isFa ? "<b>توصیف کاراکتر:</b> اسم، Background، Alignment، Ideals/Bonds/Flaws." : "<b>Describe Character:</b> name, Background, Alignment, Ideals/Bonds/Flaws."}</li>
+          <li>${isFa ? "<b>انتخاب تجهیزات:</b> سلاح، زره، AC و وزن." : "<b>Choose Equipment:</b> weapons, armor, AC."}</li>
+          <li>${isFa ? "<b>همکاری با گروه (Party):</b> دلیلی بساز که چرا کنار هم ماجراجویی می‌کنید!" : "<b>Come Together:</b> tie your backstory to the Party!"}</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>${isFa ? "هر ۱۸ Skill بازی (دقیقاً به ترتیب برگه دژ و ص ۴۱۵–۴۱۶)" : "All 18 Skills (Matching Dej Order & pp. 415–416)"}</h3>
+      <div class="table-wrap"><table><thead><tr><th>Skill (EN)</th><th>${isFa ? "معنی روان فارسی" : "Persian Name"}</th><th>Ability</th></tr></thead><tbody>${skillRows}</tbody></table></div>
+    </div>`;
+}
+
+function pageDice(isFa) {
+  return `
+    <div class="section-head">
+      <h2>${isFa ? "تاس‌ها، فرمول‌ها و ۳ آزمون اصلی (d20)" : "Dice, Formulas & the 3 Core d20 Rolls"}</h2>
+      <span class="badge">${isFa ? "کتاب یدالله • ص ۹–۱۱ و ۴۱۲–۴۱۷" : "Yadollah’s Guide • pp. 9–11 & 412–417"}</span>
+    </div>
+
+    <div class="card">
+      <h3>${isFa ? "انواع تاس‌های D&D و فرمول‌های پشتیبانی‌شده در دژ" : "D&D Dice & Formulas Supported in Dej"}</h3>
+      <div class="grid">
+        <div class="mini"><strong class="ltr">d4 / d6 / d8 / d10 / d12</strong><p>${isFa ? "عمدتاً برای <b>آسیب سلاح (Damage)</b>، درمان (Heal) و <b>Hit Dice</b>." : "Mostly used for weapon <b>Damage</b>, healing, and <b>Hit Dice</b>."}</p></div>
+        <div class="mini"><strong class="ltr">d20</strong><p>${isFa ? "ستاره اصلی بازی! برای Ability Check، Saving Throw و Attack Roll." : "The star of the game! Used for Ability Checks, Saves, and Attacks."}</p></div>
+        <div class="mini"><strong class="ltr">d100 (d%)</strong><p>${isFa ? "تاس درصد (۱ تا ۱۰۰)، با دو d10 (دهگان و یکان). در دژ: <code>1d%</code> یا <code>1d100</code>." : "Percentile die (1–100). Roll in Dej with <code>1d%</code> or <code>1d100</code>."}</p></div>
+        <div class="mini"><strong class="ltr">1d3 / 1d2</strong><p>${isFa ? "ص ۹ کتاب یدالله: برای 1d3 یک d6 ÷ ۲ (گرد به بالا)؛ برای 1d2 زوج یا فرد." : "Yadollah p. 9: 1d3 = d6÷2 (round up); 1d2 = even/odd."}</p></div>
+      </div>
+      <h4>${isFa ? "فرمول‌های ویژه که در پنل تاس دژ کار می‌کنند:" : "Special Dice Formulas in Dej’s Dice Engine:"}</h4>
+      <div class="dice-row">
+        <button type="button" class="die-chip" data-roll="1d20+5">1d20+5</button>
+        <button type="button" class="die-chip" data-roll="2d20kh1+3">2d20kh1+3 (Adv)</button>
+        <button type="button" class="die-chip" data-roll="2d20kl1+3">2d20kl1+3 (Dis)</button>
+        <button type="button" class="die-chip" data-roll="4d6dl1">4d6dl1 (Stat)</button>
+        <button type="button" class="die-chip" data-roll="2d6+1d4+3">2d6+1d4+3</button>
+        <button type="button" class="die-chip" data-roll="4d6!">4d6! (Explode)</button>
+        <button type="button" class="die-chip" data-roll="1d100">1d100</button>
+      </div>
+      <p style="font-size:13px;color:var(--muted);">
+        ${isFa ? "نکته: <code>kh</code> نگه‌داشتن بیشترین، <code>kl</code> نگه‌داشتن کمترین، <code>dh</code>/<code>dl</code> حذف بیشترین/کمترین، و <code>!</code> تاس انفجاری است." : "<code>kh</code> keep highest, <code>kl</code> keep lowest, <code>dh</code>/<code>dl</code> drop highest/lowest, <code>!</code> exploding dice."}
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>${isFa ? "سه تاس اصلی d20 (ص ۱۰ و ۴۱۴)" : "The Three Core d20 Rolls (pp. 10 & 414)"}</h3>
+      <div class="grid">
+        <div class="mini">
+          <strong>1. Ability Check (${isFa ? "آزمون توانایی" : "Skills"})</strong>
+          <p><code>1d20 + Ability Mod (+ Prof) ≥ DC</code><br>${isFa ? "وقتی کار چالشی انجام می‌دهی (مثل پریدن، قایم شدن، متقاعد کردن)." : "When attempting a risky task (climb, sneak, persuade)."}</p>
+        </div>
+        <div class="mini">
+          <strong>2. Saving Throw (${isFa ? "تاس نجات" : "Saves"})</strong>
+          <p><code>1d20 + Ability Mod (+ Prof) ≥ DC</code><br>${isFa ? "واکنش دفاعی در برابر سم، تله، ترس یا جادوی دشمن." : "Defensive roll against poison, traps, fear, or spells."}</p>
+        </div>
+        <div class="mini">
+          <strong>3. Attack Roll (${isFa ? "تاس حمله" : "Combat"})</strong>
+          <p><code>1d20 + Ability Mod (+ Prof) ≥ AC</code><br>${isFa ? "اگر مساوی یا بیشتر از AC شد، ضربه می‌خورد و جدا Damage می‌ریزی!" : "If total ≥ target AC, you hit and roll Damage separately!"}</p>
+        </div>
+      </div>
+      <p style="margin-top:10px;font-size:13.5px;">
+        ${isFa ? "<b>قانون مساوی بودن:</b> در همهٔ این‌ها، مساوی شدن با عدد هدف (DC یا AC) هم <b>موفقیت</b> است! در رقابت مستقیم دو نفر (<b>Contest</b>، ص ۴۱۵) اگر مساوی شود وضعیت قبلی حفظ می‌شود." : "<b>Meets It Beats It:</b> Tying the DC or AC counts as a success! In a direct <b>Contest</b> (p. 415), a tie leaves the situation unchanged."}
+      </p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>${isFa ? "برتری (Advantage) و ضعف (Disadvantage)" : "Advantage &amp; Disadvantage"}</h3>
+        <ul>
+          <li><b>Advantage:</b> ${isFa ? "دو تا d20 بریز و <b>بزرگ‌تر</b> را بردار." : "Roll 2d20 and keep the <b>higher</b> result."}</li>
+          <li><b>Disadvantage:</b> ${isFa ? "دو تا d20 بریز و <b>کوچک‌تر</b> را بردار." : "Roll 2d20 and keep the <b>lower</b> result."}</li>
+          <li>${isFa ? "چند منبع Advantage باعث نمی‌شود ۳ تا تاس بریزی؛ همیشه نهایتاً ۲ تاست." : "Multiple sources never stack beyond 2d20."}</li>
+          <li>${isFa ? "اگر <b>هم‌زمان</b> هم Advantage و هم Disadvantage داشتی، همدیگر را خنثی می‌کنند و عادی <code>1d20</code> می‌ریزی!" : "If you have <b>both</b> at once, they cancel out to a single normal d20!"}</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>${isFa ? "جدول درجه سختی (DC Table)" : "Difficulty Class (DC) Table"}</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>${isFa ? "درجه سختی" : "Difficulty"}</th><th>DC</th></tr></thead>
+          <tbody>
+            <tr><td>${isFa ? "خیلی آسان (Very Easy)" : "Very Easy"}</td><td><b>5</b></td></tr>
+            <tr><td>${isFa ? "آسان (Easy)" : "Easy"}</td><td><b>10</b></td></tr>
+            <tr><td>${isFa ? "متوسط (Medium)" : "Medium"}</td><td><b>15</b></td></tr>
+            <tr><td>${isFa ? "سخت (Hard)" : "Hard"}</td><td><b>20</b></td></tr>
+            <tr><td>${isFa ? "خیلی سخت (Very Hard)" : "Very Hard"}</td><td><b>25</b></td></tr>
+            <tr><td>${isFa ? "تقریباً غیرممکن (Nearly Impossible)" : "Nearly Impossible"}</td><td><b>30</b></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <div class="callout info">
+      <b>${isFa ? "Critical Hit و Critical Fail (تکمیلی از SRD 5.1)" : "Critical Hit &amp; Fail (SRD 5.1 Supplement)"}</b>
+      ${isFa
+        ? "در <b>Attack Roll</b>: اگر عدد روی خود تاس <b>20</b> بیاید (<b>Nat 20</b>)، بدون توجه به AC اصابت قطعی است و <b>همه تاس‌های Damage را دوبار</b> می‌ریزی (مادیفایر فقط یک بار جمع می‌شود!). اگر <b>1</b> بیاید (<b>Nat 1</b>)، خطای قطعی است. <em>(در Ability Check و Save به‌صورت پیش‌فرض Nat 20/1 موفقیت/شکست خودکار نیست، مگر DM قانون خانگی داشته باشد.)</em>"
+        : "On an <b>Attack Roll</b>: a natural <b>20</b> always hits and lets you roll <b>all damage dice twice</b> (add modifiers once). A natural <b>1</b> always misses. <em>(By default, Nat 20/1 do not auto-succeed/fail Ability Checks or Saves unless your DM uses a house rule.)</em>"}
+    </div>`;
+}
+
+function pageCombat(isFa) {
+  return `
+    <div class="section-head">
+      <h2>${isFa ? "مبارزه قدم‌به‌قدم (Combat)" : "Combat Step by Step"}</h2>
+      <span class="badge">${isFa ? "کتاب یدالله • فصل ۹ (ص ۴۳۱–۴۳۸) + تکمیلی SRD 5.1" : "Yadollah Ch. 9 (pp. 431–438) + SRD 5.1"}</span>
+    </div>
+
+    <div class="card">
+      <h3>${isFa ? "۵ مرحله شروع و ادامه نبرد (ص ۴۳۱–۴۳۲)" : "5-Step Order of Combat (pp. 431–432)"}</h3>
+      <div class="flow">
+        <div class="flow-step"><span class="num">۱</span><b>Surprise (${isFa ? "غافلگیری" : "Ambush"})</b><small>${isFa ? "Stealth مهاجم در مقابل Passive Perception مدافع. فرد غافلگیر در دور اول حرکت/کنش/واکنش ندارد." : "Attacker Stealth vs Passive Perception. Surprised creatures can't act or react in Round 1."}</small></div>
+        <div class="flow-arrow">←</div>
+        <div class="flow-step"><span class="num">۲</span><b>${isFa ? "مکان شروع" : "Positions"}</b><small>${isFa ? "DM جای دقیق مهره‌ها روی نقشه را مشخص می‌کند (هر خانه = ۵ فوت)." : "DM places everyone on the map (1 square = 5 ft)."}</small></div>
+        <div class="flow-arrow">←</div>
+        <div class="flow-step"><span class="num">۳</span><b>Initiative</b><small>${isFa ? "همه <code>1d20 + DEX Mod</code> می‌ریزند. بالاترین عدد اول بازی می‌کند!" : "Everyone rolls <code>1d20 + DEX Mod</code>. Highest goes first!"}</small></div>
+        <div class="flow-arrow">←</div>
+        <div class="flow-step"><span class="num">۴</span><b>${isFa ? "نوبت‌ها (Round ≈ ۶ ثانیه)" : "Turns (Round ≈ 6s)"}</b><small>${isFa ? "هر نفر به ترتیب در پنل <b>نوبت‌ها</b> Turn خودش را انجام می‌دهد." : "Each creature takes one Turn in the <b>Turns</b> tracker."}</small></div>
+        <div class="flow-arrow">←</div>
+        <div class="flow-step"><span class="num">۵</span><b>${isFa ? "تکرار دورها" : "Repeat"}</b><small>${isFa ? "وقتی همه بازی کردند، Round بعدی شروع می‌شود تا نبرد تمام شود!" : "Start the next Round until combat ends!"}</small></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>${isFa ? "اقتصاد نوبت تو (Turn Economy — ص ۴۳۲)" : "Your Turn Economy (p. 432)"}</h3>
+      <div class="econ">
+        <div class="econ-box move"><b>${isFa ? "حرکت (Move)" : "Movement"}</b><small>${isFa ? "تا اندازه Speed (مثلاً ۳۰ فوت). می‌توانی حرکت را قبل و بعد از Action تقسیم کنی! زمین دشوار (Difficult Terrain) هزینه را ۲ برابر می‌کند." : "Up to your Speed (e.g. 30 ft). Can be split before/after Actions. Difficult Terrain costs double."}</small></div>
+        <div class="econ-box act"><b>${isFa ? "۱ کنش (Action)" : "1 Action"}</b><small>${isFa ? "مهم‌ترین حرکت نوبتت (Attack, Cast a Spell, Dash, Disengage, Dodge, Help, Hide, Ready, Search, Use an Object)." : "Your main move (Attack, Cast a Spell, Dash, Disengage, Dodge, Help, Hide, Ready, Search, Use an Object)."}</small></div>
+        <div class="econ-box bonus"><b>${isFa ? "۱ Bonus Action" : "1 Bonus Action"}</b><small>${isFa ? "فقط وقتی کلاس، نژاد یا Spell اجازه دهد (مثل حمله مشت دوم در Martial Arts مانک!)." : "Max 1 per turn, ONLY if a feature or spell explicitly grants one (e.g. Monk Martial Arts!)."}</small></div>
+        <div class="econ-box react"><b>${isFa ? "۱ Reaction در دور" : "1 Reaction / Round"}</b><small>${isFa ? "در نوبت دیگران در پاسخ به یک اتفاق (مثل Opportunity Attack). شروع نوبت بعدت دوباره پر می‌شود." : "Triggers on another's turn (e.g. Opportunity Attack). Resets at the start of your next turn."}</small></div>
+      </div>
+      <p style="font-size:13px;color:var(--muted);">${isFa ? "<b>تعامل آزاد (Free Interaction):</b> صحبت کردن کوتاه، باز کردن در یا کشیدن شمشیر یک بار در نوبت بدون مصرف Action مجاز است." : "<b>Free Interaction:</b> A short phrase plus drawing a weapon or opening a door once per turn is free."}</p>
+    </div>
+
+    <div class="card">
+      <h3>${isFa ? "۱۰ اکشن استاندارد در مبارزه (ص ۴۳۳)" : "The 10 Standard Combat Actions (p. 433)"}</h3>
+      <div class="grid">
+        <div class="mini"><strong>Attack</strong><p>${isFa ? "ضربه با سلاح نزدیک، دوربرد یا Unarmed." : "Strike with melee, ranged, or unarmed."}</p></div>
+        <div class="mini"><strong>Cast a Spell</strong><p>${isFa ? "اجرای طلسمی که زمان اجرایش 1 Action است." : "Cast a spell with 1 Action casting time."}</p></div>
+        <div class="mini"><strong>Dash</strong><p>${isFa ? "حرکت اضافه برابر Speed در همین نوبت (مثلاً ۳۰ → ۶۰ فوت)." : "Gain extra movement equal to your Speed this turn."}</p></div>
+        <div class="mini"><strong>Disengage</strong><p>${isFa ? "عقب‌نشینی امن: این نوبت حرکتت Opportunity Attack نمی‌خورد." : "Your movement doesn't provoke Opportunity Attacks this turn."}</p></div>
+        <div class="mini"><strong>Dodge</strong><p>${isFa ? "تا نوبت بعدت، حملات به تو Disadvantage و DEX Saveهایت Advantage دارند." : "Until next turn, attacks vs you have Disadv; DEX saves have Adv."}</p></div>
+        <div class="mini"><strong>Help</strong><p>${isFa ? "به هم‌تیمی برای Skill Check یا اولین حمله‌اش Advantage بده." : "Give an ally Advantage on a check or next attack."}</p></div>
+        <div class="mini"><strong>Hide</strong><p>${isFa ? "تلاش برای مخفی شدن با Stealth (اگر دید دشمن بسته باشد)." : "Roll Stealth to hide when out of enemy sight."}</p></div>
+        <div class="mini"><strong>Ready</strong><p>${isFa ? "آماده‌باش شرطی: «اگر گابلین نزدیک شد با Reaction شلیک می‌کنم»." : "Prepare a triggered action executed later using your Reaction."}</p></div>
+        <div class="mini"><strong>Search</strong><p>${isFa ? "گشتن دقیق محیط برای دشمن قایم‌شده یا شیء مخفی." : "Focus on finding a hidden foe or object (Perception/Investigation)."}</p></div>
+        <div class="mini"><strong>Use an Object</strong><p>${isFa ? "نوشیدن معجون یا کار با اهرم و وسیله‌ای که زمان می‌برد." : "Use a potion, lever, or object requiring an action."}</p></div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>${isFa ? "جزئیات کلیدی حمله و پوشش (ص ۴۳۴–۴۳۷)" : "Attacks &amp; Cover (pp. 434–437)"}</h3>
+        <ul>
+          <li><b>Melee:</b> <code>STR</code> ${isFa ? "(برای سلاح Finesse می‌توانی از <code>DEX</code> هم استفاده کنی)" : "(Finesse lets you use <code>DEX</code>)"}.</li>
+          <li><b>Ranged:</b> <code>DEX</code> ${isFa ? "(اگر دشمن چسبیده باشد در ۵ فوت، Disadvantage دارد! Thrown می‌تواند از STR استفاده کند)" : "(Disadvantage if a hostile sees you within 5 ft; Thrown can use STR)"}.</li>
+          <li><b>Opportunity Attack (AoO):</b> ${isFa ? "اگر دشمن بدون Disengage از محدوده ۵ فوتی‌ات خارج شود، با Reaction یک ضربه بزن." : "Use your Reaction to hit a foe leaving your reach without Disengaging."}</li>
+          <li><b>Grapple &amp; Shove:</b> ${isFa ? "به‌جای یک حمله: <code>Athletics</code> تو vs <code>Athletics/Acrobatics</code> حریف (در تساوی مدافع برنده است!)." : "Replace an attack: your <code>Athletics</code> vs their <code>Athletics/Acrobatics</code> (ties go to defender)."}</li>
+          <li><b>Cover (${isFa ? "پوشش" : "Cover"}):</b>
+            <ul>
+              <li>${isFa ? "نیم پوشش (Half): <b>+2</b> به AC و DEX Save" : "Half Cover: <b>+2</b> AC &amp; DEX saves"}</li>
+              <li>${isFa ? "سه‌چهارم (3/4): <b>+5</b> به AC و DEX Save" : "Three-Quarters: <b>+5</b> AC &amp; DEX saves"}</li>
+              <li>${isFa ? "کامل (Full): هدف‌گیری مستقیم ممکن نیست!" : "Full Cover: cannot be targeted directly!"}</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>${isFa ? "۰ HP، Death Saves و استراحت (SRD 5.1)" : "0 HP, Death Saves &amp; Resting (SRD 5.1)"}</h3>
+        <div class="callout warn" style="margin-top:0;">
+          <b>${isFa ? "توضیح شفاف درباره کتاب یدالله" : "Note on Yadollah’s PDF"}</b>
+          ${isFa ? "فصل ۹ کتاب یدالله پس از بخش Mounted/Underwater Combat (ص ۴۳۸) به پایان می‌رسد و قواعد ۰ HP/Death Saves را نیاورده است. این خلاصه بر اساس <b>D&amp;D 5e SRD 5.1</b> برای تکمیل میز بازی اضافه شده:" : "Chapter 9 of Yadollah’s PDF ends after Underwater Combat (p. 438) without Death Saves. Here is the standard <b>D&amp;D 5e SRD 5.1</b> rule summary:"}
+        </div>
+        <ul>
+          <li><b>${isFa ? "رسیدن به ۰ HP:" : "Dropping to 0 HP:"}</b> ${isFa ? "بی‌هوش (Unconscious) می‌شوی. اول هر نوبت یک <b>Death Save</b> (تاس <code>1d20</code> خالی، DC 10) می‌ریزی." : "You fall Unconscious. Start of each turn, roll a flat <code>1d20</code> (DC 10)."}</li>
+          <li><b>${isFa ? "نتایج:" : "Results:"}</b> ${isFa ? "۱۰+ = ۱ موفقیت • ۹− = ۱ شکست • <b>Nat 20</b> = با ۱ HP بیدار شو! • <b>Nat 1</b> = ۲ شکست! • ۳ موفقیت = پایدار • ۳ شکست = مرگ." : "10+ = 1 success • 9− = 1 failure • <b>Nat 20</b> = regain 1 HP! • <b>Nat 1</b> = 2 failures • 3 successes = Stable • 3 failures = Dead."}</li>
+          <li><b>Short Rest (${isFa ? "ص ۴۲۵ • حدود ۱ ساعت" : "p. 425 • ~1 hr"}):</b> ${isFa ? "می‌توانی Hit Dice خرج کنی تا HP برگردد (هر تاس + CON Mod)." : "Spend Hit Dice (+ CON mod each) to recover HP."}</li>
+          <li><b>Long Rest (${isFa ? "ص ۴۲۵ • حدود ۸ ساعت" : "p. 425 • ~8 hrs"}):</b> ${isFa ? "همه HP، همه Spell Slotها و نصف کل Hit Diceهایت برمی‌گردند." : "Recover all HP, all Spell Slots, and up to half your max Hit Dice."}</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="bar">
+      <button type="button" class="primary" data-reftab="condition">${isFa ? "مشاهده شرح کامل هر ۱۵ Condition" : "Open All 15 Conditions"}</button>
+      <button type="button" class="small" data-pdf="431">${(isFa ? UI.fa : UI.en).openPage(431)}</button>
+    </div>`;
+}
+
+function pageSpells(isFa) {
+  return `
+    <div class="section-head">
+      <h2>${isFa ? "مبانی جادوگری (Spellcasting)" : "Spellcasting Basics"}</h2>
+      <span class="badge">${isFa ? "کتاب یدالله • فصل ۱۰ (ص ۴۳۹–۴۴۵)" : "Yadollah Ch. 10 (pp. 439–445)"}</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>${isFa ? "Cantrip و Spell Slot (ص ۴۴۰–۴۴۱)" : "Cantrips &amp; Spell Slots (pp. 440–441)"}</h3>
+        <ul>
+          <li><b>Cantrip (${isFa ? "سطح ۰" : "Level 0"}):</b> ${isFa ? "هرچقدر خواستی بزن — هیچ Spell Slotی مصرف نمی‌شود!" : "Cast at will — never costs a Spell Slot!"}</li>
+          <li><b>Spell Slot (${isFa ? "نیروی جادویی" : "Fuel"}):</b> ${isFa ? "مثل باتری با اندازه ۱ تا ۹. مثلاً یک Wizard لول ۳ چهار اسلات سطح ۱ و دو اسلات سطح ۲ دارد. با Long Rest پر می‌شوند." : "Slots of level 1–9. E.g. a Lv3 Wizard has four Lv1 and two Lv2 slots. Refill on Long Rest."}</li>
+          <li><b>Upcasting:</b> ${isFa ? "می‌توانی یک Spell سطح ۱ را با اسلات سطح ۲ بزنی (اگر متن طلسم بگوید قوی‌تر می‌شود، مثلاً Magic Missile)." : "Cast a lower-level spell in a higher slot for enhanced effect when stated (e.g. Magic Missile)."}</li>
+          <li><b>Ritual (ص ۴۴۲):</b> ${isFa ? "اگر طلسم برچسب Ritual داشته باشد و کلاست اجازه دهد، با +۱۰ دقیقه زمان و <b>بدون خرج Slot</b> اجرا می‌شود." : "Tagged spells can be cast in +10 min without spending a slot (if your class allows)."}</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>${isFa ? "فرمول‌های جادویی و اجزا (V, S, M)" : "Spell Stats &amp; Components (V, S, M)"}</h3>
+        <ul>
+          <li><b>Spell Save DC:</b> <code>8 + Prof + Spellcasting Mod</code></li>
+          <li><b>Spell Attack:</b> <code>1d20 + Prof + Spellcasting Mod</code></li>
+          <li><b>V (Verbal / ${isFa ? "شفاهی" : "Speech"}):</b> ${isFa ? "نیاز به صدا و کلام (در Silence ممکن نیست)." : "Spoken incantation (blocked by Silence)."}</li>
+          <li><b>S (Somatic / ${isFa ? "جسمی" : "Gesture"}):</b> ${isFa ? "حداقل یک دست آزاد برای حرکت دست." : "Requires a free hand for gestures."}</li>
+          <li><b>M (Material / ${isFa ? "مادی" : "Item"}):</b> ${isFa ? "از Component Pouch یا Focus استفاده کن — مگر اینکه قیمت طلایی یا مصرف شدن نوشته باشد!" : "Covered by Focus/Pouch unless a gold cost or consumed item is listed."}</li>
+        </ul>
+        <p style="font-size:13px;color:var(--muted);">${isFa ? "<b>جادوگری در زره (ص ۴۴۱):</b> اگر در زره‌ای که پوشیده‌ای Proficient نباشی، نمی‌توانی Spell بزنی!" : "<b>Armor (p. 441):</b> You cannot cast spells while wearing armor you lack proficiency in."}</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>${isFa ? "قوانین حیاتی تمرکز و Bonus Action" : "Concentration &amp; Bonus Action Spell Rule"}</h3>
+      <div class="grid-2">
+        <div class="callout warn">
+          <b>Concentration (${isFa ? "تمرکز — ص ۴۴۴" : "p. 444"})</b>
+          ${isFa ? "هم‌زمان فقط روی <b>۱ Spell</b> می‌توانی تمرکز کنی. اگر دمیج بخوری باید <b>CON Saving Throw</b> بریزی با DC برابر <code>max(10, floor(damage / 2))</code>. بی‌هوش شدن، مرگ یا زدن Spell تمرکزی جدید تمرکز را می‌شکند." : "Only <b>1 Concentration spell</b> at a time. Taking damage triggers a CON save: <code>DC = max(10, floor(damage / 2))</code>. Incapacitated/dead or casting a new Concentration spell ends it."}
+        </div>
+        <div class="callout tip">
+          <b>${isFa ? "قانون Bonus Action Spell (ص ۴۴۲)" : "Bonus Action Spell Rule (p. 442)"}</b>
+          ${isFa ? "اگر در یک نوبت با Bonus Action طلسمی بزنی، <b>تنها طلسم دیگری که در همان نوبت می‌توانی بزنی یک Cantrip با زمان 1 Action است</b>!" : "If you cast a spell as a Bonus Action, the only other spell you can cast that turn is a <b>Cantrip</b> with a casting time of 1 Action!"}
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>${isFa ? "۵ شکل منطقه اثر (AoE — ص ۴۴۵) و ۸ مکتب جادو (ص ۴۳۹–۴۴۰)" : "5 Areas of Effect (p. 445) &amp; 8 Schools of Magic (pp. 439–440)"}</h3>
+      <div class="pills">
+        <span class="pill"><b>Cone</b> (${isFa ? "مخروط" : "fan"})</span>
+        <span class="pill"><b>Cube</b> (${isFa ? "مکعب" : "box"})</span>
+        <span class="pill"><b>Cylinder</b> (${isFa ? "استوانه" : "column"})</span>
+        <span class="pill"><b>Line</b> (${isFa ? "خط" : "beam"})</span>
+        <span class="pill"><b>Sphere</b> (${isFa ? "کره" : "blast"})</span>
+      </div>
+      <div class="pills" style="margin-top:8px;">
+        <span class="pill">Abjuration</span><span class="pill">Conjuration</span><span class="pill">Divination</span><span class="pill">Enchantment</span>
+        <span class="pill">Evocation</span><span class="pill">Illusion</span><span class="pill">Necromancy</span><span class="pill">Transmutation</span>
+      </div>
+      <div class="bar" style="margin-top:10px;">
+        <button type="button" class="primary" data-reftab="spell">${isFa ? "جست‌وجو در ۳۱۹ Spell کتاب" : "Browse All 319 Spells"}</button>
+        <button type="button" class="small" data-pdf="439">${(isFa ? UI.fa : UI.en).openPage(439)}</button>
+      </div>
+    </div>`;
+}
+
+function pageYadollah(isFa) {
+  const chs = db.index.filter((e) => e[2] === 0);
+  const rows = chs.length
+    ? chs.map(([p, title]) => `<tr><td><button type="button" class="small" data-pdf="${p}">${p}</button></td><td dir="auto">${esc(title)}</td></tr>`).join("")
+    : `<tr><td colspan="2">${isFa ? "در حال بارگذاری نمایه…" : "Loading index…"}</td></tr>`;
+  return `
+    <div class="section-head">
+      <h2>${isFa ? "نکات و فلسفهٔ کتاب یدالله" : "Philosophy &amp; Notes from Yadollah’s Guide"}</h2>
+      <span class="badge">${isFa ? "ص ۴ کتاب • ۷۱۵ صفحه" : "p. 4 • 715 Pages"}</span>
+    </div>
+
+    <div class="card">
+      <h3>${isFa?"فرق Skill و Proficiency چیه؟":"What’s the difference between a skill and proficiency?"}</h3>
+      <p>${isFa?"فرض کن می‌خواهی بی‌صدا از کنار نگهبان رد شوی. گرداننده می‌گوید «یه Stealth بده». روی برگه سراغ مخفی‌کاری می‌روی. این همان مهارت یا Skill است. اگر در آن آموزش دیده باشی، می‌گویی در مخفی‌کاری تسلط یا Proficiency داری.":"You’re sneaking past a guard. The DM asks for Stealth. That’s the skill you look up on your sheet. Proficiency means you’re trained in it."}</p>
+      <p>${isFa?"با تعدیل‌گر چابکی ۳+ و پاداش تسلط ۲+، پاداش مخفی‌کاری‌ات می‌شود ۵+. اگر کنار Stealth همین عدد را می‌بینی، فقط یک بار آن را به تاس اضافه کن.":"With +3 Dexterity and +2 proficiency, you roll Stealth at +5. If your sheet already says +5, just add it once."}</p>
+      <button data-go="glossary">${isFa?"مثال‌های بیشتر از سر میز":"More examples from play"}</button>
+      <div class="bar"><button type="button" class="small" data-pdf="4">${(isFa ? UI.fa : UI.en).openPage(4)}</button></div>
+    </div>
+
+    <div class="card">
+      <h3>${isFa ? "فهرست فصل‌های کتاب Yadollah’s Guide to D&amp;D (کلیک = پرش به صفحه PDF)" : "Table of Contents (Click a Page to Jump in Your PDF)"}</h3>
+      <p style="font-size:13.5px;color:var(--muted);">${isFa ? "در نسخهٔ ۷۱۵ صفحه‌ای PDF، برخی جزئیات (مثل قواعد ۰ HP/Death Saves و جدول DC) خلاصه یا حذف شده‌اند که ما در بخش‌های قبلی با SRD 5.1 کاملش کردیم." : "Where the 715-page PDF omits a subsection (such as 0 HP/Death Saves and the standard DC table), this guide supplements it clearly with SRD 5.1."}</p>
+      <div class="table-wrap"><table><thead><tr><th>${isFa ? "صفحه" : "Page"}</th><th>${isFa ? "عنوان فصل" : "Chapter"}</th></tr></thead><tbody>${rows}</tbody></table></div>
+    </div>`;
+}
+
+function pageControls(isFa) {
+  return `
+    <div class="section-head">
+      <h2>${isFa ? "آموزش کامل ابزارها و میانبرهای میز دژ" : "Complete Dej Tabletop Controls &amp; Shortcuts"}</h2>
+      <span class="badge">${isFa ? "نقشه • تاس • نوبت‌ها • ایمپورت" : "Map • Dice • Turns • Import"}</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>${isFa ? "پنل‌های اصلی (نوار بالا)" : "Main Panels (Top Bar)"}</h3>
+        <ul>
+          <li><b>${isFa ? "بازیکنان (Players):" : "Players:"}</b> ${isFa ? "تأیید ورود، مسدودسازی و تنظیم مجوزهای گروهی/فردی (حرکت، ترسیم، یادداشت، ویرایش آمار، ساخت مهره)." : "Approve/ban players and configure group/individual permissions."}</li>
+          <li><b>${isFa ? "تاس (Dice):" : "Dice:"}</b> ${isFa ? "پرتاب فرمول‌هایی مثل <code>1d20+5</code>، <code>2d20kh1</code> (Adv)، <code>4d6dl1</code> و میان‌برهای پرکاربرد." : "Roll <code>1d20+5</code>, <code>2d20kh1</code>, <code>4d6dl1</code>, plus custom saved macros."}</li>
+          <li><b>${isFa ? "نوبت‌ها (Turns / Initiative):" : "Turns (Initiative):"}</b> ${isFa ? "مرتب‌سازی خودکار از بیشترین به کمترین، دکمه نفر بعد و شمارش Round." : "Sorted initiative tracker, Next Turn button, and Round counter."}</li>
+          <li><b>${isFa ? "گفتگو (Chat):" : "Chat:"}</b> ${isFa ? "پیام عمومی به گروه یا پیام خصوصی به یک بازیکن/DM." : "Public chat and private whispers stored on the host."}</li>
+          <li><b>${isFa ? "موسیقی (Music):" : "Music:"}</b> ${isFa ? "میکسر ۶ کاناله محلی (هر بازیکن باید پخش صدا را در مرورگر خودش فعال کند)." : "6-channel audio mixer (each player enables playback locally)."}</li>
+          <li><b>${isFa ? "لایه‌ها (Layers):" : "Layers:"}</b> ${isFa ? "جست‌وجوی تمام مهره‌ها/طرح‌ها، تغییر نمایش، پرش دوربین و ویرایش مه." : "Outliner for searching, jumping to, toggling, and editing items/fog."}</li>
+          <li><b>${isFa ? "افزونه‌ها (Extensions):" : "Extensions:"}</b> ${isFa ? "ساعت و دفترچه مشترک کمپین (<code>campaign.js</code>)، شمارنده‌های گروه (<code>counters.js</code>) و موقعیت‌های دوربین (<code>presets.js</code>)." : "Campaign Clock &amp; Notes, Party Counters, and Camera Presets."}</li>
+          <li><b>${isFa ? "دعوت (Invite):" : "Invite:"}</b> ${isFa ? "کپی لینک ایمن LAN برای بازیکنان." : "Copy the safe LAN invite link for players."}</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>${isFa ? "نوار پایین، تنظیمات و امکانات جدید" : "Bottom Dock, Menu &amp; New Features"}</h3>
+        <ul>
+          <li><b>${isFa ? "FA / EN Toggle:" : "FA / EN Toggle:"}</b> ${isFa ? "تغییر آنی فارسی (RTL) و انگلیسی (LTR) بدون از دست دادن وضعیت بازی." : "Instant RTL Persian ↔ LTR English switch without losing board state."}</li>
+          <li><b>${isFa ? "Import Character Sheet:" : "Import Character Sheet:"}</b> ${isFa ? "ورود مستقیم PDF / تصویر / JSON، بازبینی کامل فیلدها و ساخت خودکار Token + برگه D&amp;D." : "Import PDF/Image/JSON sheets, review all fields, and spawn a full D&amp;D token."}</li>
+          <li><b>${isFa ? "دارایی‌ها (Assets):" : "Assets Library:"}</b> ${isFa ? "بارگذاری تصویر (JPG/PNG/WebP/GIF)، ویدئو (MP4/WebM) و صدا (MP3/OGG/WAV/M4A) تا ۸۰MB." : "Upload images, videos, and audio up to 80 MB each with folders and tags."}</li>
+          <li><b>${isFa ? "قالب‌ها (Prefabs):" : "Prefabs:"}</b> ${isFa ? "چند مهره را انتخاب کن، قالب بساز و در صحنه‌های دیگر یک‌جا بینداز." : "Save groups of tokens/props and reuse them across scenes."}</li>
+          <li><b>${isFa ? "مه و نور پویا (Fog &amp; Dynamic Light):" : "Fog &amp; Dynamic Light:"}</b> ${isFa ? "شعاع نور را روی مهره بزن، با ابزار دیوار/در مانع بکش و دید پویا را در تنظیمات شبکه روشن کن." : "Set light radius on tokens, draw walls/doors, enable Dynamic Vision in Grid settings."}</li>
+          <li><b>${isFa ? "آب‌وهوا، نمایشگر دوم و پشتیبان:" : "Weather, Cast &amp; Backup:"}</b> ${isFa ? "باران/برف/خاکستر، Cast برای تلویزیون میز و Backup کامل در پوشه <code>backups</code>." : "Rain/snow/ash overlay, second-screen Cast, and full backups inside <code>backups/</code>."}</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>${isFa ? "جدول میانبرهای صفحه‌کلید (دقیقاً مطابق app.js)" : "Keyboard Shortcuts (Exact app.js Bindings)"}</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Key</th><th>${isFa ? "کاربرد" : "Action"}</th><th>Key</th><th>${isFa ? "کاربرد" : "Action"}</th></tr></thead>
+        <tbody>
+          <tr><td><kbd>V</kbd></td><td>${isFa ? "انتخاب (Select)" : "Select"}</td><td><kbd>H</kbd> / <kbd>Space</kbd></td><td>${isFa ? "جابه‌جایی نقشه (Hand/Pan)" : "Pan board (hold Space)"}</td></tr>
+          <tr><td><kbd>P</kbd></td><td>${isFa ? "اشاره‌گر گروهی (Pointer)" : "Pointer ping"}</td><td><kbd>M</kbd></td><td>${isFa ? "خط‌کش و برد (Measure)" : "Measure / Ruler"}</td></tr>
+          <tr><td><kbd>D</kbd></td><td>${isFa ? "طراحی / نقاشی (Draw)" : "Draw"}</td><td><kbd>T</kbd></td><td>${isFa ? "متن (Text)" : "Text"}</td></tr>
+          <tr><td><kbd>E</kbd></td><td>${isFa ? "پاک‌کن (DM)" : "Eraser (DM)"}</td><td><kbd>F</kbd></td><td>${isFa ? "مه جنگ (Fog, DM)" : "Fog of War (DM)"}</td></tr>
+          <tr><td><kbd>0</kbd></td><td>${isFa ? "نمای کامل نقشه (Fit)" : "Fit map to screen"}</td><td><kbd>Esc</kbd></td><td>${isFa ? "بستن پنل / برگشت به انتخاب" : "Close panel / Select"}</td></tr>
+          <tr><td><kbd>F1</kbd></td><td>${isFa ? "باز کردن همین راهنما" : "Open this Guide"}</td><td><kbd>Enter</kbd></td><td>${isFa ? "تکمیل مسیر چندضلعی / باز کردن مهره" : "Finish shape / Open token"}</td></tr>
+          <tr><td><kbd>Shift</kbd></td><td>${isFa ? "انتخاب چندتایی" : "Multi-select"}</td><td><kbd>Alt</kbd></td><td>${isFa ? "رها کردن آزاد بدون چسبیدن به Grid" : "Disable grid snap on drop"}</td></tr>
+          <tr><td><kbd>Ctrl+D</kbd></td><td>${isFa ? "کپی مهره (DM)" : "Duplicate (DM)"}</td><td><kbd>Ctrl+Z</kbd> / <kbd>Ctrl+Y</kbd></td><td>${isFa ? "واگرد / تکرار (DM)" : "Undo / Redo (DM)"}</td></tr>
+        </tbody>
+      </table></div>
+    </div>`;
+}
+
+function pageFaq(isFa) {
+  const items = isFa ? [
+    ["بازیکن نمی‌تواند به لینک میز متصل شود!", "اول مطمئن شوید لینک دارای IP شبکه میزبان (مثلاً <code>192.168.x.x:4187</code>) است و نه <code>127.0.0.1</code>. دوم: هر دو دستگاه روی یک وای‌فای باشند. سوم: در Windows Firewall دسترسی ورودی TCP پورت <code>4187</code> روی شبکه Private را مجاز کنید و AP Isolation روتر خاموش باشد."],
+    ["ایمپورت عکس یا PDF اسکن‌شده چطور کار می‌کنه؟", "نیازی به هیچ کلید API نداری! دژ از <b>OCR داخلی ویندوز (Windows.Media.Ocr)</b> و <b>رندر PDF ویندوز</b> به‌همراه تحلیل‌گر فضایی برگه‌ی 5e استفاده می‌کند و عکس‌ها (PNG/JPG/WebP/BMP) و PDFهای اسکن‌شده را کاملاً آفلاین می‌خواند. فقط بعد از تشخیص، یک نگاه سریع به فرم پیش‌نمایش بنداز (ممکن است اعداد خیلی ریز مثل <code>gp</code> یا <code>hitDice</code> در اسکن کم‌کیفیت نیاز به اصلاح دستی داشته باشند). اگر خواستی، حالت اختیاری Ollama لوکال یا کلید Cloud AI هم پشتیبانی می‌شود."],
+    ["کل صفحه نقشه برای بازیکن سیاه شده!", "اگر دید پویا (Dynamic Fog) روشن است، باید حتماً به مهره بازیکن در بخش حلقه/نور یک <b>شعاع نور (مثلاً ۶ خانه)</b> بدهید و مطمئن شوید پوشش دستی مه کل نقشه را نپوشانده."],
+    ["صدای موسیقی برای بازیکنان پخش نمی‌شود!", "مرورگرها پخش خودکار صدا را می‌بندند. هر بازیکن باید پنل <b>موسیقی</b> را باز کند و دکمه پخش/فعال‌سازی صدا را یک بار خودش بزند."],
+    ["لینک DM با لینک بازیکن چه فرقی دارد؟", "میزبان محلی (<code>127.0.0.1</code>) یا لینک دارای کلید <code>data/admin.key</code> دسترسی کامل DM دارد. آن کلید و پوشه <code>data/</code> را هرگز عمومی نکنید!"],
+    ["آیا بازی با قطع اینترنت کار می‌کند؟", "بله، ۱۰۰٪! تمام فونت، اسکریپت، نقشه، تاس، کتابخانه مرجع SRD 5.1 و همین راهنما بدون هیچ CDN اینترنتی از سیستم میزبان سرو می‌شوند."],
+  ] : [
+    ["Players can’t connect to the invite link", "Make sure the URL uses the host’s LAN IP (e.g. <code>192.168.x.x:4187</code>), NOT <code>127.0.0.1</code>. Both devices must share the same Wi-Fi, Windows Firewall must allow TCP <code>4187</code> on Private networks, and router AP Isolation must be off."],
+    ["How do image or scanned PDF imports work?", "No API key required! Dej uses <b>built-in Windows OCR (Windows.Media.Ocr)</b> + <b>Windows PDF rendering</b> + a Spatial D&amp;D 5e layout recognizer to parse photos (PNG/JPG/WebP/BMP) and scanned PDFs 100% offline. Always skim the editable preview form (tiny fields like <code>gp</code> or <code>hitDice</code> on low-DPI scans can occasionally need a quick tweak). Local Ollama or optional Cloud AI keys are also supported if desired."],
+    ["The whole map is black for players", "When Dynamic Fog is enabled, give each visible player token a <b>light radius (e.g. 6 squares)</b> and check that manual fog isn’t covering the whole scene."],
+    ["Players don’t hear music", "Browsers block autoplay. Each player must open the <b>Music</b> panel and click play/enable audio once."],
+    ["DM access vs player access", "Host localhost (<code>127.0.0.1</code>) and <code>?gm=...</code> have full DM rights. Never share <code>data/admin.key</code> or publish the <code>data/</code> folder."],
+    ["Does everything work completely offline?", "Yes, 100%! Fonts, icons, rules reference, dice engine, and this guide use zero external CDNs."],
+  ];
+  return `
+    <div class="section-head">
+      <h2>${isFa ? "رفع اشکال و پرسش‌های متداول (FAQ)" : "Troubleshooting &amp; FAQ"}</h2>
+      <span class="badge">${isFa ? "شبکه محلی • صدا • مه • ایمپورت" : "LAN • Audio • Fog • Import"}</span>
+    </div>
+    ${items.map(([q, a]) => `<details><summary>${q}</summary><div class="det-body">${a}</div></details>`).join("")}`;
+}
+
+function pageGlossary(isFa){
+ const cards=GLOSSARY.map(([term,title,fa,en])=>{
+   const persian='<p lang="fa" dir="rtl">'+esc(fa)+'</p>';
+   const english='<p lang="en" dir="ltr">'+esc(en)+'</p>';
+   return '<article class="card gl-row"><h3><bdi>'+esc(isFa?title:term)+'</bdi></h3><bdi class="badge">'+esc(isFa?term:title)+'</bdi>'+(isFa?persian+english:english+persian)+'</article>';
+ }).join("");
+ return '<div class="section-head"><h2>'+(isFa?"این اصطلاح سر میز یعنی چی؟":"What does that mean at the table?")+'</h2><span class="badge" id="glCount" aria-live="polite"></span></div><div class="bar"><input id="glSearch" type="search" dir="auto" style="flex:1;min-width:0" placeholder="'+(isFa?"مثلاً جان، AC یا تمرکز":"Try HP, saving throw or تمرکز")+'"><button id="glClear">'+(isFa?"نمایش همه":"Show all")+'</button></div><p id="glEmpty" hidden>'+(isFa?"چیزی پیدا نشد. یک کلمهٔ کوتاه‌تر یا نام انگلیسی را امتحان کن.":"No matches. Try a shorter word or the Persian name.")+'</p><div id="glBody">'+cards+'</div>';
+}
+
+function pageReference() {
+  const u = UI[lang];
+  return `
+    <div class="section-head">
+      <h2>${lang === "fa" ? "مرجع زنده کتاب یدالله و SRD 5.1" : "Live Yadollah Index &amp; SRD 5.1 Browser"}</h2>
+      <span class="badge">${lang === "fa" ? "آفلاین • قابل جست‌وجو" : "Offline • Searchable"}</span>
+    </div>
+    <div class="card">
+      <div class="ref-tabs" id="refTabs"></div>
+      <div class="bar" style="margin-bottom:10px;">
+        <input id="refSearch" type="search" autocomplete="off" style="flex:1;" placeholder="${u.refSearchPh}" />
+        <select id="refChapter" hidden></select>
+        <small id="refCount" style="color:var(--muted);min-width:70px;"></small>
+      </div>
+      <div class="ref-layout">
+        <div class="ref-list" id="refList"></div>
+        <div class="ref-detail" id="refDetail">
+          <h3 id="refTitle" dir="auto">${u.noResult}</h3>
+          <div class="meta" id="refMeta" dir="auto"></div>
+          <div class="stats" id="refStats" dir="auto"></div>
+          <div class="body" id="refBody" dir="auto"></div>
+          <div class="bar" id="refActions" style="margin-top:14px;"></div>
+        </div>
+      </div>
+    </div>`;
+}
+
+/* ---------------- STATE & RENDERING ---------------- */
+let activeSection = isHost?"hoststart":"first";
+let refSection = "book";
+let selectedRef = null;
+let allRefItems = [];
+const savedSet = new Set(JSON.parse(localStorage.getItem("dejSaves") || "[]"));
+
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+function updateHeaderText() {
+  const u = UI[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
+  document.title = lang === "fa" ? "دژ • راهنمای کامل بازی و D&D" : "Dej • Complete Game & D&D Guide";
+  $("backHome").href=$("homeLogo").href="/welcome?lang="+lang;
+  $("backHome").textContent=lang==="en"?"Home":"خانه";
+  $("homeLogo").ariaLabel=$("backHome").textContent;
+  if(embed)$("homeLogo").removeAttribute("href");
+  $("hdrTitle").textContent = u.title;
+  $("hdrSub").textContent = u.sub;
+  $("langBtn").textContent = u.switchTo;
+  $("bookBtn").textContent = fileURL ? u.pdfReady : u.pickPdf;
+  $("featLink").textContent = u.features;
+  $("featLink").href = "/Features.html?lang=" + lang;
+  $("tocSearch").placeholder = u.searchPh;
+  $("footText").textContent = u.foot;
+  $("licTitle").textContent = u.lic;
+}
+
+function renderToc() {
+  const u = UI[lang];
+  const q = norm($("tocSearch").value);
+  const box = $("tocItems");
+  box.replaceChildren();
+  let lastGroup = "";
+  for (const item of NAV) {
+    const label = item[lang];
+    if (q && !norm(item.fa + " " + item.en).includes(q)) continue;
+    if (item.group !== lastGroup && !q) {
+      const g = document.createElement("div");
+      g.className = "toc-group";
+      g.textContent = u[item.group];
+      box.append(g);
+      lastGroup = item.group;
+    }
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = label;
+    b.className = item.id === activeSection ? "on" : "";
+    b.onclick = () => showSection(item.id);
+    box.append(b);
+  }
+}
+
+function bindContentActions(root) {
+  root.querySelectorAll("[data-go]").forEach((el) => {
+    el.onclick = () => showSection(el.dataset.go);
+  });
+  root.querySelectorAll("[data-pdf]").forEach((el) => {
+    el.onclick = () => openPdfPage(Number(el.dataset.pdf));
+  });
+  root.querySelectorAll("[data-roll]").forEach((el) => {
+    el.onclick = () => triggerRoll(el.dataset.roll);
+  });
+  root.querySelectorAll("[data-reftab]").forEach((el) => {
+    el.onclick = () => {
+      refSection = el.dataset.reftab;
+      showSection("reference");
+    };
+  });
+  const gl = root.querySelector("#glSearch");
+  if (gl) {
+    gl.oninput=()=>{
+      const clean=v=>norm(v).replace(/[\s‌ـَُِّٔ]/g,"");
+      let hits=0;
+      root.querySelectorAll(".gl-row").forEach(card=>{
+        card.hidden=!clean(card.textContent).includes(clean(gl.value));
+        if(!card.hidden)hits++;
+      });
+      $("glCount").textContent=hits.toLocaleString(lang)+" / "+GLOSSARY.length.toLocaleString(lang);
+      $("glEmpty").hidden=hits>0;
+    };
+    $("glClear").onclick=()=>{gl.value="";gl.oninput();gl.focus()};
+    gl.oninput();
+  }
+}
+
+function renderSectionBody(id) {
+  const isFa = lang === "fa";
+  switch (id) {
+    case "first": case "hoststart": return pageFirst(isFa);
+    case "dej101": return pageDej101(isFa);
+    case "quickstart": return pageQuickStart(isFa);
+    case "flow": return pageFlow(isFa);
+    case "sheet": return pageSheet(isFa);
+    case "dice": return pageDice(isFa);
+    case "combat": return pageCombat(isFa);
+    case "spells": return pageSpells(isFa);
+    case "yadollah": return pageYadollah(isFa);
+    case "controls": return pageControls(isFa);
+    case "faq": return pageFaq(isFa);
+    case "glossary": return pageGlossary(isFa);
+    case "reference": return pageReference();
+    default: return pageDej101(isFa);
+  }
+}
+
+function showSection(id) {
+  activeSection = id;
+  renderToc();
+  const host = $("pages");
+  host.innerHTML = `<section class="page active" id="sec-${id}">${renderSectionBody(id)}</section>`;
+  bindContentActions(host);
+  if (id === "reference") initReferenceBrowser();
+  window.scrollTo({ top: 0, behavior: "auto" });
+}
+
+/* ---------------- REFERENCE.JSON BROWSER ---------------- */
+function initReferenceBrowser() {
+  const u = UI[lang];
+  const tabs = $("refTabs");
+  if (!tabs) return;
+  tabs.replaceChildren();
+  for (const [k, label] of Object.entries(u.refTabs)) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = label;
+    b.className = k === refSection ? "on" : "";
+    b.onclick = () => {
+      refSection = k;
+      $("refSearch").value = "";
+      $("refChapter").value = "";
+      initReferenceBrowser();
+    };
+    tabs.append(b);
+  }
+  const chSel = $("refChapter");
+  chSel.hidden = refSection !== "book";
+  chSel.replaceChildren(new Option(u.allChapters, ""));
+  for (const [, title] of db.index.filter((e) => e[2] === 0)) {
+    chSel.append(new Option(title, title));
+  }
+  $("refSearch").oninput = renderRefList;
+  chSel.onchange = renderRefList;
+  renderRefList();
+}
+
+function renderRefList() {
+  const u = UI[lang];
+  const q = norm($("refSearch")?.value || "");
+  const ch = $("refChapter")?.value || "";
+  const list = $("refList");
+  if (!list) return;
+  const found = allRefItems.filter(
+    (x) =>
+      (refSection === "saved" ? savedSet.has(x.id) : x.type === refSection) &&
+      (!ch || x.meta === ch) &&
+      (!q || (/^\d+$/.test(q) ? x.page === +q : x.match.includes(q)))
+  );
+  list.replaceChildren();
+  $("refCount").textContent = u.countLabel(found.length);
+  let pos = 0;
+  function appendBatch() {
+    for (const x of found.slice(pos, pos + 60)) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.dir = "auto";
+      b.dataset.id = x.id;
+      b.textContent = x.title;
+      const sm = document.createElement("small");
+      sm.textContent = x.page ? (lang === "fa" ? `صفحه ${x.page}` : `p. ${x.page}`) : (x.meta || "");
+      b.append(sm);
+      b.onclick = () => renderRefDetail(x);
+      list.append(b);
+    }
+    pos += 60;
+    if (found.length > pos) {
+      const more = document.createElement("button");
+      more.type = "button";
+      more.textContent = u.more;
+      more.onclick = () => { more.remove(); appendBatch(); };
+      list.append(more);
+    }
+  }
+  appendBatch();
+  list.scrollTop = 0;
+  renderRefDetail(found[0] || null);
+}
+
+function renderRefDetail(x) {
+  const u = UI[lang];
+  selectedRef = x;
+  const list = $("refList");
+  if (list) {
+    for (const b of list.children) {
+      b.classList.toggle("on", !!x && Number(b.dataset.id) === x.id);
+    }
+  }
+  $("refTitle").textContent = x?.title || u.noResult;
+  $("refMeta").textContent = x?.meta || "";
+  $("refStats").textContent = x?.stats || "";
+  const bodyEl = $("refBody");
+  bodyEl.textContent = x && x.type === "book"
+    ? (lang === "fa"
+        ? `این عنوان در صفحه ${x.page} کتاب Yadollah’s Guide to D&D آمده است. برای باز کردن همان صفحه، روی دکمه صفحه بزنید.`
+        : `Listed on page ${x.page} of Yadollah’s Guide to D&D. Click the page button to jump straight to it.`)
+    : (x?.body || "");
+  bodyEl.dir = x && x.type !== "book" ? "ltr" : "auto";
+  const actions = $("refActions");
+  actions.replaceChildren();
+  if (!x) return;
+
+  const addBtn = (label, fn, primary = false) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = label;
+    if (primary) b.className = "primary";
+    b.onclick = fn;
+    actions.append(b);
+    return b;
+  };
+  if (x.page) addBtn(u.openPage(x.page), () => openPdfPage(x.page));
+  if (x.type === "book" && x.page >= 456 && x.page < 707) {
+    const match = allRefItems.find((a) => a.type === "spell" && norm(a.title) === norm(x.title));
+    if (match) addBtn(u.openSrd, () => renderRefDetail(match));
+  }
+  if (x.roll && /^\d*d\d+([+-]\d+)?$/i.test(x.roll.replace(/\s+/g, ""))) {
+    addBtn(embed ? u.rollNow(x.roll) : u.copyRoll(x.roll), () => triggerRoll(x.roll), true);
+  }
+  if (isHost && x.type === "monster") {
+    addBtn(u.addMonster, () => sendParent("monster", x), true);
+  }
+  if (embed && x.type === "condition") {
+    addBtn(u.applyCond, () => sendParent("condition", x.title), true);
+  }
+  addBtn(savedSet.has(x.id) ? u.unsave : u.save, () => {
+    if (savedSet.has(x.id)) savedSet.delete(x.id);
+    else savedSet.add(x.id);
+    try { localStorage.setItem("dejSaves", JSON.stringify([...savedSet])); } catch {}
+    if (refSection === "saved") renderRefList();
+    else renderRefDetail(x);
+  });
+}
+
+function renderAll() {
+  updateHeaderText();
+  showSection(activeSection);
+}
+
+$("tocSearch").oninput = renderToc;
+
+// Map incoming ?tab= param from app.js guide() calls
+const reqTab = (params.get("tab") || "").toLowerCase();
+if (["book", "spell", "monster", "gear", "condition", "saved"].includes(reqTab)) {
+  refSection = reqTab;
+  activeSection = "reference";
+} else if (reqTab === "rules") {
+  activeSection = "flow";
+} else if (NAV.some((n) => n.id === reqTab)) {
+  activeSection = reqTab;
+}
+
+renderAll();
+
+// Load reference.json offline
+fetch("/reference.json")
+  .then((r) => r.json())
+  .then((data) => {
+    db = data;
+    dbLoaded = true;
+    let curChapter = "";
+    const idxItems = db.index.map(([page, title, lvl]) => {
+      if (lvl === 0) curChapter = title;
+      return {
+        type: "book",
+        page,
+        title,
+        meta: curChapter,
+        body: lang === "fa"
+          ? `این عنوان در صفحه ${page} کتاب Yadollah’s Guide to D&D آمده است. برای باز کردن همان صفحه، روی دکمه صفحه بزنید.`
+          : `Listed on page ${page} of Yadollah’s Guide to D&D. Click the page button to jump straight to it.`,
+      };
+    });
+    allRefItems = [...idxItems, ...db.items].map((item, i) => ({
+      ...item,
+      id: i,
+      match: norm([item.title, item.meta, item.stats, item.page].join(" ")),
+    }));
+    if (activeSection === "yadollah" || activeSection === "reference") {
+      showSection(activeSection);
+    }
+  })
+  .catch(() => {});
+</script>
+</body>
+</html>

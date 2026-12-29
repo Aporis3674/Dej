@@ -1,0 +1,88 @@
+/* Room entry. Keep the table's other dialogs independent. */
+#modal:has(.playerCard){
+ --gold:#eac48a;--ink:#fff5e3;--accent:var(--gold);--edge:#dbb17940;
+ width:min(452px,94vw);max-width:94vw;max-height:94dvh;padding:0;
+ background:#161318;color:var(--ink);border:1px solid #cfa16866;border-radius:12px;
+ box-shadow:0 20px 70px #08040999;color-scheme:dark;
+}
+#modal:has(.playerCard)::backdrop{
+ background:linear-gradient(90deg,#09071036,#0c080e65 50%,#0d090fcd),url(/welcome/dragon.png) 44% center/cover no-repeat,#131018;
+ backdrop-filter:none
+}
+@media(min-width:950px){
+ #modal:has(.playerCard){margin:auto clamp(60px,10vw,190px) auto auto}
+}
+#modal:has(.playerCard) #form{padding:18px clamp(17px,4vw,30px) 14px}
+#modal:has(.playerCard) .modalHead{display:none}
+#modal:has(.playerCard) #fields{display:flex;flex-direction:column;gap:12px}
+#modal:has(.playerCard) :is(.welcomeHero,.welcomeTop){display:contents}
+#modal:has(.playerCard) .welcomeTop b{font-size:25px;line-height:1.5;overflow-wrap:anywhere;letter-spacing:normal}
+#modal:has(.playerCard) .welcomeHero p{font-size:14px;color:#cfc2b6;margin:-8px 0 3px}
+#modal .joinNav{display:flex;justify-content:space-between;align-items:center;gap:6px;border-bottom:1px solid var(--edge);padding-bottom:12px;margin-bottom:3px}
+.joinNav img{width:128px;height:20px;object-fit:contain}
+.joinNav a{color:var(--gold);font-size:13px;display:inline-flex;gap:3px;align-items:center;text-decoration:none}
+.joinNav i{width:15px}
+[dir=rtl] .joinNav i{transform:rotate(180deg)}
+#modal .joinNav #joinLangBtn{font-size:13px;color:var(--gold);background:none;min-height:30px;padding:3px 9px;border:1px solid var(--edge);border-radius:6px}
+#modal:has(.playerCard) #fields>.row{display:grid!important;grid-template-columns:74px minmax(0,1fr)!important;gap:12px 16px;align-items:center;margin:0}
+#modal:has(.playerCard) #fields>.row>label{margin:0;color:#eadac9;font-size:13px;min-width:0}
+#modal:has(.playerCard) #fields>.row>label:last-of-type{grid-column:1/-1}
+#modal:has(.playerCard) input[name=name]{text-align:match-parent;height:44px;background:#100e12;border:1px solid #cfa16860;border-radius:6px;padding:0 12px;color:var(--ink);font-size:16px}
+#modal:has(.playerCard) :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.playerCard{position:relative;display:grid;place-items:center;align-self:end}
+.sigil div{height:66px;width:66px;display:grid;place-items:center;border-radius:50%;border:2px solid var(--player);background:color-mix(in srgb,var(--player) 10%,#100e12);color:var(--player);overflow:hidden}
+.sigil i{width:30px;height:30px}
+.sigil img{width:100%;height:100%;min-height:0;object-fit:cover}
+#modal .portraitControls button{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:50%;background:none;color:transparent;font-size:0;padding:0}
+#modal .portraitControls button i{position:absolute;bottom:0;inset-inline-end:0;width:24px;height:24px;background-color:#211b17;color:var(--gold);border-radius:50%;box-shadow:0 0 0 3px #161318}
+#modal .portraitControls button:first-child:after{content:"+";position:absolute;bottom:0;inset-inline-end:0;width:23px;height:23px;line-height:21px;font:700 19px/23px sans-serif;background:var(--gold);color:#281511;border-radius:50%}
+#modal .portraitControls button:nth-child(2){inset:auto;top:0;inset-inline-end:0;width:24px;height:24px;min-height:0;background:#341b17;color:white}
+#modal .portraitControls button:nth-child(2) i{inset:4px;width:16px;height:16px;box-shadow:none;background:currentColor}
+#modal .portraitControls [hidden],#entryImage{display:none!important}
+#modal .portraitHelp{grid-column:1/-1;font-size:12px;color:#d9bd99;line-height:1.55}
+#modal .entryPalette{display:flex;align-items:center;gap:clamp(7px,3vw,16px);padding:7px 4px}
+#modal .entryPalette :is(button,input){background:var(--swatch);width:26px;height:26px;min-height:0;min-width:0;border:0;border-radius:50%;padding:0;margin:0;cursor:pointer}
+#modal .entryPalette button[aria-pressed=true]{box-shadow:0 0 0 3px #161318,0 0 0 5px var(--swatch)}
+#modal .entryPalette input{margin-inline-start:auto;border-radius:5px;width:36px;border:1px solid var(--edge)}
+#modal:has(.playerCard) #fields>button.main{height:47px;border-radius:6px;background:#b63126;border:1px solid #df6651;color:#fff7eb;font-weight:800;font-size:16px}
+#modal:has(.playerCard) #fields>button.main:hover{background:#ce4030}
+#modal:has(.playerCard) #skipSetup{order:4;min-height:29px;padding:0;margin:-6px 0 0}
+#modal:has(.playerCard) .welcomeActions{order:5;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;border-top:1px solid var(--edge);padding-top:10px;gap:5px;margin:0}
+#modal:has(.playerCard) :is(.welcomeActions button,#skipSetup,details button,#myCharacters){background:none;border:0;color:#dacaba;font-size:13px;min-height:30px;padding:3px 0;white-space:normal;box-shadow:none}
+#modal:has(.playerCard) :is(.welcomeActions button,#skipSetup,details button,#myCharacters,a,summary):hover{color:#fff1cb;text-decoration:underline}
+#modal:has(.playerCard) :is(.welcomeActions,#skipSetup,details,#myCharacters) i{width:17px;height:17px}
+#modal:has(.playerCard) #myCharacters{color:var(--gold);font-size:14px;justify-content:flex-start;min-width:0;overflow-wrap:anywhere}
+#modal:has(.playerCard) #entryRoster{order:1}
+#modal:has(.playerCard) #fields>button.main{order:2}
+#modal .entryRecovery{order:6;font-size:13px;color:var(--gold)}
+.entryRecovery summary{cursor:pointer;text-align:center;padding:4px}
+#modal .entryRecovery button{width:100%;justify-content:center}
+@media(max-height:700px){#modal:has(.playerCard) #fields{gap:9px}#modal:has(.playerCard) #form{padding-block:12px}}
+
+
+#entryRoster,#heroMenu,.heroSave,.heroLine,.heroButtons{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#entryRoster{flex-wrap:nowrap}
+#myCharacters{flex:1;min-width:0;background:#321c19;color:#ffdfa1;border:1px solid #986738;overflow-wrap:anywhere;white-space:normal;height:auto;min-height:42px}
+#myCharacters:hover{background:#562820}
+#heroList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,276px),1fr));gap:12px}
+#heroList .heroSave,#heroList .heroHint{grid-column:1/-1}
+.heroItem,.heroSave{padding:14px;border:1px solid #c999564d;border-radius:12px;background:linear-gradient(130deg,#d89a4410,#0002)}
+.heroItem{display:grid;align-content:space-between;gap:12px;min-width:0}
+.heroLine{flex-wrap:nowrap}
+.heroLine>div{min-width:0;overflow-wrap:anywhere}
+.heroLine small{display:block;opacity:.8;margin-top:3px}
+.heroPortrait{flex:none;display:grid;place-items:center;width:54px;height:54px;overflow:hidden;border:1px solid currentColor;border-radius:16px;background:#100e18}
+.heroPortrait img{width:100%;height:100%;object-fit:cover}
+.heroPortrait i{width:60%;height:60%}
+#myCharacters .heroPortrait{width:30px;height:30px;border-radius:9px}
+.heroHint{font-size:.92em;line-height:1.75;opacity:.85}
+#heroUpload[hidden]{display:none!important}
+#sheetPortraitSlot .heroLine{margin-bottom:10px}
+#modal:has(#heroList){width:min(760px,95vw)}
+
+
+#modal:has(.playerCard) .entryPalette input{min-height:26px}
+#modal:has(.playerCard) .entryRecovery[open] summary{margin-bottom:6px}
+#modal:has(.playerCard) .joinNav a,#modal:has(.playerCard) .entryRecovery summary{min-height:32px}
+#modal:has(.playerCard) .welcomeTop b{unicode-bidi:plaintext}
+@media(max-width:480px){#modal:has(.playerCard) #fields{gap:10px}#modal:has(.playerCard) .entryPalette{gap:clamp(7px,3vw,12px)}}
