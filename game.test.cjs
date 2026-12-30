@@ -49,11 +49,21 @@ test("DM and two players: privacy, initiative, combat and permissions", async (t
   const state = async (who) => {
     const res = await fetch(root + "/live" + who);
     const reader = res.body.getReader();
+    // A read can split UTF-8 characters or contain several SSE events.
+    const decoder = new TextDecoder();
     let text = "";
-    while (!text.includes("\n\n"))
-      text += new TextDecoder().decode((await reader.read()).value);
-    await reader.cancel();
-    return JSON.parse(text.slice(6));
+    try {
+      while (!text.includes("\n\n")) {
+        const { done, value } = await reader.read();
+        assert(!done, "Connection closed before the first state event");
+        text += decoder.decode(value, { stream: true });
+      }
+      const event = text.slice(0, text.indexOf("\n\n"));
+      assert.match(event, /^data: /);
+      return JSON.parse(event.slice(6));
+    } finally {
+      await reader.cancel();
+    }
   };
   const a = await state(A),
     b = await state(B),
