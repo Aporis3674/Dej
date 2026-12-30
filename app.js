@@ -1111,8 +1111,6 @@ function signals() {
     } else fx.arc(0, 0, 7 + (1300 - m.end + now) / 65, 0, 7);
     fx.stroke();
     fx.font = "bold 15px v";
-    fx.shadowColor = "#000";
-    fx.shadowBlur = 4;
     fx.fillText(m.name + " " + (m.label || ""), 10, -16);
     fx.restore();
   }
@@ -1171,6 +1169,7 @@ const face = (p) =>
   "</div>";
 function render() {
   if (!s) return;
+  $("zoomBar").dataset.scene = s.name;
   const t = $("terrain");
   if (t.dataset.map !== s.map) {
     t.dataset.map = s.map;
@@ -3633,7 +3632,7 @@ function requestAudio(){
  const b=document.createElement("button");
  b.id="listenTable";b.className="main";
  b.textContent=ht("شنیدن صدای میز","Enable table audio");
- b.style.cssText="position:fixed;z-index:9999;top:12%;left:50%;transform:translateX(-50%);padding:12px 20px;box-shadow:0 4px 24px #0009";
+ b.style.cssText="position:fixed;z-index:9999;top:12%;left:50%;transform:translateX(-50%);padding:12px 20px;border:1px solid var(--accent)";
  b.onclick=unlockTable;
  document.body.append(b);
 }
@@ -4173,6 +4172,7 @@ function buildChrome() {
   }
 
   const prevZoomText = $("zoom")?.textContent || Math.round(z * 100) + "%";
+  $("zoomBar").dataset.scene = s?.name || "";
   $("zoomBar").replaceChildren();
   btn("zoomBar", "minus", "کوچک‌نمایی", () => zoom(1 / 1.2));
   btn("zoomBar", "", "بزرگ‌نمایی عادی", () => zoom(1 / z), prevZoomText).id = "zoom";
@@ -5961,7 +5961,6 @@ const readFileAsBase64 = (file) =>
 
 async function openSheetImporter(targetPiece = null) {
   if (!r || !s) {
-    
     profile(true);
     return;
   }

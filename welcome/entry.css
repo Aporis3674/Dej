@@ -20,10 +20,6 @@
   color:var(--ink);
   border:1px solid var(--edge-hi);
   border-radius:14px;
-  box-shadow:
-    0 24px 72px rgba(8,7,14,.74),
-    0 0 42px rgba(234,196,138,.08),
-    inset 0 1px 0 rgba(255,245,227,.12);
   color-scheme:dark;
   overflow:auto;
 }
@@ -57,7 +53,7 @@
   height:20px;
   object-fit:contain;
   opacity:.9;
-  filter:drop-shadow(0 1px 6px rgba(0,0,0,.45));
+  filter:none;
 }
 .joinNav a{
   color:var(--gold);
@@ -120,7 +116,7 @@
   background:var(--gold);
   -webkit-mask:url(/icons/castle.svg) center/22px 22px no-repeat;
   mask:url(/icons/castle.svg) center/22px 22px no-repeat;
-  filter:drop-shadow(0 0 8px rgba(234,196,138,.35));
+  filter:none;
 }
 #modal:has(.playerCard) .welcomeHero p{
   font-size:14px;
@@ -157,11 +153,10 @@
   padding:0 13px;
   color:var(--ink);
   font-size:15.5px;
-  transition:border-color .18s,box-shadow .18s;
+  transition:border-color .18s;
 }
 #modal:has(.playerCard) input[name=name]:focus{
   border-color:var(--gold);
-  box-shadow:0 0 0 3px rgba(234,196,138,.18);
   outline:none;
 }
 #modal:has(.playerCard) :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
@@ -177,17 +172,11 @@
   border:2.5px solid var(--player);
   background:color-mix(in srgb,var(--player) 14%,var(--input));
   color:var(--player);
-  box-shadow:
-    0 0 22px color-mix(in srgb,var(--player) 42%,transparent),
-    inset 0 0 14px color-mix(in srgb,var(--player) 18%,transparent);
   overflow:hidden;
-  transition:box-shadow .22s,transform .22s,border-color .22s;
+  transition:transform .22s,border-color .22s;
 }
 .playerCard:hover .sigil div{
   transform:scale(1.03);
-  box-shadow:
-    0 0 28px color-mix(in srgb,var(--player) 56%,transparent),
-    inset 0 0 16px color-mix(in srgb,var(--player) 22%,transparent);
 }
 .sigil i{width:30px;height:30px}
 .sigil img{width:100%;height:100%;min-height:0;object-fit:cover}
@@ -212,7 +201,6 @@
   background-color:var(--panel);
   color:var(--gold);
   border-radius:50%;
-  box-shadow:0 0 0 3px var(--panel);
 }
 #modal .portraitControls button:first-child:after{
   content:"+";
@@ -226,7 +214,6 @@
   background:var(--gold);
   color:#211c22;
   border-radius:50%;
-  box-shadow:0 0 0 2.5px var(--panel),0 2px 8px rgba(0,0,0,.45);
 }
 #modal .portraitControls button:nth-child(2){
   inset:auto;
@@ -238,9 +225,8 @@
   background:#5c2420;
   border:1px solid rgba(255,245,227,.22);
   color:#fff;
-  box-shadow:0 2px 8px rgba(0,0,0,.45);
 }
-#modal .portraitControls button:nth-child(2) i{inset:4px;width:14px;height:14px;box-shadow:none;background:currentColor}
+#modal .portraitControls button:nth-child(2) i{inset:4px;width:14px;height:14px;background:currentColor}
 #modal .portraitControls [hidden],#entryImage{display:none!important}
 #modal .portraitHelp{grid-column:1/-1;font-size:12px;color:var(--dim);line-height:1.55}
 
@@ -266,14 +252,10 @@
   padding:0;
   margin:0;
   cursor:pointer;
-  transition:transform .16s,box-shadow .16s;
+  transition:transform .16s;
 }
 #modal .entryPalette button:hover{transform:scale(1.12)}
 #modal .entryPalette button[aria-pressed=true]{
-  box-shadow:
-    0 0 0 2.5px var(--panel),
-    0 0 0 4.5px var(--swatch),
-    0 0 14px color-mix(in srgb,var(--swatch) 55%,transparent);
 }
 #modal .entryPalette input{
   margin-inline-start:0;
@@ -321,14 +303,12 @@
   color:#fff6eb;
   font-weight:800;
   font-size:16px;
-  box-shadow:inset 0 1px rgba(255,245,227,.22),0 6px 22px rgba(174,50,40,.36);
-  transition:background .18s,transform .18s,box-shadow .18s,border-color .18s;
+  transition:background .18s,transform .18s,border-color .18s;
 }
 #modal:has(.playerCard) #fields>button.main:hover{
   background:linear-gradient(180deg,#cf4a39,#b8362a);
   border-color:rgba(242,162,115,.82);
   transform:translateY(-1px);
-  box-shadow:inset 0 1px rgba(255,245,227,.28),0 8px 26px rgba(195,65,50,.48);
 }
 
 /* Secondary actions & recovery disclosure */
@@ -353,7 +333,6 @@
   min-height:30px;
   padding:3px 6px;
   white-space:normal;
-  box-shadow:none;
 }
 #modal:has(.playerCard) :is(.welcomeActions button,#skipSetup,details button,summary):hover{
   color:var(--gold);

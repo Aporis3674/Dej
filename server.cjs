@@ -1987,7 +1987,7 @@ async function serve(req, res) {
       return sendJson({key:found[0]});
     }
     if(/^welcome\/(board|sheet|turn|dice|guide)-(fa|en)\.jpg$/.test(path))return serveFile(path,mimes.jpg);
-    if(["welcome/entry.css","welcome/guide.css","welcome/home.css","welcome/home.js","welcome/dnd.svg","welcome/dragon.png"].includes(path))
+    if(["welcome/pixel.css","welcome/entry.css","welcome/guide.css","welcome/home.css","welcome/home.js","welcome/dnd.svg","welcome/dragon.png"].includes(path))
       return serveFile(path,mimes[path.split(".").pop()]);
     if(path==="library" && (!(host || (local && !dmPassActive)) || !resolveBookPath()))return redirect("/Guide.html?tab=book"+suffix);
     if(path==="play" && !local)return redirect("/welcome");

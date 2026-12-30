@@ -6,13 +6,13 @@ body{
 }
 body.light{--bg:#f4eee5;--bg2:#f8f2e9;--card:#fffbf6;--card2:#f4e9dc;--line:#865c3444;--text:#312120;--muted:#715c53;--accent:#873325;--accent-ink:#fff8e9;--amber:#8c4a19;--teal:#704421;--blue:#773822}
 header.top{background:color-mix(in srgb,var(--bg) 94%,transparent);padding:14px max(3%,18px);border-color:var(--line)}
-.brand .logo{width:42px;height:47px;flex-shrink:0;position:relative;background:var(--accent);clip-path:polygon(50% 0,95% 15%,95% 66%,80% 84%,50% 100%,20% 84%,5% 66%,5% 15%);box-shadow:none}
+.brand .logo{width:42px;height:47px;flex-shrink:0;position:relative;background:var(--accent);clip-path:polygon(50% 0,95% 15%,95% 66%,80% 84%,50% 100%,20% 84%,5% 66%,5% 15%);}
 .brand .logo:before{content:"";position:absolute;inset:2px;background:var(--bg2);clip-path:inherit}
 .brand .logo:after{content:"";background:var(--accent);mask:url(/icons/castle.svg) center/contain no-repeat;position:absolute;inset:8px 9px 12px}
 .brand h1,.toc .toc-group,body:not(.light) .card h2{color:var(--accent)}
 .brand h1{font-size:clamp(16px,1.5vw,22px)}
 nav.toc button.on,button.primary,.btn.primary,#bookBtn{background:linear-gradient(#b13930,#912722);border:1px solid #db70565e;color:#fff4e6}
-nav.toc button.on{box-shadow:inset 0 1px #ffdaa229,0 5px 16px #2b0d1330}
+nav.toc button.on{}
 nav.toc button:hover:not(.on),.bar a:hover{color:var(--accent)}
 nav.toc .toc-group{color:var(--accent);margin-top:16px}
 body:not(.embed) nav.toc{top:105px;max-height:calc(100vh - 125px)}

@@ -121,7 +121,8 @@
       header.top, .filters { display: none !important; }
     }
   </style>
-<link rel="stylesheet" href="/welcome/guide.css"></head>
+<link rel="stylesheet" href="/welcome/guide.css"><link rel="stylesheet" href="/welcome/pixel.css">
+</head>
 <body>
   <header class="top">
     <div class="brand">
@@ -137,7 +138,18 @@
 
   <main>
     <div class="intro"><p id="introText"></p></div>
-    <div class="filters">
+    <details class="walkthrough">
+        <summary><span lang="fa">آموزش تصویری میز بازی</span><span lang="en">Tabletop walkthrough</span></summary>
+        <div><a lang="fa" href="/welcome/board-fa.jpg" target="_blank" rel="noopener"><img loading="lazy" src="/welcome/board-fa.jpg" alt="نقشه"></a>
+          <a lang="en" href="/welcome/board-en.jpg" target="_blank" rel="noopener"><img loading="lazy" src="/welcome/board-en.jpg" alt="Map"></a>
+          <a lang="fa" href="/welcome/sheet-fa.jpg" target="_blank" rel="noopener"><img loading="lazy" src="/welcome/sheet-fa.jpg" alt="برگه شخصیت"></a>
+          <a lang="en" href="/welcome/sheet-en.jpg" target="_blank" rel="noopener"><img loading="lazy" src="/welcome/sheet-en.jpg" alt="Sheet"></a>
+          <a lang="fa" href="/welcome/turn-fa.jpg" target="_blank" rel="noopener"><img loading="lazy" src="/welcome/turn-fa.jpg" alt="نوبت‌ها"></a>
+          <a lang="en" href="/welcome/turn-en.jpg" target="_blank" rel="noopener"><img loading="lazy" src="/welcome/turn-en.jpg" alt="Initiative"></a>
+          <a lang="fa" href="/welcome/dice-fa.jpg" target="_blank" rel="noopener"><img loading="lazy" src="/welcome/dice-fa.jpg" alt="تاس"></a>
+          <a lang="en" href="/welcome/dice-en.jpg" target="_blank" rel="noopener"><img loading="lazy" src="/welcome/dice-en.jpg" alt="Dice"></a></div>
+      </details>
+      <div class="filters">
       <input id="q" type="search" />
       <select id="status"></select>
       <strong id="total"></strong>

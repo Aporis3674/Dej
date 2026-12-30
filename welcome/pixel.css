@@ -1,0 +1,55 @@
+/* A stepped brass frame shared by the table, entry and handbook. */
+:root {
+  --brass: #d3a462;
+  --cut: polygon(0 8px,4px 8px,4px 4px,8px 4px,8px 0,
+    calc(100% - 8px) 0,calc(100% - 8px) 4px,calc(100% - 4px) 4px,
+    calc(100% - 4px) 8px,100% 8px,100% calc(100% - 8px),
+    calc(100% - 4px) calc(100% - 8px),calc(100% - 4px) calc(100% - 4px),
+    calc(100% - 8px) calc(100% - 4px),calc(100% - 8px) 100%,8px 100%,
+    8px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 8px),0 calc(100% - 8px));
+}
+:is(.shot,#viewer img,.walkthrough img) { border-radius:0; clip-path:var(--cut) }
+.shot { padding:0; border:0 }
+.shot i { top:16px; bottom:auto }
+.walkthrough { border:1px solid var(--line); margin-block:12px; background:var(--card); padding:12px }
+.walkthrough summary { cursor:pointer; font-weight:700; color:var(--accent) }
+.walkthrough>div { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); margin-top:12px }
+.walkthrough img { display:block; width:100%; aspect-ratio: 1320/896 }
+html[lang=fa] .walkthrough [lang=en],html[lang=en] .walkthrough [lang=fa] { display:none }
+:focus-visible { outline:2px solid currentColor; outline-offset:2px }
+#modal:has(.playerCard) {
+  background:#181522; border:4px double var(--brass); border-radius:0;
+  clip-path:var(--cut); backdrop-filter:none; width:min(484px,94vw);
+}
+#modal:has(.playerCard)::backdrop {
+  background:linear-gradient(90deg,#0d0a19ba,#120d1ac7),url(/map.png) center/cover;
+  backdrop-filter:none;
+}
+#modal:has(.playerCard) #form { border-block:4px solid #6c392d }
+#modal:has(.playerCard) :is(.entryPalette,input[name=name],#myCharacters) { border-radius:3px }
+#modal:has(.playerCard) #fields>button.main { background:#a5332a; clip-path:var(--cut); border-radius:0 }
+#modal:has(.playerCard) #fields>button.main:hover { background:#bf4032 }
+#modal .entryPalette button[aria-pressed=true] { outline:2px solid var(--swatch); outline-offset:3px }
+#modal .joinNav { border-image:repeating-linear-gradient(90deg,#815339 0 8px,transparent 8px 12px) 1 }
+#modal .entryRecovery { border-top:1px solid var(--edge); padding-top:8px }
+body:not(.light) #ui .bar { background:#171525f5; border-color:#916b46; backdrop-filter:none }
+#ui .bar { border-radius:4px; border-width:1px; border-style:solid }
+#ui .bar button { border-radius:3px }
+#ui .bar button.on { outline:1px solid var(--accent); outline-offset:-2px }
+#terrain[data-map="map.png"] > img {
+  filter:contrast(1.09) saturate(.82) brightness(1.08);
+  outline:4px double #b69055; outline-offset:3px;
+}
+.token.selected { outline:3px dashed #ffe49a }
+.token label { border:1px solid #ad8957; border-radius:2px; padding:2px 8px }
+@media(min-width:1200px){
+  #zoomBar[data-scene]:not([data-scene=""])::before {
+    content:attr(data-scene); color:var(--accent); max-width:130px;
+    text-overflow:ellipsis; overflow:hidden; white-space:nowrap; padding:0 12px;
+    border-right:1px solid var(--edge); unicode-bidi:plaintext;
+  }
+}
+@media(max-width:370px){
+  #modal:has(.playerCard) .entryPalette { padding-inline:5px; gap:4px }
+  #modal .entryPalette :is(button,input) { width:24px; min-width:24px; height:24px; min-height:24px }
+}

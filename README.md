@@ -16,6 +16,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/Aporis3674/Dej/actions/workflows/verify.yml"><img src="https://github.com/Aporis3674/Dej/actions/workflows/verify.yml/badge.svg" alt="Verify"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/Aporis3674/Dej?style=for-the-badge&label=License&labelColor=18141f&color=eac48a" alt="MIT License"></a>
   <a href="https://github.com/Aporis3674/Dej/stargazers"><img src="https://img.shields.io/github/stars/Aporis3674/Dej?style=for-the-badge&logo=github&logoColor=eac48a&label=Stars&labelColor=18141f&color=2d2638" alt="GitHub Stars"></a>
   <a href="https://github.com/Aporis3674/Dej/commits/main"><img src="https://img.shields.io/github/last-commit/Aporis3674/Dej?style=for-the-badge&logo=git&logoColor=eac48a&label=Updated&labelColor=18141f&color=2d2638" alt="Last Commit"></a>
@@ -49,9 +50,17 @@
 
 <div dir="rtl">
 
+## چرا دژ رو ساختیم؟
+
+می‌خواستیم وقتی دور یه میز جمع می‌شیم، وقت بازی صرف نصب برنامه روی گوشی تک‌تک بچه‌ها نشه. یه نفر دژ رو روی لپ‌تاپش اجرا می‌کنه و بقیه با مرورگر وارد می‌شن. اگه اینترنت قطع بشه و شبکهٔ محلی برقرار باشه، بازی ادامه داره. هرکس می‌تونه فارسی یا انگلیسی بازی کنه و گرداننده تصمیم می‌گیره کدوم قانون‌ها رو بسپره به دژ.
+
 > فرض کن گروه رسیده به یه پل چوبی وسط جنگل. صدای بارون میاد و اون‌طرف پل توی مهه. یکی می‌گه «من یواشکی می‌رم جلو». گرداننده قسمت اول پل رو از مه درمیاره، بازیکن تاس مخفی‌کاری می‌ریزه و همه نتیجه رو روی همون میز می‌بینن.
 
 </div>
+
+<p align="center">
+  <a href="docs/board.jpg"><img src="docs/board.jpg" alt="میز گرداننده و پنج مهره در ویرانه‌های زمرد" width="100%"></a>
+</p>
 
 <p align="center">
   <img src="docs/features.png" alt="قابلیت‌های دژ: دوزبانه و راست‌به‌چپ، اجرای محلی بدون وابستگی، نقشه و مه جنگ و نوبت‌ها، ورود برگه شخصیت، موسیقی و صدای محیط، ۱۴ افزونه اختیاری قوانین" width="100%">
@@ -68,7 +77,10 @@
   <a href="docs/USAGE.md#gallery">عکس‌ها</a> ·
   <a href="docs/USAGE.md#help">عیب‌یابی</a> ·
   <a href="docs/USAGE.md#backup">پشتیبان‌گیری</a> ·
-  <a href="docs/USAGE.md#dev">توسعه</a>
+  <a href="docs/USAGE.md#dev">توسعه</a> ·
+  <a href="docs/MAPS.md">۲۴ پرامپت نقشه برای Gemini</a> ·
+  <a href="NOTICE.md">منابع و مجوزها</a> ·
+  <a href="CONTRIBUTING.md">مشارکت و تست</a>
 </p>
 
 <p align="center">
