@@ -26,7 +26,7 @@
 
 ۱. روی کامپیوتر میزبان [Node.js](https://nodejs.org/) نسخهٔ ۲۰ یا بالاتر رو نصب کن. پیشنهاد ما نسخهٔ LTS هست.
 
-۲. [فایل ZIP](https://github.com/Aporis3674/Dej/archive/refs/heads/main.zip) رو بگیر و از حالت فشرده دربیار. پوشه رو یه جایی نگه دار که بتونی توش فایل ذخیره کنی.
+۲. از [صفحهٔ انتشار](https://github.com/Aporis3674/Dej/releases/tag/1) یکی از دو فایل ZIP رو بگیر و از حالت فشرده دربیار. پوشه رو یه جایی نگه دار که بتونی توش فایل ذخیره کنی.
 
 ۳. توی ویندوز روی <code>Start.cmd</code> دوبار کلیک کن. برای تعیین رمز گرداننده گزینهٔ <b>۲</b> و برای اجرای سرور گزینهٔ <b>۱</b> رو بزن. پنجرهٔ سرور رو تا پایان بازی باز بذار.
 
@@ -87,7 +87,7 @@ node server.cjs
 
 ## پشت میز گرداننده
 
-روی اسم صحنه بزن و «۲۴ نقشهٔ آماده» رو باز کن. «صحنهٔ جدید» یه میز خالی با شبکهٔ ۲۴ در ۱۶ و مقیاس ۵ فوت می‌سازه و همهٔ بازیکن‌ها رو به اون صحنه می‌بره. برای بردن مهره‌ها، به صحنهٔ قبلی برگرد و «انتقال گروه» رو بزن.
+در نسخهٔ کامل روی اسم صحنه بزن و «۲۴ نقشهٔ آماده» رو باز کن. «صحنهٔ جدید» یه میز خالی با شبکهٔ ۲۴ در ۱۶ و مقیاس ۵ فوت می‌سازه و همهٔ بازیکن‌ها رو به اون صحنه می‌بره. برای بردن مهره‌ها، به صحنهٔ قبلی برگرد و «انتقال گروه» رو بزن.
 
 | برای شروع یک صحنه | برای تغییر پس‌زمینه |
 | :---: | :---: |
@@ -224,7 +224,8 @@ node server.cjs
 </div>
 
 ```bash
-node --test game.test.cjs rules.test.cjs
+node verify.cjs
+node --test
 ```
 
 <div dir="rtl">
@@ -250,13 +251,14 @@ node --test game.test.cjs rules.test.cjs
 ## English Quick Start
 
 1. Install [Node.js](https://nodejs.org/) **20+** on the host machine.
-2. Download the [ZIP archive](https://github.com/Aporis3674/Dej/archive/refs/heads/main.zip) (or clone with `git clone https://github.com/Aporis3674/Dej.git`).
+2. Download a ZIP from the [release page](https://github.com/Aporis3674/Dej/releases/tag/1) (or clone with `git clone https://github.com/Aporis3674/Dej.git`).
 3. Run `Start.cmd` on Windows, or start the server directly with `node server.cjs`.
 4. Open [the local welcome page](http://127.0.0.1:4187/welcome?lang=en), create a room, and share the player invitation link with your group on the same LAN. Keep the host window running throughout the session.
-5. As DM, click the scene title → **24 battle maps**. Choose **New scene** for a fresh 24 × 16 grid or **Change background** to keep the current tokens and grid. [Preview all 24 maps](../README.md#battle-maps).
+5. In the full edition, as DM, click the scene title → **24 battle maps**. Choose **New scene** for a fresh 24 × 16 grid or **Change background** to keep the current tokens and grid. [Preview all 24 maps](../README.md#battle-maps).
 
 ```bash
-node --test game.test.cjs rules.test.cjs
+node verify.cjs
+node --test
 ```
 
 - **Local docs (while server is running):** [English Guide](http://127.0.0.1:4187/Guide.html?lang=en) · [Features](http://127.0.0.1:4187/Features.html) · **Offline:** [Guide.txt](../Guide.txt)

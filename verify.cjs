@@ -23,7 +23,7 @@ for (const dir of [".", "extensions", "welcome"]) {
     else execFileSync(process.execPath, ["--input-type=module", "--check"], {input:fs.readFileSync(file)});
   }
 }
-for (const file of ["README.md","NOTICE.md","docs/USAGE.md","docs/MAPS.md","CONTRIBUTING.md"]) {
+for (const file of ["README.md","NOTICE.md","docs/USAGE.md","docs/MAPS.md","CONTRIBUTING.md","SUPPORT.md","SECURITY.md","CODE_OF_CONDUCT.md"]) {
   const md = fs.readFileSync(file,"utf8");
   for (const match of md.matchAll(/(?:\]\(|(?:href|src|srcset)=")([^")\s#]+)/g)) {
     if (!/^https?:/.test(match[1])) checkFile(path.join(path.dirname(file),match[1]));

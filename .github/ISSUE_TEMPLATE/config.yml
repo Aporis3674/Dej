@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: "سؤال و پیشنهاد | Questions and ideas"
+    url: https://github.com/Aporis3674/Dej/discussions
+    about: "برای راهنمایی و گفتگو دربارهٔ ایده‌های تازه"
+  - name: "گزارش خصوصی | Security"
+    url: https://github.com/Aporis3674/Dej/security/advisories/new
+    about: "مشکلات امنیتی و افشای اطلاعات رو خصوصی گزارش کن."
