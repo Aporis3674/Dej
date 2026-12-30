@@ -71,6 +71,7 @@
 </p>
 
 <p align="center" dir="rtl">
+  <a href="#battle-maps">۲۴ نقشهٔ آماده</a> ·
   <a href="docs/USAGE.md#start">راه‌اندازی</a> ·
   <a href="docs/USAGE.md#player">ورود بازیکن</a> ·
   <a href="docs/USAGE.md#dm">راهنمای گرداننده</a> ·
@@ -81,6 +82,87 @@
   <a href="docs/MAPS.md">۲۴ پرامپت نقشه برای Gemini</a> ·
   <a href="NOTICE.md">منابع و مجوزها</a> ·
   <a href="CONTRIBUTING.md">مشارکت و تست</a>
+</p>
+
+<a id="battle-maps"></a>
+<h2 align="center" dir="rtl">۲۴ نقشهٔ آماده برای بازی</h2>
+
+<p align="center" dir="rtl">
+  گروه از پل مه‌گرفته رد می‌شه یا شب رو توی مهمان‌خونه می‌گذرونه؟ روی هر نقشه بزن تا فایل اصلیش باز بشه.<br>
+  برای بازی، فایل PNG رو از بخش نقشه‌ها وارد کن. عرض رو روی <b>۲۴ خونه</b> و مقیاس هر خونه رو روی <b>۵ فوت</b> بذار.
+</p>
+
+<p align="center" dir="rtl">
+  <a href="#travel">سفر و کمین</a> · <a href="#city">شهر و بندر</a> · <a href="#ruins">سیاه‌چال و خرابه</a> · <a href="#special">نبردهای ویژه</a>
+</p>
+
+<a id="travel"></a>
+<h3 dir="rtl">سفر و کمین</h3>
+
+<table dir="rtl">
+  <tr>
+    <td align="center" width="33%"><a href="docs/maps/01_foggy_bridge.png"><img src="docs/maps/preview/01_foggy_bridge.jpg" width="100%" alt="پل مه‌گرفته"><br><b>۱ · پل مه‌گرفته</b></a></td>
+    <td align="center" width="33%"><a href="docs/maps/02_broken_caravan.png"><img src="docs/maps/preview/02_broken_caravan.jpg" width="100%" alt="کاروان شکسته"><br><b>۲ · کاروان شکسته</b></a></td>
+    <td align="center" width="33%"><a href="docs/maps/03_snowy_pass.png"><img src="docs/maps/preview/03_snowy_pass.jpg" width="100%" alt="گذرگاه برفی"><br><b>۳ · گذرگاه برفی</b></a></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><a href="docs/maps/04_lakeside_camp.png"><img src="docs/maps/preview/04_lakeside_camp.jpg" width="100%" alt="اردوی کنار دریاچه"><br><b>۴ · اردوی کنار دریاچه</b></a></td>
+    <td align="center" width="33%"><a href="docs/maps/05_lantern_marsh.png"><img src="docs/maps/preview/05_lantern_marsh.jpg" width="100%" alt="باتلاق چراغ‌ها"><br><b>۵ · باتلاق چراغ‌ها</b></a></td>
+    <td align="center" width="33%"><a href="docs/maps/06_red_gorge.png"><img src="docs/maps/preview/06_red_gorge.jpg" width="100%" alt="تنگهٔ سرخ"><br><b>۶ · تنگهٔ سرخ</b></a></td>
+  </tr>
+</table>
+
+<a id="city"></a>
+<h3 dir="rtl">شهر و بندر</h3>
+
+<table dir="rtl">
+  <tr>
+    <td align="center" width="33%"><a href="docs/maps/07_two_door_inn.png"><img src="docs/maps/preview/07_two_door_inn.jpg" width="100%" alt="مهمان‌خانهٔ دو در"><br><b>۷ · مهمان‌خانهٔ دو در</b></a></td>
+    <td align="center" width="33%"><a href="docs/maps/08_spice_market.png"><img src="docs/maps/preview/08_spice_market.jpg" width="100%" alt="بازار ادویه"><br><b>۸ · بازار ادویه</b></a></td>
+    <td align="center" width="33%"><a href="docs/maps/09_harbor_warehouse.png"><img src="docs/maps/preview/09_harbor_warehouse.jpg" width="100%" alt="انبار بندر"><br><b>۹ · انبار بندر</b></a></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><a href="docs/maps/10_tower_prison.png"><img src="docs/maps/preview/10_tower_prison.jpg" width="100%" alt="زندان زیر برج"><br><b>۱۰ · زندان زیر برج</b></a></td>
+    <td align="center" width="33%"><a href="docs/maps/11_palace_courtyard.png"><img src="docs/maps/preview/11_palace_courtyard.jpg" width="100%" alt="حیاط قصر"><br><b>۱۱ · حیاط قصر</b></a></td>
+    <td align="center" width="33%"><a href="docs/maps/12_ship_deck.png"><img src="docs/maps/preview/12_ship_deck.jpg" width="100%" alt="عرشهٔ کشتی"><br><b>۱۲ · عرشهٔ کشتی</b></a></td>
+  </tr>
+</table>
+
+<a id="ruins"></a>
+<h3 dir="rtl">سیاه‌چال و خرابه</h3>
+
+<table dir="rtl">
+  <tr>
+    <td align="center" width="33%"><a href="docs/maps/13_emerald_ruins.png"><img src="docs/maps/preview/13_emerald_ruins.jpg" width="100%" alt="ویرانه‌های زمرد"><br><b>۱۳ · ویرانه‌های زمرد</b></a></td>
+    <td align="center" width="33%"><a href="docs/maps/14_kings_crypt.png"><img src="docs/maps/preview/14_kings_crypt.jpg" width="100%" alt="دخمهٔ پادشاه"><br><b>۱۴ · دخمهٔ پادشاه</b></a></td>
+    <td align="center" width="33%"><a href="docs/maps/15_abandoned_mine.png"><img src="docs/maps/preview/15_abandoned_mine.jpg" width="100%" alt="معدن متروکه"><br><b>۱۵ · معدن متروکه</b></a></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><a href="docs/maps/16_forbidden_library.png"><img src="docs/maps/preview/16_forbidden_library.jpg" width="100%" alt="کتابخانهٔ ممنوعه"><br><b>۱۶ · کتابخانهٔ ممنوعه</b></a></td>
+    <td align="center" width="33%"><a href="docs/maps/17_sewers.png"><img src="docs/maps/preview/17_sewers.jpg" width="100%" alt="فاضلاب"><br><b>۱۷ · فاضلاب</b></a></td>
+    <td align="center" width="33%"><a href="docs/maps/18_dragon_lair.png"><img src="docs/maps/preview/18_dragon_lair.jpg" width="100%" alt="لانهٔ اژدها"><br><b>۱۸ · لانهٔ اژدها</b></a></td>
+  </tr>
+</table>
+
+<a id="special"></a>
+<h3 dir="rtl">نبردهای ویژه</h3>
+
+<table dir="rtl">
+  <tr>
+    <td align="center" width="33%"><a href="docs/maps/19_lava_forge.png"><img src="docs/maps/preview/19_lava_forge.jpg" width="100%" alt="آهنگری گدازه"><br><b>۱۹ · آهنگری گدازه</b></a></td>
+    <td align="center" width="33%"><a href="docs/maps/20_floating_observatory.png"><img src="docs/maps/preview/20_floating_observatory.jpg" width="100%" alt="رصدخانهٔ معلق"><br><b>۲۰ · رصدخانهٔ معلق</b></a></td>
+    <td align="center" width="33%"><a href="docs/maps/21_sunken_temple.png"><img src="docs/maps/preview/21_sunken_temple.jpg" width="100%" alt="معبد زیر آب"><br><b>۲۱ · معبد زیر آب</b></a></td>
+  </tr>
+  <tr>
+    <td align="center" width="33%"><a href="docs/maps/22_racing_arena.png"><img src="docs/maps/preview/22_racing_arena.jpg" width="100%" alt="میدان مسابقه"><br><b>۲۲ · میدان مسابقه</b></a></td>
+    <td align="center" width="33%"><a href="docs/maps/23_glowing_mushroom_garden.png"><img src="docs/maps/preview/23_glowing_mushroom_garden.jpg" width="100%" alt="باغ قارچ‌های شب‌تاب"><br><b>۲۳ · باغ قارچ‌های شب‌تاب</b></a></td>
+    <td align="center" width="33%"><a href="docs/maps/24_hall_of_mirrors.png"><img src="docs/maps/preview/24_hall_of_mirrors.jpg" width="100%" alt="تالار آینه‌ها"><br><b>۲۴ · تالار آینه‌ها</b></a></td>
+  </tr>
+</table>
+
+<p align="center" dir="rtl">
+  هر نقشه ۱۵۳۶ در ۱۰۲۴ پیکسله و با شبکهٔ ۲۴ در ۱۶ خونه، یه میدان ۱۲۰ در ۸۰ فوتی بهت می‌ده.<br>
+  <a href="docs/MAPS.md">پرامپت‌های ساخت نقشه</a> · <a href="#battle-maps">اول گالری</a>
 </p>
 
 <p align="center">
