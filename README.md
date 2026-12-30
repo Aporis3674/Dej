@@ -1,5 +1,9 @@
 <a id="top"></a>
 
+<p align="center">
+  <img src="docs/dej.svg" width="144" alt="نشان دژ، قلعه و تاس بیست‌وجهی">
+</p>
+
 <h1 align="center">دژ · Dej</h1>
 
 <p align="center">

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">Dej · دژ</title>
+  <defs>
+    <linearGradient id="brass" x2="0" y2="1">
+      <stop stop-color="#ffe4a0"/>
+      <stop offset="1" stop-color="#cd7c38"/>
+    </linearGradient>
+    <path id="tower" d="M22 76h17v16h13V76h17v36l-7 8v55l-31-19v-36l-9-8Z"/>
+  </defs>
+  <g stroke="#191422" stroke-width="9" stroke-linejoin="round">
+    <path fill="#c93538" d="M128 54V9c24 0 39 15 69 5l-16 17 11 11c-27 8-42-10-64-4Z"/>
+    <path fill="#191422" d="M99 81h58l74 26-9 68-94 72-94-72-9-68Z"/>
+    <path fill="url(#brass)" d="M88 51h20v15h11V51h18v15h11V51h20v37l-9 9v43H97V97l-9-9Z"/>
+    <g fill="url(#brass)">
+      <use href="#tower"/>
+      <use href="#tower" transform="translate(256 0) scale(-1 1)"/>
+    </g>
+  </g>
+  <path fill="#191422" d="M40 143v-16l6-8 6 8v22Zm176 0v-16l-6-8-6 8v22ZM74 125l54-35 54 35v66l-54 34-54-34Z"/>
+  <path fill="none" stroke="url(#brass)" stroke-width="7" d="M26 160l102 78 102-78"/>
+  <path fill="#a71e34" d="M128 104l49 29v55l-49 30-49-30v-55Z"/>
+  <path fill="#f25739" d="M79 133l49-29 49 29-49-5Z"/>
+  <path fill="#e13931" d="M128 128l31 52H97Z"/>
+  <path fill="#651731" d="M97 180h62l-31 38Z"/>
+  <path fill="none" stroke="#ffe0a0" stroke-width="5.5" stroke-linejoin="round" d="M128 104l49 29v55l-49 30-49-30v-55Zm0 0v24l-49 5 18 47-18 8m98 0-18-8 18-47-49-5-31 52h62l-31-52m-31 52 31 38 31-38"/>
+</svg>
