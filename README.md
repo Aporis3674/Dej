@@ -41,7 +41,17 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Aporis3674/Dej/archive/refs/heads/main.zip"><img src="https://img.shields.io/badge/Download-Dej%20ZIP-eac48a?style=for-the-badge&logo=github&logoColor=eac48a&labelColor=18141f" alt="دانلود دژ"></a>
+  <a href="https://github.com/Aporis3674/Dej/releases/download/1/Dej-1-With-Maps.zip"><img src="https://img.shields.io/badge/Download-With%20Maps-eac48a?style=for-the-badge&logo=github&logoColor=eac48a&labelColor=18141f" alt="دانلود دژ با نقشه‌ها"></a>
+  &nbsp;
+  <a href="https://github.com/Aporis3674/Dej/releases/download/1/Dej-1-No-Maps.zip"><img src="https://img.shields.io/badge/Download-Without%20Maps-8ad9ad?style=for-the-badge&logo=github&logoColor=8ad9ad&labelColor=18141f" alt="دانلود دژ بدون نقشه"></a>
+</p>
+
+<p align="center" dir="rtl">
+  <a href="https://github.com/Aporis3674/Dej/releases/tag/1">نسخهٔ ۱</a> · با نقشه‌ها ۷۸٫۷ مگابایت · بدون نقشه ۱۲٫۹ مگابایت
+</p>
+
+<p align="center">
+  <a href="https://github.com/Aporis3674/Dej/discussions"><img src="https://img.shields.io/badge/Join-Discussions-bda4ff?style=for-the-badge&logo=github&logoColor=bda4ff&labelColor=18141f" alt="ورود به گفت‌وگوهای دژ"></a>
   &nbsp;
   <a href="docs/USAGE.md"><img src="https://img.shields.io/badge/Docs-Setup%20%26%20Guide-2d2638?style=for-the-badge&labelColor=18141f" alt="راهنمای کامل و تنظیمات"></a>
   &nbsp;
