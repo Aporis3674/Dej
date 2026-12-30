@@ -9,6 +9,8 @@ import {
   TERMS,
 } from "./i18n.js";
 
+import { renderAtlas } from "./welcome/atlas.js";
+
 let lang = getLang();
 applyDocumentLang(lang);
 const tr = (text, vars) => {
@@ -52,7 +54,7 @@ const qs = (extra) => {
 };
 const query = () => qs({ client, name: user, color });
 const media = (f) =>
-  f === "map.png" ? f : "/media" + qs({ client, file: f });
+  f === "map.png" || /^docs\/maps\/\d{2}_[a-z_]+\.png$/.test(f) ? f : "/media" + qs({ client, file: f });
 const isImageAsset = (f) => /\.(png|jpe?g|webp|gif)$/i.test(String(f || ""));
 const getAvatarForPid = (pid) => {
   if (!pid) return "";
@@ -2049,6 +2051,23 @@ async function sendFiles(files, layer, folder, coords) {
   }
   if (reopen) setTimeout(() => library(layer), 150);
 }
+function mapShelf() {
+  if (!host) return;
+  const label = ht("۲۴ نقشهٔ آماده", "24 battle maps");
+  const button = btn("fields", "map", label, () => {
+    const source = s.uid;
+    open(label, '<div class="dejAtlas" id="mapShelf"></div>', null, "", true);
+    renderAtlas($("mapShelf"), (asset, create) => {
+      if (s.uid !== source) {
+        dialog.close();
+        return toast(ht("صحنه عوض شده. دوباره نقشه رو انتخاب کن.", "Scene changed. Pick a map again."));
+      }
+      if (create) fromMap(asset);
+      else align(asset);
+    });
+  }, label, "main");
+  button.dataset.atlas = "open";
+}
 function library(layer) {
   const folders = [...new Set(r.assets.map((a) => a.folder).filter(Boolean))];
   open(
@@ -2091,6 +2110,7 @@ function library(layer) {
       archiveMenu,
       "ورود و خروج دارایی‌های OB2 / ZIP",
     );
+  mapShelf();
   const files = new Set();
   if (host)
     btn(
@@ -2493,6 +2513,7 @@ function transferParty(){
 function scenes() {
   open("صحنه‌های بازی");
   if (host) {
+    mapShelf();
     btn("fields","map","انتقال گروه",transferParty,"انتقال گروه","main");
     btn("fields", "blocks", "مجموعه‌های آغازین", starterSets, "صحنه‌های آماده");
     btn("fields", "grid-3x3", "چیدمان سیاه‌چال", roomLayout, "چیدمان سیاه‌چال");

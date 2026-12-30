@@ -122,6 +122,8 @@
     }
   </style>
 <link rel="stylesheet" href="/welcome/guide.css"><link rel="stylesheet" href="/welcome/pixel.css">
+<link rel="stylesheet" href="/welcome/atlas.css">
+<script type="module" src="/welcome/atlas.js"></script>
 </head>
 <body>
   <header class="top">
@@ -138,6 +140,7 @@
 
   <main>
     <div class="intro"><p id="introText"></p></div>
+    <section class="dejAtlas" data-map-gallery></section>
     <details class="walkthrough">
         <summary><span lang="fa">آموزش تصویری میز بازی</span><span lang="en">Tabletop walkthrough</span></summary>
         <div><a lang="fa" href="/welcome/board-fa.jpg" target="_blank" rel="noopener"><img loading="lazy" src="/welcome/board-fa.jpg" alt="نقشه"></a>
@@ -311,7 +314,7 @@ function applyFilter() {
   const q = $("q").value.trim().toLowerCase();
   const st = $("status").value;
   let n = 0;
-  document.querySelectorAll("section").forEach((sec) => {
+  $("content").querySelectorAll("section").forEach((sec) => {
     let any = false;
     sec.querySelectorAll("article.row").forEach((row) => {
       const ok = (!q || row.dataset.search.includes(q)) && (!st || row.dataset.status === st);

@@ -87,7 +87,16 @@ node server.cjs
 
 ## پشت میز گرداننده
 
-اگه برای صحنهٔ بعدی نقشه نداری، یکی از [۲۴ پرامپت نقشه](MAPS.md) رو بردار. برای دیدن کنترل‌های بازی، توی راهنما «آموزش تصویری میز بازی» رو باز کن و روی عکس بزن تا بزرگ بشه.
+روی اسم صحنه بزن و «۲۴ نقشهٔ آماده» رو باز کن. «صحنهٔ جدید» یه میز خالی با شبکهٔ ۲۴ در ۱۶ و مقیاس ۵ فوت می‌سازه و همهٔ بازیکن‌ها رو به اون صحنه می‌بره. برای بردن مهره‌ها، به صحنهٔ قبلی برگرد و «انتقال گروه» رو بزن.
+
+| برای شروع یک صحنه | برای تغییر پس‌زمینه |
+| :---: | :---: |
+| [![گذرگاه برفی](maps/preview/03_snowy_pass.jpg)](maps/03_snowy_pass.png) | [![تنگهٔ سرخ](maps/preview/06_red_gorge.jpg)](maps/06_red_gorge.png) |
+| مثلاً وقتی گروه به گذرگاه برفی می‌رسه، «صحنهٔ جدید» رو بزن. | برای امتحان کردن چیدمان فعلی روی تنگهٔ سرخ، «تغییر پس‌زمینه» رو بزن. |
+
+اگه فقط منظره عوض شده، «تغییر پس‌زمینه» رو بزن و بعد از تنظیم اندازه، «اعمال نقشه» رو انتخاب کن. مهره‌ها، مه و تنظیمات شبکه سر جاشون می‌مونن. برای طراحی نقشهٔ اختصاصی هم [پرامپت‌ها](MAPS.md) رو ببین.
+
+برای دیدن کنترل‌های بازی، توی راهنما «آموزش تصویری میز بازی» رو باز کن و روی عکس بزن تا بزرگ بشه.
 
 | کاری که می‌خوای بکنی | از کجا شروع کنی؟ |
 | ---: | ---: |
@@ -125,6 +134,18 @@ node server.cjs
 <a id="gallery"></a>
 
 <h2 dir="rtl">یه نگاه به محیط بازی</h2>
+
+<p dir="rtl">از پل تا لانهٔ اژدها، این چهار نقشه رو می‌تونی بدون آپلود از داخل بازی انتخاب کنی. برای دیدن فایل اصلی روی عکس بزن یا <a href="../README.md#battle-maps">هر ۲۴ نقشه</a> رو ببین.</p>
+
+| سفر و کمین | شهر و بندر |
+| :---: | :---: |
+| **پل مه‌گرفته** | **بازار ادویه** |
+| [![پل مه‌گرفته](maps/preview/01_foggy_bridge.jpg)](maps/01_foggy_bridge.png) | [![بازار ادویه](maps/preview/08_spice_market.jpg)](maps/08_spice_market.png) |
+| **سیاه‌چال و خرابه** | **نبردهای ویژه** |
+| **لانهٔ اژدها** | **رصدخانهٔ معلق** |
+| [![لانهٔ اژدها](maps/preview/18_dragon_lair.jpg)](maps/18_dragon_lair.png) | [![رصدخانهٔ معلق](maps/preview/20_floating_observatory.jpg)](maps/20_floating_observatory.png) |
+
+<h3 dir="rtl">تصاویر جلسهٔ نمونه</h3>
 
 <p dir="rtl">روی هر عکس بزن تا بزرگ‌تر ببینیش. همهٔ عکس‌ها از اتاق آزمایشی گرفته شدن.</p>
 
@@ -232,6 +253,7 @@ node --test game.test.cjs rules.test.cjs
 2. Download the [ZIP archive](https://github.com/Aporis3674/Dej/archive/refs/heads/main.zip) (or clone with `git clone https://github.com/Aporis3674/Dej.git`).
 3. Run `Start.cmd` on Windows, or start the server directly with `node server.cjs`.
 4. Open [the local welcome page](http://127.0.0.1:4187/welcome?lang=en), create a room, and share the player invitation link with your group on the same LAN. Keep the host window running throughout the session.
+5. As DM, click the scene title → **24 battle maps**. Choose **New scene** for a fresh 24 × 16 grid or **Change background** to keep the current tokens and grid. [Preview all 24 maps](../README.md#battle-maps).
 
 ```bash
 node --test game.test.cjs rules.test.cjs

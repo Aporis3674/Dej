@@ -9,6 +9,8 @@ test("DM and two players: privacy, initiative, combat and permissions", async (t
   );
   for (const file of ["engine.cjs", "server.cjs"])
     fs.copyFileSync(path.join(__dirname, file), path.join(dir, file));
+  fs.mkdirSync(path.join(dir, "welcome"));
+  fs.copyFileSync(path.join(__dirname, "welcome/maps.json"), path.join(dir, "welcome/maps.json"));
   fs.mkdirSync(path.join(dir, "extensions"));
   fs.copyFileSync(
     path.join(__dirname, "extensions/rules.cjs"),
@@ -89,6 +91,18 @@ test("DM and two players: privacy, initiative, combat and permissions", async (t
     const v = await state(who);
     return v.scenes[v.current];
   };
+  const map = "docs/maps/01_foggy_bridge.png";
+  await call(A, "map", {file: map}, false);
+  await call(B, "new", {name: "Bridge", map}, false);
+  await call(dm, "map", {file: "docs/maps/00_unknown.png"}, false);
+  await call(dm, "map", {file: map});
+  assert.equal((await scene(A)).map, map);
+  assert.equal((await scene(B)).map, map);
+  await call(dm, "new", {name: "Bridge", map, ratio: 2});
+  const fresh = await scene(A);
+  assert.deepEqual([fresh.map, fresh.mapW, fresh.mapH, fresh.grid, fresh.pieces.length], [map,1536,1024,24,0]);
+  await call(dm, "removeScene", {uid: fresh.uid});
+  await call(dm, "map", {file: "map.png"});
   const [one, two, three] = (await scene()).pieces;
   const id = one.id,
     find = async (who = dm) =>

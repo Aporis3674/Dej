@@ -1,0 +1,17 @@
+.dejAtlas { min-width:0; width:100%; box-sizing:border-box; }
+section.dejAtlas:not(.resources) { margin:1rem 0; padding:clamp(12px,2vw,24px); background:#19161d; border:1px solid #594331; }
+.dejAtlas p { font-size:.94rem; line-height:1.9; margin:0 0 1rem; color:#dfd4c7; }
+.dejAtlas .atlasFilters, .dejAtlas .atlasGrid > div > div { display:flex; flex-wrap:wrap; gap:6px; }
+.dejAtlas .atlasFilters { margin-bottom:14px; }
+.dejAtlas button { cursor:pointer; padding:7px 10px; height:auto; min-height:38px; font:inherit; font-size:.85rem; background:#251f24; border:1px solid #634c3b; color:#ffe2b4; border-radius:4px; white-space:normal; }
+.dejAtlas button[aria-pressed=true], .dejAtlas button:hover { color:#1e1514; background:#eac48a; }
+.dejAtlas .atlasGrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr)); gap:14px; }
+.dejAtlas .atlasGrid > div { background:#151218; border:1px solid #52402f; min-width:0; }
+.dejAtlas .atlasGrid a { display:block; text-decoration:none; text-align:center; color:#f8e6ca; padding:0; }
+.dejAtlas .atlasGrid img { display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; }
+.dejAtlas .atlasGrid strong { display:block; padding:9px; font-size:.94rem; }
+.dejAtlas .atlasGrid a:hover { color:#ffcb78; }
+.dejAtlas .atlasGrid > div > div { padding:0 8px 8px; }
+.dejAtlas .atlasGrid button { flex:1 1 auto; font-size:.8rem; padding:6px; }
+.dejAtlas .atlasGrid button:first-child { color:#fff; background:#8a3026; border-color:#c5684a; }
+.dejAtlas :focus-visible { outline:2px solid #ffcf82; outline-offset:2px; }

@@ -13,6 +13,9 @@ test("serve the offline handbook, gallery and attribution from a fresh install",
     "Reference-license.txt", "Guide.html", "Features.html", "font.woff2",
   ]) fs.cpSync(path.join(__dirname,file),path.join(dir,file),{recursive:true});
 
+  const catalog = require("./welcome/maps.json");
+  assert.equal(new Set(catalog.map(map => map.id)).size, 24);
+  fs.cpSync(path.join(__dirname, "docs/maps"), path.join(dir, "docs/maps"), {recursive:true});
   const server = fork(path.join(dir,"server.cjs"),[],{
     cwd:dir, silent:true,
     env:{...process.env, DEJ_PORT:"0", DEJ_SYNC_FOLDER:"", DEJ_PUBLIC_ORIGIN:"", DEJ_BOOK_PATH:""},
@@ -32,10 +35,11 @@ test("serve the offline handbook, gallery and attribution from a fresh install",
     assert.equal(response.status,200,url);
     const data = Buffer.from(await response.arrayBuffer());
     if (url !== "welcome") assert.deepEqual(data,fs.readFileSync(path.join(dir,url)),url);
-    return data.toString();
+    return url.startsWith("docs/maps/") ? data : data.toString();
   }
   for (const page of ["welcome","Guide.html","Features.html"]) {
     const html = await get(page);
+    assert.match(html, /data-map-gallery/);
     assert.match(html,/welcome\/pixel\.css/);
     if (page !== "welcome") assert.equal((html.match(/<img loading="lazy" src="\/welcome\//g)||[]).length,8);
   }
@@ -45,6 +49,14 @@ test("serve the offline handbook, gallery and attribution from a fresh install",
   for (const file of fs.readdirSync(path.join(dir,"welcome")).filter(x=>x.endsWith(".jpg"))) {
     await get("welcome/"+file);
   }
+  for (const file of ["atlas.css", "atlas.js", "maps.json"]) await get("welcome/" + file);
+  for (const {id, fa, en} of catalog) {
+    assert.match(id, /^\d{2}_[a-z_]+$/);
+    assert(fa && en);
+    await get("docs/maps/preview/" + id + ".jpg");
+    await get("docs/maps/" + id + ".png");
+  }
+  assert.equal((await fetch("http://127.0.0.1:" + port + "/docs/maps/00_unknown.png")).ok, false);
   await get("font.woff2");
   await get("Reference-license.txt");
 });

@@ -5,6 +5,10 @@ const http = require("node:http"),
   nodePath = require("node:path"),
   crypto = require("node:crypto");
 process.chdir(__dirname);
+const mapCatalog = require("./welcome/maps.json");
+const builtInMaps = new Set(mapCatalog.map(({id}) => "docs/maps/" + id + ".png"));
+const mapPreviews = new Set(mapCatalog.map(({id}) => "docs/maps/preview/" + id + ".jpg"));
+const bundledMap = file => file === "map.png" || builtInMaps.has(file);
 const engine = require("./engine.cjs"),
   links = new Map(),
   syncFolder = process.env.DEJ_SYNC_FOLDER;
@@ -333,7 +337,7 @@ function init(r) {
     s.pieces ??= [];
     s.marks ??= [];
     if (!character(s.pieces[s.turn]) && s.pieces.some(character)) s.turn=s.pieces.findIndex(character);
-    if (s.map && s.map !== "map.png" && !r.assets.some((v) => v.file === s.map))
+    if (s.map && !bundledMap(s.map) && !r.assets.some((v) => v.file === s.map))
       r.assets.push({ file: s.map, name: s.name, layer: "map" });
   }
 }
@@ -1271,10 +1275,10 @@ function action(r, u, a) {
         c.uid = id();
         c.name = str(a.name);
         if (t === "new" && a.map) {
-          guard(a.map === "map.png" || has(a.map));
+          guard(bundledMap(a.map) || has(a.map));
           c.map = a.map;
           c.mapW = 1536;
-          c.mapH = num(Math.round(1536 / num(a.ratio, 0.01, 100)), 5, 50000);
+          c.mapH = builtInMaps.has(a.map) ? 1024 : num(Math.round(1536 / num(a.ratio, 0.01, 100)), 5, 50000);
         }
         r.current = r.scenes.push(c) - 1;
         return;
@@ -1558,7 +1562,7 @@ function action(r, u, a) {
       s.name = str(a.name);
       break;
     case "map":
-      guard(!a.file || a.file === "map.png" || has(a.file));
+      guard(!a.file || bundledMap(a.file) || has(a.file));
       s.map = a.file;
       s.mapW = num(a.w || 1536, 5, 50000);
       s.mapH = num(a.h || 1024, 5, 50000);
@@ -1987,7 +1991,22 @@ async function serve(req, res) {
       return sendJson({key:found[0]});
     }
     if(/^welcome\/(board|sheet|turn|dice|guide)-(fa|en)\.jpg$/.test(path))return serveFile(path,mimes.jpg);
-    if(["welcome/pixel.css","welcome/entry.css","welcome/guide.css","welcome/home.css","welcome/home.js","welcome/dnd.svg","welcome/dragon.png"].includes(path))
+    if (builtInMaps.has(path) || mapPreviews.has(path)) {
+      // Stream the bundled files so simultaneous joins do not block the game loop.
+      const file = fs.createReadStream(path);
+      file.once("error", () => res.headersSent ? res.destroy() : send("Not found", 404));
+      res.once("close", () => file.destroy());
+      file.once("open", () => {
+        res.writeHead(200, {
+          "Content-Type": builtInMaps.has(path) ? mimes.png : mimes.jpg,
+          "Cache-Control": "private, max-age=3600",
+          "X-Content-Type-Options": "nosniff",
+        });
+        file.pipe(res);
+      });
+      return;
+    }
+    if(["welcome/maps.json","welcome/atlas.js","welcome/atlas.css","welcome/pixel.css","welcome/entry.css","welcome/guide.css","welcome/home.css","welcome/home.js","welcome/dnd.svg","welcome/dragon.png"].includes(path))
       return serveFile(path,mimes[path.split(".").pop()]);
     if(path==="library" && (!(host || (local && !dmPassActive)) || !resolveBookPath()))return redirect("/Guide.html?tab=book"+suffix);
     if(path==="play" && !local)return redirect("/welcome");
@@ -2856,7 +2875,7 @@ server.listen(port, port === 0 ? "127.0.0.1" : "0.0.0.0", () => {
   if(port===4187){
     const landing=http.createServer((req,res)=>{
       let url;try{url=new URL(req.url,"http://127.0.0.1:4288")}catch{res.writeHead(400);return res.end()}
-      if(url.pathname==="/api/dm/login"||url.pathname.startsWith("/welcome")||url.pathname.startsWith("/icons/")||url.pathname==="/font.woff2"||url.pathname==="/favicon.ico"||url.pathname==="/"&&!url.searchParams.has("room"))return serve(req,res);
+      if(url.pathname==="/api/dm/login"||url.pathname.startsWith("/welcome")||url.pathname.startsWith("/docs/maps/")||url.pathname.startsWith("/icons/")||url.pathname==="/font.woff2"||url.pathname==="/favicon.ico"||url.pathname==="/"&&!url.searchParams.has("room"))return serve(req,res);
       if(req.method!=="GET"&&req.method!=="HEAD"){res.writeHead(405);return res.end()}
       res.writeHead(302,{Location:"http://127.0.0.1:4187"+url.pathname+url.search,"Cache-Control":"no-store","Referrer-Policy":"no-referrer"});
       res.end()
